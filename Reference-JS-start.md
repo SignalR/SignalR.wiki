@@ -54,11 +54,12 @@ Starts the connection using the passed settings.
     var connection = signalR("foo.ashx");
     connection.start({ transport: signalR.transports.webSockets }); // only try webSockets, by object  
 </pre>
-
+<pre>
     var myCustomTransport = makeTransport();
     var connection = signalR("foo.ashx");
     connection.start({ transport: myCustomTransport }); // only try my custom transport object  
-
+</pre>
+<pre>
     var connection = signalR("foo.ashx");
     connection.start({ transport: ["longPolling","webSockets"] }); // try longPolling then webSockets  
-
+</pre>
