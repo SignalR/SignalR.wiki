@@ -17,7 +17,5 @@ Starts the connection using the default settings.
 
 **Example**
 
-{code:javascript}
-var connection = signalR("foo.ashx");
-connection.start();
-{code:javascript}
+    var connection = signalR("foo.ashx");
+    connection.start();
