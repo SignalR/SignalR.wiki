@@ -9,7 +9,7 @@ Starts the connection so that it can be used to send and received messages. A co
 
 ---
 
-[](#start_callback)
+<span id="start"></span>
 ## .start()    _Returns: [signalR]_
 
 **Description**
