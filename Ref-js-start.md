@@ -10,8 +10,10 @@ Starts the connection so that it can be used to send and received messages. A co
 ## .start()    _Returns: [signalR](reference/js/signalR)_
 
 **Description**
+
 Starts the connection using the default settings.
 
 **Example**
+
     var connection = signalR("foo.ashx");
     connection.start();
