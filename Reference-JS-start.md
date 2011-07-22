@@ -23,7 +23,8 @@ Starts the connection using the default settings.
 Starts the connection using the default settings and executes the passed callback once the connection has been established.
 
 **Parameters**
-****callback()** A callback function to invoke when the connection has been successfully established.**
+
+* **callback()** A callback function to invoke when the connection has been successfully established.**
 
 *Example*
 
