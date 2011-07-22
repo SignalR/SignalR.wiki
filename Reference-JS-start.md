@@ -45,20 +45,19 @@ Starts the connection using the passed settings.
 - **callback()** A callback function to invoke when the connection has been successfully established. Defaults to undefined (no callback).
 
 **Example**
-
+1
     var connection = signalR("foo.ashx");
     connection.start({ transport: "longPolling" }); // only try longPolling, by name  
 
+2
 
     var connection = signalR("foo.ashx");
     connection.start({ transport: signalR.transports.webSockets }); // only try webSockets, by object  
-
-
+3
     var myCustomTransport = makeTransport();
     var connection = signalR("foo.ashx");
     connection.start({ transport: myCustomTransport }); // only try my custom transport object  
-
-
+4
     var connection = signalR("foo.ashx");
     connection.start({ transport: ["longPolling","webSockets"] }); // try longPolling then webSockets  
 
