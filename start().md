@@ -7,10 +7,7 @@ Starts the connection so that it can be used to send and received messages. A co
 * [start( settings )](#start_settings)
 * [start( settings, callback )](#start_settings_callback)
 
----
-
-<span id="start"></span>
-## .start()    _Returns: [signalR]_
+## .start()    _Returns: [signalR]_  {#start}
 
 **Description**
 Starts the connection using the default settings.
