@@ -51,17 +51,17 @@ Starts the connection using the passed settings.
     connection.start({ transport: "longPolling" }); // only try longPolling, by name  
 </pre>
 <pre>
-    var connection = signalR("foo.ashx");
-    connection.start({ transport: signalR.transports.webSockets }); // only try webSockets, by object  
+var connection = signalR("foo.ashx");
+connection.start({ transport: signalR.transports.webSockets }); // only try webSockets, by object  
 </pre>
 <pre>
-    var myCustomTransport = makeTransport();
-    var connection = signalR("foo.ashx");
-    connection.start({ transport: myCustomTransport }); // only try my custom transport object  
+var myCustomTransport = makeTransport();
+var connection = signalR("foo.ashx");
+connection.start({ transport: myCustomTransport }); // only try my custom transport object  
 </pre>
 <pre>
-    var connection = signalR("foo.ashx");
-    connection.start({ transport: ["longPolling","webSockets"] }); // try longPolling then webSockets  
+var connection = signalR("foo.ashx");
+connection.start({ transport: ["longPolling","webSockets"] }); // try longPolling then webSockets  
 </pre>
 
 ## .start( settings, callback )    _Returns: [[signalR|Reference-JS-signalR]]_
@@ -79,8 +79,8 @@ Starts the connection using the passed settings, and executes the passed callbac
 **Example**
 
 <pre>
-    var connection = signalR("foo.ashx");
-    connection.start({ transport: "longPolling" }, function() {
+var connection = signalR("foo.ashx");
+connection.start({ transport: "longPolling" }, function() {
     alert("connection started!");
 });
 </pre>
