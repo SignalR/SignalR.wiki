@@ -47,8 +47,8 @@ Starts the connection using the passed settings.
 **Example**
 
 <pre>
-    var connection = signalR("foo.ashx");
-    connection.start({ transport: "longPolling" }); // only try longPolling, by name  
+var connection = signalR("foo.ashx");
+connection.start({ transport: "longPolling" }); // only try longPolling, by name  
 </pre>
 <pre>
 var connection = signalR("foo.ashx");
