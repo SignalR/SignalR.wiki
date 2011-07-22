@@ -46,14 +46,14 @@ Starts the connection using the passed settings.
 
 **Example**
 
-<code>
+<pre>
     var connection = signalR("foo.ashx");
     connection.start({ transport: "longPolling" }); // only try longPolling, by name  
-</code>
-<code>
+</pre>
+<pre>
     var connection = signalR("foo.ashx");
     connection.start({ transport: signalR.transports.webSockets }); // only try webSockets, by object  
-</code>
+</pre>
 
     var myCustomTransport = makeTransport();
     var connection = signalR("foo.ashx");
