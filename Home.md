@@ -7,4 +7,4 @@
         * Coming soon...
     * Client - JavaScript Library
         * [signalR()](wiki/ref_js_signalR)
-        * [start()](wiki/ref_js_start)
+        * [start()](wiki/ref js start)
