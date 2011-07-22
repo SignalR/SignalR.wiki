@@ -16,3 +16,19 @@ Starts the connection using the default settings.
 
     var connection = signalR("foo.ashx");
     connection.start();
+
+## .start( callback )    _Returns: [[signalR|Reference-JS-signalR]]_
+
+**Description**
+Starts the connection using the default settings and executes the passed callback once the connection has been established.
+
+**Parameters**
+* **callback()** A callback function to invoke when the connection has been successfully established.
+
+*Example*
+
+    var connection = signalR("foo.ashx");
+    connection.start(function() {
+        alert("connection started!");
+    });
+
