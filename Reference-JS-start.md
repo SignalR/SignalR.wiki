@@ -56,7 +56,7 @@ connection.start({ transport: signalR.transports.webSockets }); // only try webS
 </pre>
 <pre>
 var myCustomTransport = makeTransport();
-var connection = signalR("foo.ashx");
+var connection = $.connection("foo.ashx");
 connection.start({ transport: myCustomTransport }); // only try my custom transport object  
 </pre>
 <pre>
