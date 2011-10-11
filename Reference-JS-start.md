@@ -7,7 +7,7 @@ Starts the connection so that it can be used to send and received messages. A co
 * [start( settings )](#start_settings)
 * [start( settings, callback )](#start_settings_callback)
 
-## .start()    _Returns: [[SignalR|SignalR()]]_
+## .start()    _Returns: [[connection|connection]]_
 
 **Description**
 Starts the connection using the default settings.
@@ -17,7 +17,7 @@ Starts the connection using the default settings.
     var connection = $.connection("foo.ashx");
     connection.start();
 
-## .start( callback )    _Returns: [[SignalR|SignalR()]]_
+## .start( callback )    _Returns: [[connection|connection]]_
 
 **Description**
 Starts the connection using the default settings and executes the passed callback once the connection has been established.
@@ -33,7 +33,7 @@ Starts the connection using the default settings and executes the passed callbac
         alert("connection started!");
     });
 
-## .start( settings )    _Returns: [[SignalR|SignalR()]]_
+## .start( settings )    _Returns: [[connection|connection]]_
 
 **Description**
 Starts the connection using the passed settings.
@@ -64,7 +64,7 @@ var connection = $.connection("foo.ashx");
 connection.start({ transport: ["longPolling","webSockets"] }); // try longPolling then webSockets  
 </pre>
 
-## .start( settings, callback )    _Returns: [[SignalR|SignalR()]]_
+## .start( settings, callback )    _Returns: [[connection|connection]]_
 
 **Description**
 Starts the connection using the passed settings, and executes the passed callback once the connection has been established.
