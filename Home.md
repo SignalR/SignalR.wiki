@@ -6,5 +6,5 @@
     * Server - .NET Library
         * Coming soon...
     * Client - JavaScript Library
-        * [[SignalR()|Reference-JS-SignalR]]
-        * [[start()|Reference-JS-start]]
+        * [[SignalR()|SignalR()]]
+        * [[start()|start()]]
