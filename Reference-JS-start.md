@@ -7,17 +7,17 @@ Starts the connection so that it can be used to send and received messages. A co
 * [start( settings )](#start_settings)
 * [start( settings, callback )](#start_settings_callback)
 
-## .start()    _Returns: [[signalR|Reference-JS-signalR]]_
+## .start()    _Returns: [[SignalR|SignalR()]]_
 
 **Description**
 Starts the connection using the default settings.
 
 **Example**
 
-    var connection = signalR("foo.ashx");
+    var connection = $.connection("foo.ashx");
     connection.start();
 
-## .start( callback )    _Returns: [[signalR|Reference-JS-signalR]]_
+## .start( callback )    _Returns: [[SignalR|SignalR()]]_
 
 **Description**
 Starts the connection using the default settings and executes the passed callback once the connection has been established.
@@ -28,12 +28,12 @@ Starts the connection using the default settings and executes the passed callbac
 
 *Example*
 
-    var connection = signalR("foo.ashx");
+    var connection = $.connection("foo.ashx");
     connection.start(function() {
         alert("connection started!");
     });
 
-## .start( settings )    _Returns: [[signalR|Reference-JS-signalR]]_
+## .start( settings )    _Returns: [[SignalR|SignalR()]]_
 
 **Description**
 Starts the connection using the passed settings.
@@ -47,11 +47,11 @@ Starts the connection using the passed settings.
 **Example**
 
 <pre>
-var connection = signalR("foo.ashx");
+var connection = $.connection("foo.ashx");
 connection.start({ transport: "longPolling" }); // only try longPolling, by name  
 </pre>
 <pre>
-var connection = signalR("foo.ashx");
+var connection = $.connection("foo.ashx");
 connection.start({ transport: signalR.transports.webSockets }); // only try webSockets, by object  
 </pre>
 <pre>
@@ -60,11 +60,11 @@ var connection = signalR("foo.ashx");
 connection.start({ transport: myCustomTransport }); // only try my custom transport object  
 </pre>
 <pre>
-var connection = signalR("foo.ashx");
+var connection = $.connection("foo.ashx");
 connection.start({ transport: ["longPolling","webSockets"] }); // try longPolling then webSockets  
 </pre>
 
-## .start( settings, callback )    _Returns: [[signalR|Reference-JS-signalR]]_
+## .start( settings, callback )    _Returns: [[SignalR|SignalR()]]_
 
 **Description**
 Starts the connection using the passed settings, and executes the passed callback once the connection has been established.
@@ -79,7 +79,7 @@ Starts the connection using the passed settings, and executes the passed callbac
 **Example**
 
 <pre>
-var connection = signalR("foo.ashx");
+var connection = $.connection("foo.ashx");
 connection.start({ transport: "longPolling" }, function() {
     alert("connection started!");
 });
