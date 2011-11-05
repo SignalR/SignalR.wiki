@@ -38,3 +38,16 @@ Subscribes to an event that the server can call.
         console.log('Called addMessage(' + value + ')');
     };
 
+### $.connection.hub.start
+Starts the connection for all hubs.
+
+**Example**
+
+    $.connection.hub.start();
+
+## Setting state
+To set state on the hub. Just assign values to properties on the hub object:
+
+    myHub.name = "David";
+
+Whenever a call to the hub the state will be sent to the server.
