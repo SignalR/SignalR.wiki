@@ -2,10 +2,10 @@ To use SignalR with a .NET application, first install the [package](http://nuget
 
     Install-Package SignalR.Client
 
-After doing this, you should be able to connection to SignalR endpoints.
+After doing this, you should be able to connect to SignalR endpoints.
 
 ## Connection
-To connect to a PersistentConnection endpoint, create a connect with the appropriate URL:
+To connect to a PersistentConnection endpoint, create a connection with the appropriate URL:
 
     var connection = new Connection("http://mysite/echo");
 
