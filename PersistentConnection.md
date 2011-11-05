@@ -32,7 +32,7 @@ Called when a new connection is made.
     {
         protected override Task OnConnectedAsync(HttpContextBase context, string clientId)
         {
-            Connection.Broadcast("Client " + clientId + " connected");
+            return Connection.Broadcast("Client " + clientId + " connected");
         }
     }
 
@@ -49,7 +49,7 @@ Called when data is received from on the connection.
     {
         protected override Task OnReceivedAsync(string clientId, string data) 
         {
-            Connection.Broadcast("Client " + clientId + " sent " + data);   
+            return Connection.Broadcast("Client " + clientId + " sent " + data);   
         }
     }
 
@@ -65,7 +65,7 @@ Called when data is received from on the connection.
     {
         protected override Task OnDisconnectAsync(string clientId) 
         {
-            Connection.Broadcast("Client " + clientId + " disconncted");   
+            return Connection.Broadcast("Client " + clientId + " disconncted");   
         }
     }
 
