@@ -59,7 +59,7 @@ Sends data over the connection.
         }
     };
 
-### void Stop
+### void Stop()
 Stops the current connection. 
 
 * Raises the connection.Closed event. 
@@ -69,7 +69,7 @@ Stops the current connection.
 
     connection.Stop();
 
-### Received (event Action\<string\>)
+### event Action\<string\> Received
 Triggered when data is received from the connection.
 
 * The string will be in JSON format.
@@ -81,7 +81,7 @@ Triggered when data is received from the connection.
         Console.WriteLine(data);
     };
 
-### Error (event Action\<Exception\>)
+### event Action\<Exception\> Error
 Triggered when there is an error. Note that the connection is still active even after errors occur. To stop the connection, use conncection.Stop().
 
     connection.Error += ex =>
@@ -89,7 +89,7 @@ Triggered when there is an error. Note that the connection is still active even 
         Console.WriteLine("An error occurred {0}", ex.Message);
     };
 
-### Closed (event Action)
+### event Action Closed
 Triggered when the connection is closed. Calling stop will trigger this event.
 
     connection.Closed += () =>
