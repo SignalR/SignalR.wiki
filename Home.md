@@ -12,3 +12,4 @@
     * Client - JavaScript Library
         * [[Persistent Connections|SignalR JS Client]]
         * [[Hubs|SignalR JS Client]]
+    * [[Extensibility|Extensibility]]
