@@ -31,12 +31,16 @@ Access a client side hub from the generated proxy.
 Subscribes to an event that the server can call.
 
 * **NOTE: The eventName cannot be a method that exists on the server hub (i.e. if the server has a method called Send, you cannot define a client event called send).**
+* **NOTE: In the event handler, this points to the hub instance.**
 
 **Example**
 
     myHub.addMessage = function(value) {
         console.log('Called addMessage(' + value + ')');
     };
+
+### $.connection.hub.clientId
+The client id for the hub connection.
 
 ### $.connection.hub.start
 Starts the connection for all hubs.
@@ -45,9 +49,27 @@ Starts the connection for all hubs.
 
     $.connection.hub.start();
 
-## Setting state
+## Round-tripping state
 To set state on the hub. Just assign values to properties on the hub object:
 
     myHub.name = "David";
 
 Whenever a call to the hub the state will be sent to the server.
+
+Similarly, you can access state set on the server using myHub.property:
+
+    var age = myHub.age;
+
+## Invoking methods on the server
+The proxy will generate methods on each hub for the associated server methods. You can invoke these methods to call a server side hub method.
+
+* Returns jQuery deferred
+* **NOTE: Method names will be camel cased similarly to hub names**
+
+**Example**
+
+    myHub.someMethod()
+         .done(function(result) {
+         })
+         .fail(function(error) {
+         });
