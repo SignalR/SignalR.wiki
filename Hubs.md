@@ -160,3 +160,16 @@ Encapsulates all Connection-specific information about an individual Hub request
 
 ### IPrincipal HubContext.User
 * Gets the user that was part of the initial http request.
+
+## Broadcasting over a Hub from outside of a Hub
+Sometimes you have some arbitrary code in an application that you want to be able to notify all clients connected when some event occurs. An example of this might be a background task that sends data at a certain interval. 
+
+In these scenarios, you can get a the clients property for a Hub by calling Hub.GetClients\<T\>:
+
+    dynamic clients = Hub.GetConnection<MyHub>();
+
+Once you have the clients property, you can call methods like you would if you were inside the hub. You can also get access to the group manager for the hub by casting to an IGroupManager:
+
+    var groupManager = clients as IGroupManager;
+
+**NOTE: This API is far from complete and is subject to change.**
