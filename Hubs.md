@@ -22,6 +22,23 @@ To expose methods on the hub that you want to be callable from the client. Simpl
 
 This makes the Send method callable from any SignalR client.
 
+SignalR will handle the binding of complex objects and arrays of objects automatically.
+
+    public class Person
+    {
+        public string Name { get; set; }
+        public int Age { get; set; }
+    }
+
+    public class MyHub : Hub
+    {
+         public string ExtractName(Person person)
+         {
+             return person.Name;
+         }
+    }
+
+
 ## Server calling the client
 To call client event/methods from the server use the Clients property.
 
@@ -36,7 +53,7 @@ To call client event/methods from the server use the Clients property.
 The above code will invoke the addMessage method on the client with specified data.
 
 ## Calling methods on specific clients or groups
-Invoking methods on the the Clients property on hub will broadcast that message to all connected clients. But there are some cases where we want to send a specific clients or groups. We can use the indexer on the Clients object to specify a group name or a client id. You can also use the Caller property on the Hub to invoke methods on the calling client on the hub.
+Invoking methods on the the Clients property on hub will broadcast that message to all connected clients. But there are some cases where we want to send a message to specific clients or groups. We can use the indexer on the Clients object to specify a group name or a client id. You can also use the Caller property on the Hub to invoke methods on the calling client.
 
     public class MyHub : Hub
     {
