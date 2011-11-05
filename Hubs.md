@@ -183,7 +183,7 @@ Encapsulates all Connection-specific information about an individual Hub request
 ## Broadcasting over a Hub from outside of a Hub
 Sometimes you have some arbitrary code in an application that you want to be able to notify all clients connected when some event occurs. An example of this might be a background task that sends data at a certain interval. 
 
-In these scenarios, you can get a the clients property for a Hub by calling Hub.GetClients\<T\>:
+In these scenarios, you can get a the clients property for a Hub by calling Hub.GetClients\<T\>
 
     dynamic clients = Hub.GetConnection<MyHub>();
 
