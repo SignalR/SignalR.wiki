@@ -126,19 +126,19 @@ Under the covers the **Clients/Caller** property is a dynamic object that wraps 
 ## Hub API
 **NOTE: Hubs are per call, that is, each call from the client to the hub will create a new hub instance. So don't setup static event handlers in hub methods.**
 
-### HubContext Hub.Context
+### HubContext Context
 * Gets the HubContext for this hub request.
 
 ### dynamic Hub.Caller
 * Gets the dynamic object that represents the calling client (i.e the client that invoked the hub method).
 
-### dynamic Hub.Clients
+### dynamic Clients
 * Gets the dynamic object that represents all connected clients.
 
-### IGroupManager Hub.GroupManager
+### IGroupManager GroupManager
 * Gets the group manager for this Hub.
 
-### Task Hub.AddToGroup(string groupName)
+### Task AddToGroup(string groupName)
 Add the calling client to the specified group.
 
 * **groupName** - name of the group to add the client to
@@ -153,7 +153,7 @@ Add the calling client to the specified group.
          }
     }
 
-### Task Hub.RemoveFromGroup(string groupName)
+### Task RemoveFromGroup(string groupName)
 Remove the calling client to the specified group.
 
 * **groupName** - name of the group to remove the client from
@@ -171,13 +171,13 @@ Remove the calling client to the specified group.
 ## HubContext API
 Encapsulates all Connection-specific information about an individual Hub request.
 
-### string HubContext.ClientId
+### string ClientId
 * Gets client id of the client that invoked the hub.
 
-### HttpCookieCollection HubContext.Cookies
+### HttpCookieCollection Cookies
 * Gets the cookies that were part of the initial http request.
 
-### IPrincipal HubContext.User
+### IPrincipal User
 * Gets the user that was part of the initial http request.
 
 ## Broadcasting over a Hub from outside of a Hub
