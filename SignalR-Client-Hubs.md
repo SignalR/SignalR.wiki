@@ -113,3 +113,9 @@ Triggered when data is available for the Subscription.
          dynamic person = args[0];
          Console.WriteLine(person.Name);
     };
+
+## Using Rx with SignalR.Client hub connections
+To use Rx with hub events, call the Observe extension method on IHubProxy:
+
+    IObservable<object[]> observable = myHub.Observe("receive");
+    observable.Subscribe(args => Console.WriteLine(args[0]));
