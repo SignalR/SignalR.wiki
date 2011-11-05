@@ -63,7 +63,7 @@ Subscribes to the event name and calls triggers onData when a messages for the s
 ### Subscription On\<T\>(string eventName, Action\<T\> onData) (Not on WP7)
 Subscribes to the event name and calls triggers onData when a messages for the specified event name is received.
 
-* **NOTE: There are a bunch of generic overloads to On which allow specifying up to 8 parameters (4 on WP7).**
+* **NOTE: There are various generic overloads to On which allow specifying up to 8 parameters (4 on WP7).**
 
 **Example**
 
