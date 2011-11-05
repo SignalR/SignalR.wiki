@@ -94,3 +94,16 @@ Triggered when the connection is closed. Calling stop will trigger this event.
 
 ### long? Connection.MessageId
 * Gets or sets the message id for the current connection.
+
+### IEnumerable\<string\> Groups
+* Gets the groups that this connection are associated with.
+
+## Using Rx with SignalR.Client connections
+We also have an IObserable implementable for the connection object. To use it just call the **AsObservable** extension method.
+
+* Note, to use the Rx Linq extension methods you need to install the NuGet package for [Reactive Extensions](http://nuget.org/List/Packages/Rx-Main)
+
+**Example**
+
+    IObservble<string> observable = connection.AsObservable();
+    observable.Subscribe(data => Console.WriteLine(data));
