@@ -1,1 +1,1 @@
-# SignalR Javascript Client Hubs
+# SignalR Javascript Client (Hubs)
