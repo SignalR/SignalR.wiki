@@ -16,7 +16,7 @@ After doing this, you should be able to connect to SignalR endpoints.
 This documentation explains how to interact with a PersistentConnection, to see the documentation on interacting with Hubs see (Hubs).
 
 ## Connection API
-To connect to a [[PersistentConnection|PersistentConnections]] endpoint, create a connection with the appropriate URL:
+To connect to a [[PersistentConnection|PersistentConnection]] endpoint, create a connection with the appropriate URL:
 
     var connection = new Connection("http://mysite/echo");
 
