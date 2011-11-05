@@ -49,7 +49,12 @@ Sends data over the connection.
     };
 
 ### void Connection.Stop
-Stops the current connection. Raises the connection.Closed event and sets IsActive to false.
+Stops the current connection. 
+
+* Raises the connection.Closed event. 
+* Sets IsActive to false.
+
+**Example**
 
     connection.Stop();
 
@@ -88,4 +93,4 @@ Triggered when the connection is closed. Calling stop will trigger this event.
 * Gets or sets the client Id for the current connection.
 
 ### long? Connection.MessageId
-* Gets or sets the message is id for the current connection.
+* Gets or sets the message id for the current connection.
