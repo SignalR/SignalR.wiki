@@ -1,4 +1,4 @@
-# SignalR Client Hubs
+# SignalR .NET Client (Hubs)
 
 # Setup 
 
