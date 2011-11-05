@@ -10,6 +10,8 @@ Include the following scripts on your page:
 
 **NOTE: In an MVC application use Url.Content to reference scripts.**
 
+## Programming Model
+
 ### $.connection( url )
 Creates a new connection.
 
