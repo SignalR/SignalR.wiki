@@ -1,1 +1,0 @@
-# SignalR Javascript Client (Persistent Connections)
