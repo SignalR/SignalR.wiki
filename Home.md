@@ -4,8 +4,8 @@
     * Coming soon...
 * Reference
     * Server - .NET Library
-        * [[SignalR.Client (Persistent Connections)|SignalR Client]]
-        * [[SignalR.Client (Hubs)|SignalR Client Hubs]]
+        * [[Persistent Connections|SignalR Client]]
+        * [[Hubs|SignalR Client Hubs]]
     * Client - JavaScript Library
-        * [[SignalR()|SignalR()]]
-        * [[start()|start]]
+        * [[Persistent Connections|SignalR JS Client]]
+        * [[Hubs|SignalR JS Client]]
