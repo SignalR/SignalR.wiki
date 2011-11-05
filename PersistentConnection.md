@@ -1,4 +1,4 @@
-# Persistent Connections
+# Persistent Connections (Server)
 A PersistentConnection is an IHttpHandler that has an api for exposing a SignalR service over http.
 
 To create a new endpoint. Create a new class that derives from **PersistentConnection**.
