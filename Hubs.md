@@ -1,4 +1,4 @@
-# Hubs
+# Hubs (Server)
 Hubs provide a higher level MVC style framework over a `PersistentConnection`. If you have different types of messages that you want to send between server and client then hubs is recommended so you don't have to do your own dispatching.
 
 To get started using Hubs, create a class that derives from Hub.
