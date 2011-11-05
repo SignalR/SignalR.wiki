@@ -15,7 +15,7 @@ To make this endpoint accessible, add a route to Application_Start (or something
         RouteTable.Routes.MapConnecton<MyEndPoint>("echo", "echo/{*operation}");
     }
 
-This will expose make /echo a SignalR endpoint.
+This will expose /echo as a SignalR endpoint.
 
 ## PersistentConnection API
 
@@ -37,7 +37,7 @@ Called when a new connection is made.
     }
 
 ### Task PersistentConnection.OnReceivedAsync(string clientId, string data)
-Called when data is received from on the connection.
+Called when data is received on the connection.
 
 * **clientId** - The id of the client that sent the data
 * **data** - The payload received from the client
@@ -54,7 +54,7 @@ Called when data is received from on the connection.
     }
 
 ### Task PersistentConnection.OnDisconnectAsync(string clientId)
-Called when data is received from on the connection.
+Called when a client is disconnected from the connection.
 
 * **clientId** - The id of the client that disconnected
 * **NOTE: You can use OnDisconnect if you just want to do synchronous work and not have to return a Task.**
@@ -70,7 +70,7 @@ Called when data is received from on the connection.
     }
 
 ### Task PersistentConnection.Send(string clientId, object value)
-Sends a message to a specified client.
+Sends a message to the specified client.
 
 * **clientId** - Client id to send the message to
 * **data** - The payload to send
@@ -87,7 +87,7 @@ Sends a message to a specified client.
     }
 
 ### Task PersistentConnection.AddToGroup(string clientId, string groupName)
-Adds a client to a specified group.
+Adds a client to the specified group.
 
 * **clientId** - client id to add to the group
 * **groupName** - name of the group to add the client to
@@ -104,7 +104,7 @@ Adds a client to a specified group.
     }
 
 ### Task PersistentConnection.RemoveFromGroup(string clientId, string groupName)
-Removes a client from a specified group.
+Removes a client from the specified group.
 
 * **clientId** - client id to remove from the group
 * **groupName** - name of the group to remove the client from
@@ -122,7 +122,7 @@ Removes a client from a specified group.
 
 
 ### Task PersistentConnection.SendToGroup(string groupName, object value)
-Sends a message to a specified group.
+Sends a message to the specified group.
 
 * **groupName** - name of the group to send the message to
 * **value** - The payload to send
