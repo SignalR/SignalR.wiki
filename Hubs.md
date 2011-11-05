@@ -58,7 +58,33 @@ Under the covers the **Clients/Caller** property is a dynamic object that wraps 
 
 ## Return types
 * Anything you return from the hub will be serialized into JSON and sent to the client. 
-* You may also return Task/Task<T> from a hub if you need to do async work.
+* You may also return Task/Task\<T\> from a hub if you need to do async work.
+
+**Example**
+
+    public class Person
+    {
+        public string Name { get; set; }
+        public int Age { get; set; }
+    }
+
+    public class MyHub : Hub
+    {
+         public Person Send(string data)
+         {
+             // This will be serialized into JSON
+             return new Person { Name = "John Doe", Age = 40 };
+         }
+         
+         public Task<int> AsyncWork() {
+             return Task.Factory.StartNew(() => 
+             {
+                 // Don't do this in the real world
+                 Thread.Sleep(500);
+                 return 10;
+             });
+         }
+    }
 
 ## Round-tripping state between client and server
 * Any state sent from the client can be accessed via the Caller property.
@@ -77,9 +103,6 @@ Under the covers the **Clients/Caller** property is a dynamic object that wraps 
              Caller.name = "SignalR";
          }
     }
-
-    
-
 
 ## Hub API
 **NOTE: Hubs are per call, that is, each call from the client to the hub will create a new hub instance. So don't setup static event handlers in hub methods.**
