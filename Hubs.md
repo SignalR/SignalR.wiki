@@ -185,7 +185,9 @@ In these scenarios, you can get a the clients property for a Hub by calling Hub.
 
     dynamic clients = Hub.GetConnection<MyHub>();
 
-Once you have the clients property, you can call methods like you would if you were inside the hub. You can also get access to the group manager for the hub by casting to an IGroupManager:
+Once you have the clients property, you can call methods like you would if you were inside the hub. 
+
+You can also get access to the group manager for the hub by casting to an IGroupManager:
 
     var groupManager = clients as IGroupManager;
 
