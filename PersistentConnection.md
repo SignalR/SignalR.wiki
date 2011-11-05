@@ -141,3 +141,10 @@ Sends a message to a specified group.
 ### IConnection PersistentConnection.Connection
 * Gets the IConnection for this PersistentConnection.
 
+## IConnection API
+
+### Task IConnection.Broadcast(object value)
+Broadcasts a message to all on this connection.
+
+* **NOTE: the value is JSON serialized**
+
