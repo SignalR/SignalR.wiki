@@ -48,7 +48,7 @@ Creates a new connection.
 
 ### connection.start( )
 Starts the connection using the default settings.
-**NOTE: A connection cannot send or receive messages until the start method has been called and the connection successfully established.**
+* **NOTE: A connection cannot send or receive messages until the start method has been called and the connection successfully established.**
 
 ### connection.start( callback )
 Starts the connection using the default settings and executes the passed callback once the connection has been established.
