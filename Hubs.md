@@ -51,6 +51,7 @@ To call client event/methods from the server use the Clients property.
     }
 
 The above code will invoke the addMessage method on the client with specified data.
+
 **NOTE: Parameters passed to the method will be JSON serialized before being sent to the client**
 
 ## Calling methods on specific clients or groups
