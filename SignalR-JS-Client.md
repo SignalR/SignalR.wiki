@@ -46,10 +46,19 @@ Creates a new connection.
 ### connection.sending( handler )
 * **handler** - A function to execute before the transport establishes a connection to the server.
 
+### connection.start( )
+Starts the connection using the default settings.
+**NOTE: A connection cannot send or receive messages until the start method has been called and the connection successfully established.**
+
+### connection.start( callback )
+Starts the connection using the default settings and executes the passed callback once the connection has been established.
+
+### connection.start( settings  )
+Starts the connection using the passed settings.
+
 ### connection.send( data )
 * **data** - data to send over the connection.
 
 **Example**
 
     connection.send("Hello World");
-
