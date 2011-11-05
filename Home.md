@@ -4,7 +4,7 @@
     * Coming soon...
 * Reference
     * Server - .NET Library
-        * [[Persistent Connections|PersitentConnection]]
+        * [[Persistent Connections|PersistentConnection]]
         * [[Hubs|Hubs]]
     * Client - .NET Library
         * [[Persistent Connections|SignalR Client]]
