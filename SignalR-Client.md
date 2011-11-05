@@ -38,7 +38,7 @@ Starts the connection.
         }
     });
 
-### Task Connection.Send(string)
+### Task Connection.Send(string data)
 Sends data over the connection.
 
 * Returns a task that represents when the send operation is complete.
