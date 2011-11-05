@@ -13,7 +13,7 @@ To connect to a hub using SignalR, create a HubConnection with the appropriate u
 
     var connection = new HubConnection("http://mysite/");
 
-### IHubProxy HubConnection.CreateProxy(string hubName)
+### IHubProxy CreateProxy(string hubName)
 Creates a client side proxy to the hub on the server side.
 
 * Returns an IHubProxy.
@@ -23,7 +23,7 @@ Creates a client side proxy to the hub on the server side.
 
     IHubProxy myHub = connection.CreateProxy("MySite.MyHub");
 
-### Task HubConnection.Start()
+### Task Start()
 Starts the connection for all hubs.
 
 * **NOTE: Make sure to subscribe for events before calling start.**
@@ -32,7 +32,7 @@ Starts the connection for all hubs.
 The hub proxy object can be used to subscribe to events and invoke methods on the server side hub.
 To create a hub proxy, use HubConnection.CreateProxy.
 
-### Subscription IHubProxy.Subscribe(string eventName)
+### Subscription Subscribe(string eventName)
 Subscribes for notifications on the specified event.
 
 * Returns a Subscription object.
@@ -115,7 +115,7 @@ Provides typed access to the state object on the hub.
 ## Subscription API
 A subscription can be used to add or remove event handlers for a specific hub event. Create new subscriptions with hubProxy.Subscribe.
 
-### Subscription.Data (event Action\<object[]\>)
+### Data (event Action\<object[]\>)
 Triggered when data is available for the Subscription.
 
 * The arguments in the event handers represent arguments from the server side triggering of the event.
