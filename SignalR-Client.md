@@ -14,7 +14,8 @@ Starts the connection.
 
 * Returns a task that represents when negotiation is complete.
 
-A
+**Example**
+
     connection.Start().ContinueWith(task => 
     {
         if(task.IsFaulted) 
@@ -33,6 +34,7 @@ Sends data over the connection.
 
 * Returns a task that represents when the send operation is complete.
 
+**Example**
 
     connection.Send("Hello").ContinueWith(task =>
     {
@@ -55,6 +57,8 @@ Stops the current connection. Raises the connection.Closed event and sets IsActi
 Triggered when data is received from the connection.
 
 * The string will be in JSON format.
+
+**Example**
 
     connection.Received += data => 
     {
