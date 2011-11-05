@@ -69,6 +69,23 @@ Called when a client is disconnected from the connection.
         }
     }
 
+### Task PersistentConnection.OnErrorAsync(string clientId)
+Called when an error occurs on the connection.
+
+* **clientId** - The id of the client the error occured on
+* **NOTE: You can use OnError if you just want to do synchronous work and not have to return a Task.**
+
+**Example**
+
+    public class MyEndPoint : PersistentConnection 
+    {
+        protected override Task OnErrorAsync(string clientId) 
+        {
+            return Connection.Broadcast("Error with " + clientId);   
+        }
+    }
+
+
 ### Task PersistentConnection.Send(string clientId, object value)
 Sends a message to the specified client.
 
