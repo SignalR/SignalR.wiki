@@ -7,7 +7,7 @@ See SignalR Client for instructions on how to get started with SignalR.Client.
 ## HubConnection API
 To connect to a hub using SignalR, create a HubConnection with the appropriate url. 
 
-* Note: This url will not point to a specific handler. But will instead point to the root of your site.
+* **NOTE: This url will not point to a specific handler. But will instead point to the root of your site.**
 
 **Example**
 
@@ -25,6 +25,8 @@ Creates a client side proxy to the hub on the server side.
 
 ### Task HubConnection.Start()
 Starts the connection for all hubs.
+
+* **NOTE: Make sure to subscribe for events before calling start.**
 
 ## IHubProxy API
 The hub proxy object can be used to subscribe to events and invoke methods on the server side hub.
