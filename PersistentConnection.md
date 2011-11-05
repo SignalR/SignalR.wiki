@@ -19,7 +19,7 @@ This will expose /echo as a SignalR endpoint.
 
 ## PersistentConnection API
 
-### Task PersistentConnection.OnConnectedAsync(HttpContextBase context, string clientId)
+### Task OnConnectedAsync(HttpContextBase context, string clientId)
 Called when a new connection is made.
 
 * **context** - The HttpContext associated with this connection.
@@ -36,7 +36,7 @@ Called when a new connection is made.
         }
     }
 
-### Task PersistentConnection.OnReceivedAsync(string clientId, string data)
+### Task OnReceivedAsync(string clientId, string data)
 Called when data is received on the connection.
 
 * **clientId** - The id of the client that sent the data
@@ -53,7 +53,7 @@ Called when data is received on the connection.
         }
     }
 
-### Task PersistentConnection.OnDisconnectAsync(string clientId)
+### Task OnDisconnectAsync(string clientId)
 Called when a client is disconnected from the connection.
 
 * **clientId** - The id of the client that disconnected
@@ -69,7 +69,7 @@ Called when a client is disconnected from the connection.
         }
     }
 
-### Task PersistentConnection.OnErrorAsync(string clientId)
+### Task OnErrorAsync(string clientId)
 Called when an error occurs on the connection.
 
 * **clientId** - The id of the client the error occured on
@@ -86,7 +86,7 @@ Called when an error occurs on the connection.
     }
 
 
-### Task PersistentConnection.Send(string clientId, object value)
+### Task Send(string clientId, object value)
 Sends a message to the specified client.
 
 * **clientId** - Client id to send the message to
@@ -103,7 +103,7 @@ Sends a message to the specified client.
         }
     }
 
-### Task PersistentConnection.AddToGroup(string clientId, string groupName)
+### Task AddToGroup(string clientId, string groupName)
 Adds a client to the specified group.
 
 * **clientId** - client id to add to the group
@@ -120,7 +120,7 @@ Adds a client to the specified group.
         }
     }
 
-### Task PersistentConnection.RemoveFromGroup(string clientId, string groupName)
+### Task RemoveFromGroup(string clientId, string groupName)
 Removes a client from the specified group.
 
 * **clientId** - client id to remove from the group
@@ -138,7 +138,7 @@ Removes a client from the specified group.
     }
 
 
-### Task PersistentConnection.SendToGroup(string groupName, object value)
+### Task SendToGroup(string groupName, object value)
 Sends a message to the specified group.
 
 * **groupName** - name of the group to send the message to
@@ -155,12 +155,12 @@ Sends a message to the specified group.
         }
     }
 
-### IConnection PersistentConnection.Connection
+### IConnection Connection
 * Gets the IConnection for this PersistentConnection.
 
 ## IConnection API
 
-### Task IConnection.Broadcast(object value)
+### Task Broadcast(object value)
 Broadcasts a message to all on this connection.
 
 * **NOTE: the value is JSON serialized**
