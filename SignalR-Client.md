@@ -107,19 +107,6 @@ Triggered when the connection is closed. Calling stop will trigger this event.
 ### IEnumerable\<string\> Groups
 * Gets the groups that this connection are associated with.
 
-## Code Sample
-
-    var connection = new Connection("http://localhost/echo");
-    connection.Received += data => 
-    {
-        Console.WriteLine(data);
-    };
-
-    connection.Start().ContinueWith(task => 
-    {
-        connection.Send("From C#");
-    });
-
 ## Using Rx with SignalR.Client connections
 We also have an IObserable implementable for the connection object. To use it just call the **AsObservable** extension method.
 
