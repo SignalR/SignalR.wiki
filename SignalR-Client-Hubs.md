@@ -1,6 +1,6 @@
 # SignalR .NET Client (Hubs)
 
-# Setup 
+## Setup 
 
 See SignalR Client for instructions on how to get started with SignalR.Client.
 
