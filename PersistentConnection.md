@@ -69,6 +69,74 @@ Called when data is received from on the connection.
         }
     }
 
+### Task PersistentConnection.Send(string clientId, object value)
+Sends a message to a specified client.
+
+* **clientId** - Client id to send the message to
+* **data** - The payload to send
+* **NOTE: Objects will be JSON serialized**
+
+**Example**
+
+    public class MyEndPoint : PersistentConnection 
+    {
+        protected override Task OnReceivedAsync(string clientId, string data) 
+        {
+            return Send(clientId, data);   
+        }
+    }
+
+### Task PersistentConnection.AddToGroup(string clientId, string groupName)
+Adds a client to a specified group.
+
+* **clientId** - client id to add to the group
+* **groupName** - name of the group to add the client to
+* **NOTE: The task returned from this method does not mean the client was successfully added to the group.**
+
+**Example**
+
+    public class MyEndPoint : PersistentConnection 
+    {
+        protected override Task OnReceivedAsync(string clientId, string data) 
+        {
+            return AddToGroup(clientId, "foo");   
+        }
+    }
+
+### Task PersistentConnection.RemoveFromGroup(string clientId, string groupName)
+Removes a client from a specified group.
+
+* **clientId** - client id to remove from the group
+* **groupName** - name of the group to remove the client from
+* **NOTE: The task returned from this method does not mean the client was successfully added to the group.**
+
+**Example**
+
+    public class MyEndPoint : PersistentConnection 
+    {
+        protected override Task OnReceivedAsync(string clientId, string data) 
+        {
+            return RemoveFromGroup(clientId, "foo");   
+        }
+    }
+
+
+### Task PersistentConnection.SendToGroup(string groupName, object value)
+Sends a message to a specified group.
+
+* **groupName** - name of the group to send the message to
+* **value** - The payload to send
+* **NOTE: Objects will be JSON serialized**
+
+**Example**
+
+    public class MyEndPoint : PersistentConnection 
+    {
+        protected override Task OnReceivedAsync(string clientId, string data) 
+        {
+            SendToGroup("foo", data);   
+        }
+    }
 
 ### IConnection PersistentConnection.Connection
 * Gets the IConnection for this PersistentConnection.
