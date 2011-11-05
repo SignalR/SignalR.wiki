@@ -2,7 +2,7 @@
 
 ## Setup 
 
-See SignalR Client for instructions on how to get started with SignalR.Client.
+See [[SignalR Client|SignalR Client]] for instructions on how to get started with SignalR.Client.
 
 ## HubConnection API
 To connect to a hub using SignalR, create a HubConnection with the appropriate url. 
