@@ -4,7 +4,7 @@
     * Coming soon...
 * Reference
     * Server - .NET Library
-        * Coming soon...
+        * [[SignalR.Client|SignalR Client]]
     * Client - JavaScript Library
         * [[SignalR()|SignalR()]]
         * [[start()|start]]
