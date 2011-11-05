@@ -20,7 +20,7 @@ To connect to a PersistentConnection endpoint, create a connection with the appr
 
     var connection = new Connection("http://mysite/echo");
 
-### Task Connection.Start()
+### Task Start()
 Starts the connection.
 
 * Returns a task that represents when negotiation is complete.
@@ -40,7 +40,7 @@ Starts the connection.
         }
     });
 
-### Task Connection.Send(string data)
+### Task Send(string data)
 Sends data over the connection.
 
 * Returns a task that represents when the send operation is complete.
@@ -59,7 +59,7 @@ Sends data over the connection.
         }
     };
 
-### void Connection.Stop
+### void Stop
 Stops the current connection. 
 
 * Raises the connection.Closed event. 
@@ -69,7 +69,7 @@ Stops the current connection.
 
     connection.Stop();
 
-### Connection.Received (event Action\<string\>)
+### Received (event Action\<string\>)
 Triggered when data is received from the connection.
 
 * The string will be in JSON format.
@@ -81,7 +81,7 @@ Triggered when data is received from the connection.
         Console.WriteLine(data);
     };
 
-### Connection.Error (event Action\<Exception\>)
+### Error (event Action\<Exception\>)
 Triggered when there is an error. Note that the connection is still active even after errors occur. To stop the connection, use conncection.Stop().
 
     connection.Error += ex =>
@@ -89,7 +89,7 @@ Triggered when there is an error. Note that the connection is still active even 
         Console.WriteLine("An error occurred {0}", ex.Message);
     };
 
-### Connection.Closed (event Action)
+### Closed (event Action)
 Triggered when the connection is closed. Calling stop will trigger this event.
 
     connection.Closed += () =>
@@ -97,17 +97,14 @@ Triggered when the connection is closed. Calling stop will trigger this event.
         Console.WriteLine("Connection with client id {0} closed", connection.ClientId);
     };
 
-### bool Connection.IsActive
+### bool IsActive
 * Gets a boolean value indicating if connection is still active.
 
-### string Connection.ClientId
+### string ClientId
 * Gets or sets the client Id for the current connection.
 
-### long? Connection.MessageId
+### long? MessageId
 * Gets or sets the message id for the current connection.
-
-### IEnumerable\<string\> Groups
-* Gets the groups that this connection are associated with.
 
 ## Using Rx with SignalR.Client connections
 We also have an IObserable implementable for the connection object. To use it just call the **AsObservable** extension method.
