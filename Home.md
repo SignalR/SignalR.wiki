@@ -7,4 +7,4 @@
         * Coming soon...
     * Client - JavaScript Library
         * [[SignalR()|SignalR()]]
-        * [[start()|start()]]
+        * [[start|start()]]
