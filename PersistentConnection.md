@@ -134,7 +134,7 @@ Sends a message to a specified group.
     {
         protected override Task OnReceivedAsync(string clientId, string data) 
         {
-            SendToGroup("foo", data);   
+            return SendToGroup("foo", data);   
         }
     }
 
