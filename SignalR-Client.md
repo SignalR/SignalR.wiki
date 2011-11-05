@@ -10,6 +10,8 @@ To use SignalR with a Windows Phone application, install [SignalR.Client.WP7](ht
 
 After doing this, you should be able to connect to SignalR endpoints.
 
+This documentation explains how to interact with a PersistentConnection, to see the documentation on interacting with Hubs see (Hubs).
+
 ## Connection
 To connect to a PersistentConnection endpoint, create a connection with the appropriate URL:
 
