@@ -99,6 +99,17 @@ Invokes a server side hub method.
         Console.WriteLine("Value from server {0}", task.Result);
     });
 
+### object this[string name]
+This indexer provides access to the state objects that can be set between server and client.
+
+    myHub["name"] = "Hello";
+
+### T GetValue\<T\>() (extension method)
+Provides typed access to the state object on the hub.
+
+    var person = myHub.GetValue<Person>("person");
+    Console.WriteLine(person.Name);
+
 ## Subscription API
 A subscription can be used to add or remove event handlers for a specific hub event. Create new subscriptions with hubProxy.Subscribe.
 
