@@ -72,7 +72,7 @@ Invoking methods on the the Clients property will broadcast that message to all 
          }
     }
 
-## How it works
+### How it works
 Under the covers the **Clients/Caller** property is a dynamic object that wraps an IConnection. Method calls on that object call Broadcast with method invocation data that the clients interprets.
 
 ## Return types
