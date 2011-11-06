@@ -2,7 +2,7 @@
 This quickstart was designed to get you up and running quickly with a working SignalR sample using Hubs. For more details, See the [[documentation|Hubs]].
 
 ## Setup
-Go to NuGet and install the SignalR package into a WebApplication:
+Go to NuGet and install the SignalR package into a **WebApplication**:
 
     Install-Package SignalR
 
