@@ -17,6 +17,7 @@ Create a class the derives from Hub:
     }
 
 ## Client
+### Javascript + HTML
 
     <script src="Scripts/jquery-1.6.2.min.js" type="text/javascript"></script>
     <script src="Scripts/jquery.signalR.min.js" type="text/javascript"></script>
