@@ -2,7 +2,7 @@
 
 * [[Getting Started|Getting Started]]
 * Walkthroughs
-    * Coming soon...
+    * [[Persistent Connections|Walkthrough Persistent Connections]]
 * [[Concepts|Concepts]]
 * Reference
     * Server - .NET Library
