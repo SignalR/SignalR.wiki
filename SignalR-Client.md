@@ -3,15 +3,7 @@
 The SignalR client works with WP7 applications as well as .net applications.
 
 # Setup
-To use SignalR with a .NET application, install [SignalR.Client](http://nuget.org/List/Packages/SignalR.Client):
-
-    Install-Package SignalR.Client
-
-To use SignalR with a Windows Phone application, install [SignalR.Client.WP7](http://nuget.org/List/Packages/SignalR.Client.WP7):
-
-    Install-Package SignalR.Client.WP7
-
-After doing this, you should be able to connect to SignalR endpoints.
+See the [[Getting Started|Getting Started]] page to find the appropriate package.
 
 This documentation explains how to interact with a [[PersistentConnection|PersistentConnection]], to see the documentation on interacting with Hubs see [[SignalR Client Hubs|SignalR Client Hubs]].
 
