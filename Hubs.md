@@ -136,7 +136,7 @@ Unlike PersistentConnections, Hubs don't have a Disconnect event. To detect disc
         }
     }
 
-Whenever a client disconnects the Disconnect method will be invoked on all hubs that implement IDisconnect. When this method is called you can use Context.ClientId to access the client that disconnected.
+Whenever a client disconnects, the Disconnect method will be invoked on all hubs that implement IDisconnect. When this method is called you can use Context.ClientId to access the client that disconnected.
 
 **NOTE: This method is called from the server, that means state on the Caller object, as well as the HubContext's User and Cookies will not be populated.**
 
