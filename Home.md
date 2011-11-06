@@ -16,3 +16,4 @@
         * [[Persistent Connections|SignalR JS Client]]
         * [[Hubs|SignalR JS Client Hubs]]
     * [[Extensibility|Extensibility]]
+    * [[Scaling Out SignalR|Scaling Out SignalR]]
