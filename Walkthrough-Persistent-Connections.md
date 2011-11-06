@@ -2,6 +2,7 @@
 ## Server
 Create a class the derives from PersistentConnection:
 
+    using System.Threading.Tasks;
     using SignalR;
     
     public class MyConnection : PersistentConnection {
