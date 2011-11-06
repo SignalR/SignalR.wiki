@@ -1,5 +1,6 @@
 # Documentation
 
+* [[Getting Started|Getting Started]]
 * Walkthroughs
     * Coming soon...
 * [[Concepts|Concepts]]
