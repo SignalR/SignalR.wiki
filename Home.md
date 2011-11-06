@@ -1,10 +1,11 @@
 # Documentation
 
 * [[Getting Started|Getting Started]]
+* [[Concepts|Concepts]]
+* [[Architecture|Architecture]]
 * **Quickstart**
     * [[Persistent Connections|QuickStart Persistent Connections]]
     * [[Hubs|QuickStart Hubs]]
-* [[Concepts|Concepts]]
 * **Reference**
     * **Server - .NET Library**
         * [[Persistent Connections|PersistentConnection]]
