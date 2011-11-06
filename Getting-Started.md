@@ -13,3 +13,11 @@ SignalR is broken up into a few packages:
 * [SignalR.Client.WP7](http://nuget.org/List/Packages/SignalR.Client) - Windows Phone client for SignalR
 
 * [SignalR.Ninject](http://nuget.org/List/Packages/SignalR.Ninject) - Ninject dependeny resolver for SignalR
+
+<script type="text/javascript">
+    (function () {
+        var nb = document.createElement('script'); nb.type = 'text/javascript'; nb.async = true;
+        nb.src = 'http://s.prabir.me/nuget-button/0.2.1/nuget-button.min.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(nb, s);
+    })();
+</script>
