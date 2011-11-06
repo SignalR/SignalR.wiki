@@ -8,3 +8,5 @@ SignalR tracks clients by a client id. This is the id assigned to the client aft
 ## Message Id
 
 ## Groups
+
+## Transports
