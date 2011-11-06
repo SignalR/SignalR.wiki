@@ -1,14 +1,15 @@
 # Documentation
 
 * [[Getting Started|Getting Started]]
-* [[Concepts|Concepts]]
-* [[Architecture|Architecture]]
 * **Quickstart**
     * [[Persistent Connections|QuickStart Persistent Connections]]
     * [[Hubs|QuickStart Hubs]]
+* [[Concepts|Concepts]]
+* [[Architecture|Architecture]]
 * [[Extensibility|Extensibility]]
 * [[Scaling Out SignalR|Scaling Out SignalR]]
 * [[WebSockets|WebSockets]]
+* [[Performance|Performance]]
 * **Reference**
     * **Server - .NET Library**
         * [[Persistent Connections|PersistentConnection]]
