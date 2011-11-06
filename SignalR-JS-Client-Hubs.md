@@ -17,10 +17,11 @@ SignalR registers some code to run at application start time that finds all hubs
 
 ## Programming Model
 
-### $.connection.{hubName}
+### $.connection.{hub}
 Access a client side hub from the generated proxy.
 
 * Returns a Hub.
+* **hub** - Name of the hub on the server.
 * **NOTE: The name of the hub is camel cased (i.e. if the server Hub is MyHub the property on connection will be myHub)**
 
 **Example**
@@ -44,14 +45,18 @@ Starts the connection for all hubs.
 
     $.connection.hub.start();
 
+## Exposing methods on the client for the server to invoke
+The javascript client can declare methods that the server can invoke. To expose these methods, declare a function on the client side hub.
+
+* **NOTE: The function on the client side hub cannot be a method that exists on the server hub (i.e. if the server has a method called Send, you cannot define a client event called send).**
+
 ### hub.{method} = callback
-Subscribes to an event that the server can call.
+Declares a function the server can invoke.
 
 * **method** - name of the client side method.
 * **callback** - A function to execute when the server invokes the method.
 
-* **NOTE: The method on the client side hub cannot be a method that exists on the server hub (i.e. if the server has a method called Send, you cannot define a client event called send).**
-* **NOTE: In the event handler, this points to the hub instance.**
+* **NOTE: In the callback, *this* points to the hub instance.**
 
 **Example**
 
