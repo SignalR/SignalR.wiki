@@ -28,7 +28,7 @@ Make a route for your connection:
     }
 
 ## Client
-### Javascript
+### Javascript + HTML
 Add these scripts to your page:
 
     <script src="Scripts/jquery-1.6.2.min.js" type="text/javascript"></script>
