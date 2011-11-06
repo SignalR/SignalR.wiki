@@ -74,7 +74,10 @@ Triggered when data is received from the connection.
     };
 
 ### event Action\<Exception\> Error
-Triggered when there is an error. Note that the connection is still active even after errors occur. To stop the connection, use conncection.Stop().
+Triggered when there is an error. 
+
+* **NOTE: The connection is still active even after errors occur. To stop the connection, use conncection.Stop().**
+* **NOTE: After an error, the long polling transport will wait 2 seconds before trying to reconnect to the server.**
 
     connection.Error += ex =>
     {
