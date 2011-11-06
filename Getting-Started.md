@@ -10,7 +10,7 @@ SignalR is broken up into a few packages:
 
 * [SignalR.Client](http://nuget.org/List/Packages/SignalR.Client) - .NET client for SignalR
 
-* [SignalR.Client.WP7](http://nuget.org/List/Packages/SignalR.Client) - Windows Phone client for SignalR
+* [SignalR.Client.WP7](http://nuget.org/List/Packages/SignalR.Client.WP7) - Windows Phone client for SignalR
 
 * [SignalR.Ninject](http://nuget.org/List/Packages/SignalR.Ninject) - Ninject dependeny resolver for SignalR
 
