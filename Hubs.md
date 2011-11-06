@@ -123,6 +123,23 @@ Under the covers the **Clients/Caller** property is a dynamic object that wraps 
          }
     }
 
+## Detecting disconnect in Hubs
+Unlike PersistentConnections, Hubs don't have a Disconnect event. To detect disconnect when using hubs, implement the IDisconnect interface:
+
+    public class MyHub : Hub, IDisconnect
+    {
+        public void Disconnect()
+        {
+            // Query the database to find the user by it's client id.
+            var user = db.Users.Where(u => u.ClientId == Context.ClientId);
+            Clients.disconnected(user.Name);
+        }
+    }
+
+Whenever a client disconnects the Disconnect method will be invoked on all hubs that implement IDisconnect. When this method is called you can use Context.ClientId to access the client that disconnected.
+
+**NOTE: This method is called from the server, that means state on the Caller object, as well as the HubContext's User and Cookies will not be populated.**
+
 ## Hub API
 **NOTE: Hubs are per call, that is, each call from the client to the hub will create a new hub instance. So don't setup static event handlers in hub methods.**
 
