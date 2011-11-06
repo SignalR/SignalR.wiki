@@ -65,3 +65,9 @@ Starts the connection using the passed settings.
 **Example**
 
     connection.send("Hello World");
+
+### connection.clientId
+* Gets or sets the client id for the current connection.
+
+### connection.messageId
+* Gets or sets the message id for the current connection.
