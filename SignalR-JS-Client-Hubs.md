@@ -17,7 +17,7 @@ SignalR registers some code to run at application start time that finds all hubs
 
 ## Programming Model
 
-### $.connection.hubName
+### $.connection.{hubName}
 Access a client side hub from the generated proxy.
 
 * Returns a Hub.
@@ -26,6 +26,21 @@ Access a client side hub from the generated proxy.
 **Example**
 
     var myHub = $.connecton.myHub;
+
+### $.connection.hub
+The connection for all hubs (url points to /signlar).
+
+* Returns a [[connection|SignalR JS Client]]
+
+### $.connection.hub.clientId
+The client id for the hub connection.
+
+### $.connection.hub.start
+Starts the connection for all hubs.
+
+**Example**
+
+    $.connection.hub.start();
 
 ### hub.eventName = callback
 Subscribes to an event that the server can call.
@@ -38,16 +53,6 @@ Subscribes to an event that the server can call.
     myHub.addMessage = function(value) {
         console.log('Called addMessage(' + value + ')');
     };
-
-### $.connection.hub.clientId
-The client id for the hub connection.
-
-### $.connection.hub.start
-Starts the connection for all hubs.
-
-**Example**
-
-    $.connection.hub.start();
 
 ## Round-tripping state
 To set state on the hub. Just assign values to properties on the hub object:
