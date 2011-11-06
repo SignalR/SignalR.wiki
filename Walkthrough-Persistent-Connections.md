@@ -1,4 +1,7 @@
 # QuickStart (Persistent Connections)
+
+This quickstart was designed to get you up and running quickly with a working SignalR sample. For more details on Persistent Connections. See the [[documentation|PersistentConnection]].
+
 ## Server
 Create a class the derives from PersistentConnection:
 
