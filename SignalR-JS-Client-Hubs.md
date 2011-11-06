@@ -35,8 +35,10 @@ The connection for all hubs (url points to /signlar).
 ### $.connection.hub.clientId
 The client id for the hub connection.
 
-### $.connection.hub.start
+### $.connection.hub.start()
 Starts the connection for all hubs.
+
+* See other overloads to [[start()|SignalR JS Client]]
 
 **Example**
 
