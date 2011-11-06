@@ -44,10 +44,13 @@ Starts the connection for all hubs.
 
     $.connection.hub.start();
 
-### hub.eventName = callback
+### hub.{method} = callback
 Subscribes to an event that the server can call.
 
-* **NOTE: The eventName cannot be a method that exists on the server hub (i.e. if the server has a method called Send, you cannot define a client event called send).**
+* **method** - name of the client side method.
+* **callback** - A function to execute when the server invokes the method.
+
+* **NOTE: The method on the client side hub cannot be a method that exists on the server hub (i.e. if the server has a method called Send, you cannot define a client event called send).**
 * **NOTE: In the event handler, this points to the hub instance.**
 
 **Example**
