@@ -79,6 +79,8 @@ Triggered when there is an error.
 * **NOTE: The connection is still active even after errors occur. To stop the connection, use conncection.Stop().**
 * **NOTE: After an error, the long polling transport will wait 2 seconds before trying to reconnect to the server.**
 
+**Example**
+
     connection.Error += ex =>
     {
         Console.WriteLine("An error occurred {0}", ex.Message);
