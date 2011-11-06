@@ -1,7 +1,7 @@
 # Documentation
 
 * [[Getting Started|Getting Started]]
-* Walkthroughs
+* Quickstart
     * [[Persistent Connections|Walkthrough Persistent Connections]]
 * [[Concepts|Concepts]]
 * Reference
