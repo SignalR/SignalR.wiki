@@ -14,3 +14,4 @@ SignalR is broken up into a few packages:
 
 * [SignalR.Ninject](http://nuget.org/List/Packages/SignalR.Ninject) - Ninject dependeny resolver for SignalR
 
+* [SignalR.WebSockets](http://nuget.org/List/Packages/SignalR.WebSockets) - WebSocket transport for SignalR
