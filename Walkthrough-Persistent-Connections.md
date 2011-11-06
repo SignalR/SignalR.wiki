@@ -2,6 +2,12 @@
 
 This quickstart was designed to get you up and running quickly with a working SignalR sample using a PersistentConnection. For more details, See the [[documentation|PersistentConnection]].
 
+## Setup
+Go to NuGet and install the SignalR package into a **WebApplication**:
+
+    Install-Package SignalR
+
+
 ## Server
 Create a class the derives from PersistentConnection:
 
