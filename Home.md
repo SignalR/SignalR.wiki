@@ -3,11 +3,11 @@
 * [[Getting Started|Getting Started]]
 * [[Concepts|Concepts]]
 * [[Architecture|Architecture]]
-* [[Extensibility|Extensibility]]
-* [[Scaling Out SignalR|Scaling Out SignalR]]
 * **Quickstart**
     * [[Persistent Connections|QuickStart Persistent Connections]]
     * [[Hubs|QuickStart Hubs]]
+* [[Extensibility|Extensibility]]
+* [[Scaling Out SignalR|Scaling Out SignalR]]
 * **Reference**
     * **Server - .NET Library**
         * [[Persistent Connections|PersistentConnection]]
