@@ -123,7 +123,7 @@ Under the covers the **Clients/Caller** property is a dynamic object that wraps 
          }
     }
 
-## Detecting disconnect in Hubs
+## Detecting disconnected clients in Hubs
 Unlike PersistentConnections, Hubs don't have a Disconnect event. To detect disconnect when using hubs, implement the IDisconnect interface:
 
     public class MyHub : Hub, IDisconnect
