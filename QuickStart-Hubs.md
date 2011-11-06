@@ -35,7 +35,12 @@ Create a class the derives from Hub:
         $("#broadcast").click(function () {
             // Call the chat method on the server
             chat.send($('#msg').val())
-                .fail(function(e) { alert(e); })
+                .done(function() {
+                    console.log('Success!')
+                })
+                .fail(function(e) { 
+                    console.warn(e); 
+                })
         });
         
         // Start the connection
