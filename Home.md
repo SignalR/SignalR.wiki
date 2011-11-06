@@ -8,6 +8,7 @@
     * [[Hubs|QuickStart Hubs]]
 * [[Extensibility|Extensibility]]
 * [[Scaling Out SignalR|Scaling Out SignalR]]
+* [[WebSockets|WebSockets]]
 * **Reference**
     * **Server - .NET Library**
         * [[Persistent Connections|PersistentConnection]]
