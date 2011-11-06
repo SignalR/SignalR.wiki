@@ -10,6 +10,6 @@
         * [[Persistent Connections|SignalR Client]]
         * [[Hubs|SignalR Client Hubs]]
     * Client - JavaScript Library
-        * [[Persistent Connections|SignalR JS Client Hubs]]
-        * [[Hubs|SignalR JS Client]]
+        * [[Persistent Connections|SignalR JS Client]]
+        * [[Hubs|SignalR JS Client Hubs]]
     * [[Extensibility|Extensibility]]
