@@ -2,7 +2,8 @@
 
 * [[Getting Started|Getting Started]]
 * Quickstart
-    * [[Persistent Connections|Walkthrough Persistent Connections]]
+    * [[Persistent Connections|QuickStart Persistent Connections]]
+    * [[Hubs|QuickStart Hubs]]
 * [[Concepts|Concepts]]
 * Reference
     * Server - .NET Library
