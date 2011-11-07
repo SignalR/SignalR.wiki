@@ -2,6 +2,7 @@
 
 ## IIS Configuration
 
+### Max concurrent requests per application
 Increase the number of concurrent requests IIS will server at once:
 
 * Open %windir%\inetsrv\config\applicationHost.config
