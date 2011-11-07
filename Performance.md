@@ -8,7 +8,7 @@ ASP.NET and IIS scale very well, but you'll need to change a few settings to set
 Increase the number of concurrent requests IIS will serve at once:
 
 * Open ` %windir%\inetsrv\config\applicationHost.config `
-* Locate the serverRuntime element
+* Locate the ` serverRuntime ` element
 * Add the `appConcurrentRequestLimit` attribute if not already there and set it to a suitable number (5000 is the default in IIS7+)
 
 **Example**
@@ -43,7 +43,7 @@ By default ASP.NET 4.0 sets the maximum concurrent connections to 5000 per CPU. 
 When the total amount of connections exceed the `maxConcurrentRequestsPerCPU` setting (i.e. maxConcurrentRequestsPerCPU * number of logical processors), ASP.NET will start throttling requests using a queue. To control the size of the queue, you can tweak the `requestQueueLimit`.
 
 * Open ` %windir%\Microsoft.NET\Framework\v4.0.30319\Config\machine.config ` (**Framework64 for 64 bit processes**)
-* Locate the processModel element
+* Locate the ` processModel ` element
 * Set the `autoConfig` attribute to false and the `requestQueueLimit` attribute to a suitable number
 
 **Example**
