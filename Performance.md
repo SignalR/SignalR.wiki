@@ -50,6 +50,32 @@ When the total amount of connections exceed the `maxConcurrentRequestsPerCPU` se
 
     <processModel autoConfig="false" requestQueueLimit="250000" />
 
+## Performance Counters
+**Memory**
+
+* .NET CLR Memory\# bytes in all Heaps
+
+**ASP.NET**
+
+* ASP.NET\Requests Current
+* ASP.NET\Queued
+* ASP.NET\Rejected
+
+**Processors**
+
+* Processor Information\Processor Time
+
+**TCP/IP**
+
+* TCPv6\Connections Established
+* TCPv4\Connections Established
+
+**Web Service**
+
+* Web Service\Current Connections
+* Web Service\Maximum Connections
+
+
 ### Other Resources
 * [applicationPool configuration section in aspnet.config](http://msdn.microsoft.com/en-us/library/dd560842.aspx)
 * [processModel configuration section](http://msdn.microsoft.com/en-us/library/7w2sway1.aspx)
