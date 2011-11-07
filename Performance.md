@@ -9,7 +9,7 @@ Increase the number of concurrent requests IIS will serve at once:
 
 * Open ` %windir%\inetsrv\config\applicationHost.config `
 * Locate the serverRuntime element
-* Add the appConcurrentRequestLimit attribute if not already there and set it to a suitable number (5000 is the default in IIS7+)
+* Add the `appConcurrentRequestLimit` attribute if not already there and set it to a suitable number (5000 is the default in IIS7+)
 
 **Example**
 
@@ -18,7 +18,7 @@ Increase the number of concurrent requests IIS will serve at once:
 ## ASP.NET Configuration
 
 ### Maximum Concurrent Requests Per CPU 
-By default ASP.NET 4.0 sets the maximum concurrent connections to 5000 per CPU. If you need more concurrent connections then you need to increase the maxConcurrentRequestsPerCPU setting.
+By default ASP.NET 4.0 sets the maximum concurrent connections to 5000 per CPU. If you need more concurrent connections then you need to increase the `maxConcurrentRequestsPerCPU` setting.
 
 * Open ` %windir%\Microsoft.NET\Framework\v4.0.30319\aspnet.config ` (**Framework64 for 64 bit processes**)
 
@@ -40,11 +40,11 @@ By default ASP.NET 4.0 sets the maximum concurrent connections to 5000 per CPU. 
     </configuration>
 
 ### Request Queue Limit
-When the total amount of connections exceed the maxConcurrentRequestsPerCPU setting (i.e. maxConcurrentRequestsPerCPU * number of logical processors), ASP.NET will start throttling requests using a queue. To control the size of the queue, you can tweak the requestQueueLimit.
+When the total amount of connections exceed the `maxConcurrentRequestsPerCPU` setting (i.e. maxConcurrentRequestsPerCPU * number of logical processors), ASP.NET will start throttling requests using a queue. To control the size of the queue, you can tweak the `requestQueueLimit`.
 
 * Open ` %windir%\Microsoft.NET\Framework\v4.0.30319\Config\machine.config ` (**Framework64 for 64 bit processes**)
 * Locate the processModel element
-* Set the **autoConfig** attribute to false and the requestQueueLimit attribute to a suitable number
+* Set the `autoConfig` attribute to false and the `requestQueueLimit` attribute to a suitable number
 
 **Example**
 
