@@ -2,7 +2,7 @@
 
 The SignalR client works with .NET applications as well as WindowsPhone applications.
 
-# Setup
+## Setup
 See the [[Getting Started|Getting Started]] page to find the appropriate package.
 
 This documentation explains how to interact with a [[PersistentConnection|PersistentConnection]], to see the documentation on interacting with Hubs see [[SignalR Client Hubs|SignalR Client Hubs]].
