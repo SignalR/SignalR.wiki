@@ -42,7 +42,7 @@ By default ASP.NET 4.0 sets the maximum concurrent connections to 5000 per CPU. 
 ### Request Queue Limit
 When the total amount of connections exceed the maxConcurrentRequestsPerCPU setting (i.e. maxConcurrentRequestsPerCPU * number of logical processors), ASP.NET will start throttling requests using a queue. To control the size of the queue, you can tweak the requestQueueLimit.
 
-* Open %windir%\Microsoft.NET\Framework\v4.0.30319\Config\machine.config (Framework64 for 64bit processes)
+* Open %windir%\Microsoft.NET\Framework\v4.0.30319\Config\machine.config (**Framework64 for 64 bit processes**)
 * Locate the processModel element
 * Set the autoConfig attribute to false and the requestQueueLimit attribute to a suitable number
 
