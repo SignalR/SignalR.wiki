@@ -11,7 +11,8 @@ Increase the number of concurrent requests IIS will server at once:
 * Locate the serverRuntime element
 * Add the appConcurrentRequestLimit attribute if not already there and set it to a suitable number (5000 is the default in IIS7+)
 
-e.g. 
+**Example**
+
 `<serverRuntime appConcurrentRequestLimit="250000" />`
 
 ## ASP.NET Configuration
@@ -23,6 +24,7 @@ Increase the request queue limit that affects how many concurrent requests ASP.N
 * Locate the processModel element
 * Set the autoConfig attribute to false and the requestQueueLimit attribute to a suitable number
 
-e.g.
+**Example**
+
 `<processModel autoConfig="false" requestQueueLimit="250000"/>`
 
