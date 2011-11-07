@@ -20,7 +20,7 @@ Increase the number of concurrent requests IIS will server at once:
 ### Request Queue Limit
 Increase the request queue limit that affects how many concurrent requests ASP.NET will process:
 
-* Open %windir%\Microsoft.NET\Framework(64)\v4.0.30319\Config\machine.config
+* Open %windir%\Microsoft.NET\Framework\v4.0.30319\Config\machine.config
 * Locate the processModel element
 * Set the autoConfig attribute to false and the requestQueueLimit attribute to a suitable number
 
