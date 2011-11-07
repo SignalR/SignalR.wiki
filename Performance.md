@@ -18,15 +18,29 @@ Increase the number of concurrent requests IIS will serve at once:
 ## ASP.NET Configuration
 
 ### Maximum Concurrent Requests Per CPU 
-By default ASP.NET 4.0 sets the maximum concurrent connections to 5000 per CPU. If you need more concurrent connections then you need to increase the maxConcurrentRequestsPerCPU setting. This is the a
+By default ASP.NET 4.0 sets the maximum concurrent connections to 5000 per CPU. If you need more concurrent connections then you need to increase the maxConcurrentRequestsPerCPU setting.
 
-* Open %windir%\Microsoft.NET\Framework\v4.0.30319\aspnet.config (**Framework64 for 64bit processes**)
+* Open %windir%\Microsoft.NET\Framework\v4.0.30319\aspnet.config (**Framework64 for 64 bit processes**)
 
 **Example**
 
+    <?xml version="1.0" encoding="UTF-8" ?>
+    <configuration>
+        <runtime>
+            <legacyUnhandledExceptionPolicy enabled="false" />
+            <legacyImpersonationPolicy enabled="true"/>
+            <alwaysFlowImpersonationPolicy enabled="false"/>
+            <SymbolReadingPolicy enabled="1" />
+            <shadowCopyVerifyByTimestamp enabled="true"/>
+        </runtime>
+        <startup useLegacyV2RuntimeActivationPolicy="true" />
+        <system.web>
+            <applicationPool maxConcurrentRequestsPerCPU="20000" />
+        </system.web>
+    </configuration>
 
 ### Request Queue Limit
-When the total amount of connections exceed the maxConcurrentRequestsPerCPU setting (i.e. maxConcurrentRequestsPerCPU * number of logical processors), ASP.NET will start throttling requests using a queue.
+When the total amount of connections exceed the maxConcurrentRequestsPerCPU setting (i.e. maxConcurrentRequestsPerCPU * number of logical processors), ASP.NET will start throttling requests using a queue. To control the size of the queue, you can tweak the requestQueueLimit.
 
 * Open %windir%\Microsoft.NET\Framework\v4.0.30319\Config\machine.config (Framework64 for 64bit processes)
 * Locate the processModel element
@@ -37,5 +51,6 @@ When the total amount of connections exceed the maxConcurrentRequestsPerCPU sett
     <processModel autoConfig="false" requestQueueLimit="250000" />
 
 ### Other Resources
-* [aspnet.config](http://msdn.microsoft.com/en-us/library/dd560842.aspx)
+* [applicationPool configuration section in aspnet.config](http://msdn.microsoft.com/en-us/library/dd560842.aspx)
+* [processModel configuration section](http://msdn.microsoft.com/en-us/library/7w2sway1.aspx)
 * [ASP.NET Thread Usage on IIS 7.5, IIS 7.0, and IIS 6.0](http://blogs.msdn.com/b/tmarq/archive/2007/07/21/asp-net-thread-usage-on-iis-7-0-and-6-0.aspx)
