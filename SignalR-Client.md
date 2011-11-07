@@ -1,6 +1,6 @@
 # SignalR .NET Client (Persistent Connections)
 
-The SignalR client works with WP7 applications as well as .net applications.
+The SignalR client works with .NET applications as well as WindowsPhone applications.
 
 # Setup
 See the [[Getting Started|Getting Started]] page to find the appropriate package.
