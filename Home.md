@@ -11,13 +11,14 @@
 * [[Performance Tuning SignalR|Performance]]
 * [[WebSockets|WebSockets]]
 * [[Benchmarks|Benchmarks]]
-* **Reference**
-    * **Server - ASP.NET**
-        * [[Persistent Connections|PersistentConnection]]
-        * [[Hubs|Hubs]]
-    * **Client - .NET Library**
-        * [[Persistent Connections|SignalR Client]]
-        * [[Hubs|SignalR Client Hubs]]
-    * **Client - JavaScript Library**
-        * [[Persistent Connections|SignalR JS Client]]
-        * [[Hubs|SignalR JS Client Hubs]]
+
+## **Reference**
+* **Server - ASP.NET**
+    * [[Persistent Connections|PersistentConnection]]
+    * [[Hubs|Hubs]]
+* **Client - .NET Library**
+    * [[Persistent Connections|SignalR Client]]
+    * [[Hubs|SignalR Client Hubs]]
+* **Client - JavaScript Library**
+    * [[Persistent Connections|SignalR JS Client]]
+    * [[Hubs|SignalR JS Client Hubs]]
