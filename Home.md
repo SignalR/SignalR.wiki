@@ -9,7 +9,7 @@
 * [[Extensibility|Extensibility]]
 * [[Scaling Out SignalR|Scaling Out SignalR]]
 * [[WebSockets|WebSockets]]
-* [[Performance|Performance]]
+* [[Performance Tuning SignalR|Performance]]
 * **Reference**
     * **Server - ASP.NET**
         * [[Persistent Connections|PersistentConnection]]
