@@ -1,12 +1,12 @@
 # Documentation
 
-## Introduction
+### Introduction
 * [[Getting Started|Getting Started]]
 * **Quickstart**
     * [[Persistent Connections|QuickStart Persistent Connections]]
     * [[Hubs|QuickStart Hubs]]
 
-## Main Pages
+### Main Pages
 * [[Concepts|Concepts]]
 * [[Architecture|Architecture]]
 * [[Extensibility|Extensibility]]
