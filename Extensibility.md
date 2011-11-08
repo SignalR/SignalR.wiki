@@ -1,5 +1,5 @@
 # Extensiblity
-SignalR is built with dependency injection in mind. You can replace most of SignalR pieces with your own implementations and even replace the `DependencyResolver` with one of your own. If you're familiar with DI in ASP.NET MVC, then it should feel similar.
+SignalR is built with dependency injection in mind. You can replace most of SignalR pieces with your own implementations and even replace the `IDependencyResolver` with one of your own. If you're familiar with DI in ASP.NET MVC, then it should feel similar.
 
 ## Replacing individual components
 You can replace individual parts of SignalR without replacing the `DependencyResolver` by calling `DependencyResolver.Register(type, Func<object>)`:
