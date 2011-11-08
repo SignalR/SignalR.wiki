@@ -50,10 +50,12 @@ When the total amount of connections exceed the `maxConcurrentRequestsPerCPU` se
 
     <processModel autoConfig="false" requestQueueLimit="250000" />
 
-## Performance Counters
+## Performance Counters 
+The following performance counters may be useful to watch while conducting concurrency testing and adjusting the settings detailed above:
+
 **Memory**
 
-* .NET CLR Memory\# bytes in all Heaps
+* .NET CLR Memory\# bytes in all Heaps (for **w3wp**)
 
 **ASP.NET**
 
