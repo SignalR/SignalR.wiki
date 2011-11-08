@@ -1,4 +1,4 @@
-# Performance
+# Performance Tuning
 
 ASP.NET and IIS scale very well, but you'll need to change a few settings to set up your server for lots of concurrent connections, as opposed to lots of requests per second.
 
