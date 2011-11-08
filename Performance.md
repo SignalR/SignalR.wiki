@@ -79,8 +79,8 @@ The following performance counters may be useful to watch while conducting concu
 
 **Threading**
 
-* .NET CLR LocksAndThreads\# of current logical Threads
-* .NET CLR LocksAndThreads\# of current physical Threads
+* .NET CLR LocksAndThreads\ # of current logical Threads
+* .NET CLR LocksAndThreads\ # of current physical Threads
 
 ### Other Resources
 * [applicationPool configuration section in aspnet.config](http://msdn.microsoft.com/en-us/library/dd560842.aspx)
