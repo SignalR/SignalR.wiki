@@ -10,6 +10,7 @@
 * [[SignalR and Webfarms|Scaling Out SignalR]]
 * [[Performance Tuning SignalR|Performance]]
 * [[WebSockets|WebSockets]]
+* [[Benchmarks|Benchmarks]]
 * **Reference**
     * **Server - ASP.NET**
         * [[Persistent Connections|PersistentConnection]]
