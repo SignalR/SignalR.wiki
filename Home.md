@@ -14,8 +14,9 @@
 * [[Performance Tuning SignalR|Performance]]
 * [[WebSockets|WebSockets]]
 * [[Benchmarks|Benchmarks]]
+* [[Projects Using SignalR]]
 
-### **Reference**
+### **API Reference**
 * **Server - ASP.NET**
     * [[Persistent Connections|PersistentConnection]]
     * [[Hubs|Hubs]]
