@@ -3,8 +3,8 @@
 ### Introduction
 * [[Getting Started|Getting Started]]
 * **Quickstart**
-    * [[Persistent Connections|QuickStart Persistent Connections]]
-    * [[Hubs|QuickStart Hubs]]
+    * [[Persistent Connection Sample|QuickStart Persistent Connections]]
+    * [[Hubs Sample|QuickStart Hubs]]
 
 ### Main Pages
 * [[Concepts|Concepts]]
