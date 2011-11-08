@@ -2,9 +2,9 @@
 
 ### Introduction
 * [[Getting Started|Getting Started]]
-* **Quickstart**
-    * [[Persistent Connection Sample|QuickStart Persistent Connections]]
-    * [[Hubs Sample|QuickStart Hubs]]
+* **Quickstart (Samples)**
+    * [[Persistent Connection|QuickStart Persistent Connections]]
+    * [[Hubs|QuickStart Hubs]]
 
 ### Main Pages
 * [[Concepts|Concepts]]
