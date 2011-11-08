@@ -4,7 +4,7 @@ ASP.NET and IIS scale very well, but you'll need to change a few settings to set
 
 ## IIS Configuration
 
-### Max concurrent requests per application
+### Max concurrent requests per application (Per server)
 Increase the number of concurrent requests IIS will serve at once:
 
 * Open ` %windir%\inetsrv\config\applicationHost.config `
