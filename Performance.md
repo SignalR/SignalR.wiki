@@ -63,7 +63,7 @@ The following performance counters may be useful to watch while conducting concu
 * ASP.NET\Queued
 * ASP.NET\Rejected
 
-**Processors**
+**CPU**
 
 * Processor Information\Processor Time
 
