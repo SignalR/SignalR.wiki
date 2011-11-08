@@ -7,9 +7,9 @@
 * [[Concepts|Concepts]]
 * [[Architecture|Architecture]]
 * [[Extensibility|Extensibility]]
-* [[Scaling Out SignalR|Scaling Out SignalR]]
-* [[WebSockets|WebSockets]]
+* [[SignalR and Webfarms|Scaling Out SignalR]]
 * [[Performance Tuning SignalR|Performance]]
+* [[WebSockets|WebSockets]]
 * **Reference**
     * **Server - ASP.NET**
         * [[Persistent Connections|PersistentConnection]]
