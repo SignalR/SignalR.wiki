@@ -15,7 +15,7 @@
 * [[WebSockets|WebSockets]]
 * [[Benchmarks|Benchmarks]]
 * [[Projects Using SignalR]]
-* [[FAQ|Frequently Asked Questions]]
+* [[FAQ]]
 
 ### **API Reference**
 * **Server - ASP.NET**
