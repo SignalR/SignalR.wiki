@@ -10,7 +10,7 @@
 * [[Concepts|Concepts]]
 * [[Architecture|Architecture]]
 * [[Extensibility|Extensibility]]
-* [[Configuring SignalR]
+* [[Configuring SignalR]]
 * [[SignalR and Webfarms|Scaling Out SignalR]]
 * [[Performance Tuning SignalR|Performance]]
 * [[WebSockets|WebSockets]]
