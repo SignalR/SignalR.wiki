@@ -13,3 +13,12 @@
     If you're writing a regular ASP.NET application use `ResolveClientUrl` for your script references:
 
     `<script type="text/javascript" src='<%= ResolveClientUrl("~/signalr/hubs")'></script>`
+
+If the above still doesn't work, make sure you have RAMMFAR set in your web.config:
+
+    <configuration>
+       <system.webServer>
+            <modules runAllManagedModulesForAllRequests="true">
+            </modules>
+        </system.webServer>
+    </configuration>
