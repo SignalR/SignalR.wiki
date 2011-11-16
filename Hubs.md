@@ -204,7 +204,7 @@ Sometimes you have some arbitrary code in an application that you want to be abl
 
 In these scenarios, you can get a the clients property for a Hub by calling Hub.GetClients\<T\>
 
-    dynamic clients = Hub.GetConnection<MyHub>();
+    dynamic clients = Hub.GetClients<MyHub>();
 
 Once you have the clients property, you can call methods like you would if you were inside the hub. 
 
