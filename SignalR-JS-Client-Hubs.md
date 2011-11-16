@@ -26,7 +26,7 @@ Access a client side hub from the generated proxy.
 
 **Example**
 
-    var myHub = $.connecton.myHub;
+    var myHub = $.connection.myHub;
 
 ### $.connection.hub
 The connection for all hubs (url points to /signlar).
