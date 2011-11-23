@@ -125,7 +125,7 @@ Removes a client from the specified group.
 
 * **clientId** - client id to remove from the group
 * **groupName** - name of the group to remove the client from
-* **NOTE: The task returned from this method does not mean the client was successfully added to the group.**
+* **NOTE: The task returned from this method does not mean the client was successfully removed from the group.**
 
 **Example**
 
