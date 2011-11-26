@@ -2,6 +2,8 @@
 ## SignalR is on [NuGet](http://www.nuget.org)
 SignalR is broken up into a few packages:
 
+* [SignalR.Sample](http://nuget.org/List/Packages/SignalR.Sample) - A sample stock ticker you can quickly and easily bring into your app to get a working sample up and running. 
+
 * [SignalR](http://nuget.org/List/Packages/SignalR) - A meta package that brings in SignalR.Server and SignalR.Js (you should install this)
 
 * [SignalR.Server](http://nuget.org/List/Packages/SignalR.Server) - Server side components needed to build SignalR endpoints
