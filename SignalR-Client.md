@@ -23,7 +23,7 @@ Starts the connection.
     {
         if(task.IsFaulted) 
         {
-            Console.Writeline("Failed to start: {0}", task.Exception.GetBaseException());
+            Console.WriteLine("Failed to start: {0}", task.Exception.GetBaseException());
         }
         else 
         {
@@ -49,7 +49,7 @@ Sends data over the connection.
         {
             Console.WriteLine("Success");
         }
-    };
+    });
 
 ### void Stop()
 Stops the current connection. 
