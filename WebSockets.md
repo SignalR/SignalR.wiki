@@ -1,1 +1,5 @@
 # WebSockets
+
+The [SignalR.WebSockets](http://nuget.org/packages/SignalR.WebSockets) package can be added to an existing SignalR project to allow clients to connect using the [WebSocket protocol](http://www.rfc-editor.org/rfc/rfc6455.txt). The SignalR jQuery client will automatically attempt to connect via WebSockets (if the browser supports it) so no changes are necessary on the client side to add WebSockets to your SignalR based application.
+
+SignalR.WebSockets relies on [Microsoft.WebSockets](http://nuget.org/packages/Microsoft.WebSockets) in order to listen for incoming WebSocket connections from within ASP.NET. This package in turn depends on the new WebSockets support that was added to ASP.NET 4.5 and IIS 8.0. As a result, the SignalR.WebSockets package will only work on a Windows 8 machine (.NET 4.5 will install on earlier versions of Windows but Windows 8 is required for IIS 8.0).
