@@ -12,7 +12,7 @@ To make this endpoint accessible, add a route to Application_Start (or something
     using SignalR.Routing;
 
     public void Application_Start() {
-        RouteTable.Routes.MapConnecton<MyEndPoint>("echo", "echo/{*operation}");
+        RouteTable.Routes.MapConnection<MyEndPoint>("echo", "echo/{*operation}");
     }
 
 This will expose /echo as a SignalR endpoint.
