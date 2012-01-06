@@ -37,7 +37,7 @@ Subscribes for notifications on the specified event.
 
 * Returns a Subscription object.
 * **NOTE: Calling create proxy with the same name will return the same Subscription object.**
-* **NOTE: This API isn't the recommended way to subscribe to events on a hub. There are a bunch of extension methods on IHubProxy that provide a cleaner way to do type conversion of incoming parameters.**
+* **NOTE: This API isn't the recommended way to subscribe to events on a hub. There are other extension methods on IHubProxy that provide a cleaner way to do type conversion of incoming parameters.**
 
 **Example**
 
