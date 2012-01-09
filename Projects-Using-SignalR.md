@@ -4,3 +4,4 @@
 1. [SignalR + PNotify = Real Time Push Notifications] POC ([Link](http://www.msguy.com/2011/11/real-time-push-notifications-with.html))
 1. [Umbraco Now - realtime activity map of community activity](http://our.umbraco.org/now)
 1. [LoggR](http://loggr.net/) - Real time web app monitoring
+1. [WorkFu](http://workfu.com/) - Opportunities that find you ([how WorkFu was built](http://blog.appharbor.com/2012/1/04/featured-app-workfu))
