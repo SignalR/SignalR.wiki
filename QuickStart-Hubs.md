@@ -7,7 +7,7 @@ Go to NuGet and install the SignalR package into a **WebApplication**:
     Install-Package SignalR
 
 ## Server
-Create a class the derives from Hub:
+Create a class that derives from Hub:
 
     public class Chat : Hub {
         public void Send(string message) {
