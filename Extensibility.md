@@ -4,16 +4,13 @@ SignalR is built with dependency injection in mind. You can replace most of Sign
 ## Replacing individual components
 You can replace individual parts of SignalR without replacing the `DependencyResolver` by calling `DependencyResolver.Register(type, Func<object>)`:
 
-    DependencyResolver.Register(typeof(IClientIdFactory), () => new CustomIdFactory());
+    DependencyResolver.Register(typeof(IConnectionIdFactory), () => new CustomIdFactory());
 
 ## Replaceable components
 The following lists the pluggable interfaces in SignalR.
 
-* `IMessageStore` - Stores messages that are broadcast.
-* `ISignalBus` - Pub sub backing store.
-* `IClientIdFactory` - Generates client ids.
-* `IJsonStringifier` - Serializes objects into JSON.
-* `IPersistentConnectionFactory` - Creates persistent connection instances.
+* `IMessageBus` - Message bus.
+* `IConnectionIdFactory` - Generates client ids.
 * `IHubLocator` - Locates all available hubs.
 * `IHubTypeResolver` - Resolves hub type from a hub name.
 * `IHubActivator` - Creates hub instances from a type. 
