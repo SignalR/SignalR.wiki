@@ -187,8 +187,9 @@ Sometimes you have some arbitrary code in an application that you want to be abl
 
 You can use the dependency resolver for the current host to resolve the `IConnectionManager` interface which allows you to get ahold of the connection object.
 
-In these scenarios, you can get an IConnection for a specific persistent connection by calling connectionManager.GetConnection\<T\>
+In these scenarios, you can get an IConnection for a specific persistent connection by calling connectionManager.GetConnection\<T\>. In ASP.NET you can do:
 
+    IConnectionManager connectonManager = AspNetHost.DependencyResolver.Resolve<IConnectionManager>();
     IConnection connection = connectonManager.GetConnection<MyEndPoint>();
 
 Once you have the connection, you can call Broadcast to send a message to all clients.
