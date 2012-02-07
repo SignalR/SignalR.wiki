@@ -65,7 +65,7 @@ Invoking methods on the the Clients property will broadcast that message to all 
              Caller.addMessage(data);
 
              // Similar to above, the more verbose way
-             Clients[Context.ClientId].addMessage(data);
+             Clients[Context.ConnectionId].addMessage(data);
 
              // Invoke addMessage on all clients in group foo
              Clients["foo"].addMessage(data);
@@ -133,12 +133,12 @@ Unlike PersistentConnections, Hubs don't have a Disconnect event. To detect disc
         public void Disconnect()
         {
             // Query the database to find the user by it's client id.
-            var user = db.Users.Where(u => u.ClientId == Context.ClientId);
+            var user = db.Users.Where(u => u.ConnectionId == Context.ConnectionId);
             Clients.disconnected(user.Name);
         }
     }
 
-Whenever a client disconnects, the Disconnect method will be invoked on all hubs that implement IDisconnect. When this method is called you can use Context.ClientId to access the client that disconnected.
+Whenever a client disconnects, the Disconnect method will be invoked on all hubs that implement IDisconnect. When this method is called you can use Context.ConnectionId to access the client that disconnected.
 
 **NOTE: This method is called from the server, that means state on the Caller object, as well as the HubContext's User and Cookies will not be populated.**
 
@@ -190,11 +190,17 @@ Remove the calling client to the specified group.
 ## HubContext API
 Encapsulates all Connection-specific information about an individual Hub request.
 
-### string ClientId
+### string ConnectionId
 * Gets client id of the client that invoked the hub.
 
-### HttpCookieCollection Cookies
-* Gets the cookies that were part of the initial http request.
+### NameValueCollection Cookies
+* Gets the cookies that were part of the http request.
+
+### NameValueCollection QueryString
+* Gets the querystring values that were part of the http request.
+
+### NameValueCollection Headers
+* Gets the headers that were part of the http request.
 
 ### IPrincipal User
 * Gets the user that was part of the initial http request.
