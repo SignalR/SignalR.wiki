@@ -28,7 +28,7 @@ Make a route for your connection:
 
     using System;
     using System.Web.Routing;
-    using SignalR.Routing;
+    using SignalR.Hosting.AspNet.Routing;
 
     public class Global : System.Web.HttpApplication {
         protected void Application_Start(object sender, EventArgs e) {
