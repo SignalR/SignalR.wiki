@@ -22,3 +22,6 @@ If the above still doesn't work, make sure you have RAMMFAR set in your web.conf
             </modules>
         </system.webServer>
     </configuration>
+
+3. Why do I get an exception saying "Unknown Transport" on the server side?
+Make sure you're using the latest version of the signalr client (js or .net client).
