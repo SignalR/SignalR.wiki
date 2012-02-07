@@ -212,8 +212,8 @@ You can use the dependency resolver for the current host to resolve the IConnect
 
 In ASP.NET you can get do the following:
 
-    IConnectionManager connectonManager = AspNetHost.DependencyResolver.Resolve<IConnectionManager>();
-    dynamic clients = connectonManager.GetClients<MyHub>();
+    IConnectionManager connectionManager = AspNetHost.DependencyResolver.Resolve<IConnectionManager>();
+    dynamic clients = connectionManager.GetClients<MyHub>();
 
 Once you have the clients property, you can call methods like you would if you were inside the hub. 
 
