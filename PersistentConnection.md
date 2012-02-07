@@ -74,7 +74,6 @@ Called when data is received on the connection.
 Called when a client is disconnected from the connection.
 
 * **clientId** - The id of the client that disconnected
-* **NOTE: You can use OnDisconnect if you just want to do synchronous work and not have to return a Task.**
 
 **Example**
 
