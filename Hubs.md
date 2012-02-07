@@ -202,9 +202,12 @@ Encapsulates all Connection-specific information about an individual Hub request
 ## Broadcasting over a Hub from outside of a Hub
 Sometimes you have some arbitrary code in an application that you want to be able to notify all clients connected when some event occurs. An example of this might be a background task that sends data at a certain interval. 
 
-In these scenarios, you can get a the clients property for a Hub by calling Hub.GetClients\<T\>
+You can use the dependency resolver for the current host to resolve the IConnectionManager interface which allows you to get ahold of the clients object for a hub.
 
-    dynamic clients = Hub.GetClients<MyHub>();
+In ASP.NET you can get do the following:
+
+    IConnectionManager connectonManager = AspNetHost.DependencyResolver.Resolve<IConnectionManager>();
+    dynamic clients = connectonManager.GetClients<MyHub>();
 
 Once you have the clients property, you can call methods like you would if you were inside the hub. 
 
