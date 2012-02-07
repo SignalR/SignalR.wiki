@@ -1,5 +1,5 @@
 # Persistent Connections (Server)
-A PersistentConnection is an `IHttpHandler` that has an api for exposing a SignalR service over http.
+A PersistentConnection is the base class that has an api for exposing a SignalR service over http.
 
 To create a new endpoint. Create a new class that derives from **PersistentConnection**.
 
@@ -9,7 +9,7 @@ To create a new endpoint. Create a new class that derives from **PersistentConne
 
 To make this endpoint accessible, add a route to Application_Start (or something similar):
 
-    using SignalR.Routing;
+    using SignalR.Hosting.AspNet.Routing;
 
     public void Application_Start() {
         RouteTable.Routes.MapConnection<MyEndPoint>("echo", "echo/{*operation}");
@@ -19,29 +19,46 @@ This will expose /echo as a SignalR endpoint.
 
 ## PersistentConnection API
 
-### Task OnConnectedAsync(HttpContextBase context, string clientId)
+### Task OnConnectedAsync(IRequest request, IEnumerable<string> groups, string clientId)
 Called when a new connection is made.
 
-* **context** - The HttpContext associated with this connection.
+* **request** - The request associated with this connection.
+* **groups** - A list of groups the client is a part of.
 * **clientId** - The client id of the new connection.
-* **NOTE: You can use OnConnected if you just want to do synchronous work and not have to return a Task.**
 
 **Example**
 
     public class MyEndPoint : PersistentConnection 
     {
-        protected override Task OnConnectedAsync(HttpContextBase context, string clientId)
+        protected override Task OnConnectedAsync(IRequest request, IEnumerable<string> groups, string clientId)
         {
             return Connection.Broadcast("Client " + clientId + " connected");
         }
     }
+
+### Task OnReconnectedAsync(IRequest request, IEnumerable<string> groups, string clientId)
+Called when a connection is restored.
+
+* **request** - The request associated with this connection.
+* **groups** - A list of groups the client is a part of.
+* **clientId** - The client id of the new connection.
+
+**Example**
+
+    public class MyEndPoint : PersistentConnection 
+    {
+        protected override Task OnReconnectedAsync(IRequest request, IEnumerable<string> groups, string clientId)
+        {
+            return Connection.Broadcast("Client " + clientId + " re-connected");
+        }
+    }
+
 
 ### Task OnReceivedAsync(string clientId, string data)
 Called when data is received on the connection.
 
 * **clientId** - The id of the client that sent the data
 * **data** - The payload received from the client
-* **NOTE: You can use OnReceived if you just want to do synchronous work and not have to return a Task.**
 
 **Example**
 
