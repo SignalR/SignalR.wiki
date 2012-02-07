@@ -21,7 +21,7 @@ The following lists the pluggable interfaces in SignalR.
 * `IJavaScriptProxyGenerator` - Generates the client proxy for hubs.
 
 
-## Replacing the DependencyResolver.
-You can change the `DependencyResolver` to use your DI container of choice by calling `DependencyResolver.SetResolver`. There are already some implementations in the community:
+## Replacing the DependencyResolver (ASP.NET)
+You can change the `DependencyResolver` to use your DI container of choice by calling `AspNetHost.SetResolver`. There are already some implementations in the community:
 
 * [SignalR.Ninject](http://nuget.org/List/Packages/SignalR.Ninject)
