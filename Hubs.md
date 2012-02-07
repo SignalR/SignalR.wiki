@@ -130,11 +130,11 @@ Unlike PersistentConnections, Hubs don't have a Disconnect event. To detect disc
 
     public class MyHub : Hub, IDisconnect
     {
-        public void Disconnect()
+        public Task Disconnect()
         {
             // Query the database to find the user by it's client id.
             var user = db.Users.Where(u => u.ConnectionId == Context.ConnectionId);
-            Clients.disconnected(user.Name);
+            return Clients.disconnected(user.Name);
         }
     }
 
