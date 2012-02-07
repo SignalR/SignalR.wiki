@@ -185,10 +185,10 @@ Broadcasts a message to all on this connection.
 ## Broadcasting over a connection from outside of a PersistentConnection
 Sometimes you have some arbitrary code in an application that you want to be able to notify all clients connected when some event occurs. An example of this might be a background task that sends data at a certain interval. 
 
-In these scenarios, you can get an IConnection for a specific persistent connection by calling Connection.GetConnection\<T\>
+You can use the dependency resolver for the current host to resolve the `IConnectionManager` interface which allows you to get ahold of the connection object.
 
-    IConnection connection = Connection.GetConnection<MyEndPoint>();
+In these scenarios, you can get an IConnection for a specific persistent connection by calling connectionManager.GetConnection\<T\>
+
+    IConnection connection = connectonManager.GetConnection<MyEndPoint>();
 
 Once you have the connection, you can call Broadcast to send a message to all clients.
-
-**NOTE: This API is far from complete and is subject to change.**
