@@ -8,11 +8,19 @@ SignalR is broken up into a few packages:
 
 * [SignalR.Server](http://nuget.org/List/Packages/SignalR.Server) - Server side components needed to build SignalR endpoints
 
+* [SignalR.Hosting.AspNet](http://nuget.org/List/Packages/SignalR.Hosting.AspNet) - AspNet host for SignalR
+
+* [SignalR.Hosting.Owin](http://nuget.org/List/Packages/SignalR.Hosting.Owin) - OWIN host for SignalR
+
+* [SignalR.Hosting.Self](http://nuget.org/List/Packages/SignalR.Hosting.Self) - HttpListener host for SignalR
+
 * [SignalR.Js](http://nuget.org/List/Packages/SignalR.Js) - Javascript client for SignalR
 
 * [SignalR.Client](http://nuget.org/List/Packages/SignalR.Client) - .NET client for SignalR
 
 * [SignalR.Client.WP7](http://nuget.org/List/Packages/SignalR.Client.WP7) - Windows Phone client for SignalR
+
+* [SignalR.Client.Silverlight](http://nuget.org/List/Packages/SignalR.Client.Silverlight) - Silverlight client for SignalR
 
 * [SignalR.Ninject](http://nuget.org/List/Packages/SignalR.Ninject) - Ninject dependeny resolver for SignalR
 
