@@ -40,7 +40,7 @@ Create a class that derives from Hub:
                 })
                 .fail(function(e) { 
                     console.warn(e); 
-                })
+                });
         });
         
         // Start the connection
