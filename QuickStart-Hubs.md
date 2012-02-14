@@ -36,7 +36,7 @@ Create a class that derives from Hub:
             // Call the chat method on the server
             chat.send($('#msg').val())
                 .done(function() {
-                    console.log('Success!')
+                    console.log('Success!');
                 })
                 .fail(function(e) { 
                     console.warn(e); 
