@@ -27,7 +27,7 @@ Starts the connection.
         }
         else 
         {
-            Console.WriteLine("Success! Connected with client id {0}", connection.ClientId);
+            Console.WriteLine("Success! Connected with client connection id {0}", connection.ConnectionId);
             // Do more stuff here
         }
     });
@@ -91,7 +91,7 @@ Triggered when the connection is closed. Calling stop will trigger this event.
 
     connection.Closed += () =>
     {
-        Console.WriteLine("Connection with client id {0} closed", connection.ClientId);
+        Console.WriteLine("Connection with client id {0} closed", connection.ConnectionId);
     };
 
 ### bool IsActive
