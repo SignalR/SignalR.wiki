@@ -212,6 +212,8 @@ You can use the dependency resolver for the current host to resolve the IConnect
 
 In ASP.NET you can get do the following:
 
+    using SignalR.Infrastructure;
+
     IConnectionManager connectionManager = AspNetHost.DependencyResolver.Resolve<IConnectionManager>();
     dynamic clients = connectionManager.GetClients<MyHub>();
 
