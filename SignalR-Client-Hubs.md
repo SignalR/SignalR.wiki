@@ -50,17 +50,17 @@ Subscribes for notifications on the specified event.
 ### On Extension methods
 To make subscribing to events on hubs easy and convenient, the **On** methods were created. These provide a clean API for subscribing to events on the hub.
 
-### Subscription On(string eventName, Action onData)
+### IDisposable On(string eventName, Action onData)
 Subscribes to the event name and calls triggers onData when a messages for the specified event name is received.
 
     myHub.On("notify", () => Console.WriteLine("notified!"));
 
-### Subscription On(string eventName, Action\<dynamic\> onData) (Not on WP7)
+### IDisposable On(string eventName, Action\<dynamic\> onData) (Not on WP7)
 Subscribes to the event name and calls triggers onData when a messages for the specified event name is received.
 
     myHub.On("receive", data => Console.WriteLine("Received data {0}", data));
 
-### Subscription On\<T\>(string eventName, Action\<T\> onData) (Not on WP7)
+### IDisposable On\<T\>(string eventName, Action\<T\> onData) (Not on WP7)
 Subscribes to the event name and calls triggers onData when a messages for the specified event name is received.
 
 * **NOTE: There are various generic overloads to On which allow specifying up to 8 parameters (4 on WP7).**
