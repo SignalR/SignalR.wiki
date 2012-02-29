@@ -22,3 +22,4 @@ The following lists the pluggable interfaces in SignalR.
 You can change the `DependencyResolver` to use your DI container of choice by calling `AspNetHost.SetResolver`. There are already some implementations in the community:
 
 * [SignalR.Ninject](http://nuget.org/List/Packages/SignalR.Ninject)
+* [SignalR.StructureMap](http://nuget.org/packages/SignalR.StructureMap)
