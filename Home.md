@@ -13,6 +13,7 @@
 * [[Configuring SignalR]]
 * [[SignalR and Webfarms|Scaling Out SignalR]]
 * [[Performance Tuning SignalR|Performance]]
+* [[Transport Fallback]]
 * [[WebSockets|WebSockets]]
 * [[Benchmarks|Benchmarks]]
 * [[Projects Using SignalR]]
