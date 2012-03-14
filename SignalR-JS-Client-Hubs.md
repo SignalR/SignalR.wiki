@@ -33,7 +33,7 @@ The connection for all hubs (url points to /signlar).
 
 * Returns a [[connection|SignalR JS Client]]
 
-### $.connection.hub.clientId
+### $.connection.hub.id
 The client id for the hub connection.
 
 ### $.connection.hub.start()
