@@ -192,3 +192,5 @@ In these scenarios, you can get an IConnection for a specific persistent connect
     IConnection connection = connectonManager.GetConnection<MyEndPoint>();
 
 Once you have the connection, you can call Broadcast to send a message to all clients.
+
+For a self-host (console application) you can access the DependencyResolver on the server instance.
