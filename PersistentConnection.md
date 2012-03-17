@@ -195,4 +195,4 @@ In these scenarios, you can get an IConnection for a specific persistent connect
 
 Once you have the connection, you can call Broadcast to send a message to all clients.
 
-For a self-host (console application) you can access the DependencyResolver on the server instance.
+For a self-host (console application) you can access the DependencyResolver on the server instance.  Make sure you include 'using SignalR.Infrastructure;' otherwise the Resolve method might not show up (it's an extension method).
