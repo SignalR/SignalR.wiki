@@ -188,6 +188,8 @@ You can use the dependency resolver for the current host to resolve the `IConnec
 
 In these scenarios, you can get an IConnection for a specific persistent connection by calling connectionManager.GetConnection\<T\>. In ASP.NET you can do:
 
+    using SignalR.Infrastructure;
+
     IConnectionManager connectonManager = AspNetHost.DependencyResolver.Resolve<IConnectionManager>();
     IConnection connection = connectonManager.GetConnection<MyEndPoint>();
 
