@@ -9,4 +9,4 @@
 7. [HurricaneJs](https://bitbucket.org/eldernos/hurricanejs) - HTML5/SignalR/.NET game server and engine.
 
 ## SignalR Clients
-1. [SignalR-ObjC](https://github.com/DyKnow/SignalR-ObjC) - An iOS/Mac SignalR Client
+1. [SignalR-ObjC](http://dyknow.github.com/SignalR-ObjC/) - An iOS/Mac SignalR Client
