@@ -18,6 +18,7 @@
 * [[Benchmarks|Benchmarks]]
 * [[Projects Using SignalR]]
 * [[FAQ]]
+* [[Ways to Contribute]]
 
 ### **API Reference**
 * **Server - ASP.NET**
