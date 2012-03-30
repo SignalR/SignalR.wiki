@@ -7,6 +7,7 @@
 5. [WorkFu](http://workfu.com/) - Opportunities that find you ([how WorkFu was built](http://blog.appharbor.com/2012/1/04/featured-app-workfu))
 6. [HushFlow](http://hushflow.com) - Private discussion board for team
 7. [HurricaneJs](https://bitbucket.org/eldernos/hurricanejs) - HTML5/SignalR/.NET game server and engine.
+8. [Lege.no](https://lege.no/) - Chat with doctor online (Norwegian)
 
 ## SignalR Clients
 1. [SignalR-ObjC](http://dyknow.github.com/SignalR-ObjC/) - An iOS/Mac SignalR Client
