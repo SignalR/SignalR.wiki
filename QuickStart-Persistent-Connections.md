@@ -36,6 +36,8 @@ Make a route for your connection:
         }
     }
 
+If you are setting up other routes, the SignalR mapping needs to be done before the other ones.
+
 ## Client
 ### Javascript + HTML
 
@@ -43,7 +45,7 @@ Make a route for your connection:
     <script src="Scripts/jquery.signalR.min.js" type="text/javascript"></script>
     <script type="text/javascript">
     $(function () {
-        var connection = $.connection('echo');
+        var connection = $.connection('/echo');
 
         connection.received(function (data) {
             $('#messages').append('<li>' + data + '</li>');
