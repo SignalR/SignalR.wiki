@@ -2,9 +2,9 @@
 SignalR is built with dependency injection in mind. You can replace most of SignalR pieces with your own implementations and even replace the `IDependencyResolver` with one of your own. If you're familiar with DI in ASP.NET MVC, then it should feel similar.
 
 ## Replacing individual components
-You can replace individual parts of SignalR without replacing the `DependencyResolver` by calling `DependencyResolver.Register(type, Func<object>)`:
+You can replace individual parts of SignalR without replacing the `DependencyResolver` by calling `dependencyResolver.Register(type, Func<object>)`:
 
-    DependencyResolver.Register(typeof(IConnectionIdFactory), () => new CustomIdFactory());
+    AspNetHost.DependencyResolver.Register(typeof(IConnectionIdFactory), () => new CustomIdFactory());
 
 ## Replaceable components
 The following lists the pluggable interfaces in SignalR.
