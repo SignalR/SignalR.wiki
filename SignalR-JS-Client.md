@@ -81,7 +81,7 @@ Starts the connection using the passed settings.
     connection.start({ transport: 'longPolling' });
 
     // Only try webSockets, by object 
-    connection.start({ transport: $.signalR.transports.webSockets }); 
+    connection.start({ transport: signalR.transports.webSockets }); 
 
     // Try longPolling then webSockets  
     connection.start({ transport: ['longPolling','webSockets'] });
