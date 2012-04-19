@@ -45,6 +45,17 @@ Creates a new connection.
         console.warn(error);
     });
 
+### connection.reconnected( handler() )
+* **handler()** - A function to execute each time the connection has successfully reconnected.
+
+* Returns a connection.
+
+**Example**
+
+    connection.reconnected(function(data) {
+        console.log(data);
+    });
+
 ### connection.sending( handler )
 * **handler** - A function to execute before the transport establishes a connection to the server.
 
