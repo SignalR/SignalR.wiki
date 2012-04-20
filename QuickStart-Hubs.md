@@ -25,7 +25,7 @@ Create a class that derives from Hub:
     <script type="text/javascript">
     $(function () {
         // Proxy created on the fly
-        var chat = $.connection.hub;
+        var chat = $.connection.chat;
         
         // Declare a function on the chat hub so the server can invoke it
         chat.addMessage = function(message) {
