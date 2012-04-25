@@ -217,10 +217,9 @@ In ASP.NET you can get do the following:
     IConnectionManager connectionManager = AspNetHost.DependencyResolver.Resolve<IConnectionManager>();
     dynamic clients = connectionManager.GetClients<MyHub>();
 
-Once you have the clients property, you can call methods like you would if you were inside the hub. Do not call methods on the server side. It will not work.
+Once you have the clients property, you can call methods like you would if you were inside the hub.
 
     clients.MethodOnTheJavascriptSide(); 
-
 
 You can also get access to the group manager for the hub by casting to an IGroupManager:
 
