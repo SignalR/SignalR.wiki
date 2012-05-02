@@ -9,6 +9,7 @@
 7. [HurricaneJs](https://bitbucket.org/eldernos/hurricanejs) - HTML5/SignalR/.NET game server and engine.
 8. [Lege.no](https://lege.no/) - Chat with doctor online (Norwegian)
 9. [Compilify.net](https://compilify.net) - Compile and execute .NET from your web browser.
+10. [ElmahR](http://elmahr.apphb.com/) - ElmahR = ELMAH + SignalR, real time error notification dashboard.
 
 ## SignalR Clients
 1. [SignalR-ObjC](http://dyknow.github.com/SignalR-ObjC/) - An iOS/Mac SignalR Client
