@@ -2,8 +2,8 @@
 
 ## Negotiation
 
-## Client Id
-SignalR tracks clients by a client id. This is the id assigned to the client after negotiation.
+## Connection Id
+SignalR tracks connections by a unquie id. This is the id assigned after negotiation takes place. A 
 
 ## Message Id
 
