@@ -11,6 +11,7 @@ Go to NuGet and install the SignalR package into a **WebApplication**:
 ## Server
 Create a class the derives from PersistentConnection:
 
+```csharp
     using System.Threading.Tasks;
     using SignalR;
     
@@ -20,12 +21,14 @@ Create a class the derives from PersistentConnection:
             return Connection.Broadcast(data);
         }
     }
+```
 
 ## Setup Routing
 Make a route for your connection:
 
 **Global.asax**
 
+```csharp
     using System;
     using System.Web.Routing;
     using SignalR.Hosting.AspNet.Routing;
@@ -35,12 +38,14 @@ Make a route for your connection:
             RouteTable.Routes.MapConnection<MyConnection>("echo", "echo/{*operation}");
         }
     }
+```
 
 If you are setting up other routes, the SignalR mapping needs to be done before the other ones.
 
 ## Client
 ### Javascript + HTML
 
+```html
     <script src="http://code.jquery.com/jquery-1.7.min.js" type="text/javascript"></script>
     <script src="Scripts/jquery.signalR.min.js" type="text/javascript"></script>
     <script type="text/javascript">
@@ -64,3 +69,4 @@ If you are setting up other routes, the SignalR mapping needs to be done before 
 
     <ul id="messages">
     </ul>
+```
