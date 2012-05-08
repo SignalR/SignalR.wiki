@@ -7,13 +7,12 @@ ASP.NET and IIS scale very well, but you'll need to change a few settings to set
 ### Max concurrent requests per application
 Increase the number of concurrent requests IIS will serve at once:
 
-* Open ` %windir%\System32\inetsrv\config\applicationHost.config `
-* Locate the ` serverRuntime ` element
-* Add the `appConcurrentRequestLimit` attribute if not already there and set it to a suitable number (5000 is the default in IIS7+)
+* Open an administrator command prompt at ` %windir%\System32\inetsrv\ `
+* Run the command below to update the `appConcurrentRequestLimit` attribute to a suitable number (5000 is the default in IIS7+)
 
 **Example**
 
-    <serverRuntime appConcurrentRequestLimit="250000" />
+    appcmd.exe set config /section:serverRuntime /appConcurrentRequestLimit:100000
 
 ## ASP.NET Configuration
 
