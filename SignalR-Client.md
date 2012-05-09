@@ -61,7 +61,7 @@ Stops the current connection.
 **Example**
 ```csharp
 connection.Stop();
-``
+```
 ### event Action\<string\> Received
 Triggered when data is received from the connection.
 
@@ -73,7 +73,6 @@ connection.Received += data =>
 {
     Console.WriteLine(data);
 };
-
 ```
 ### event Action\<Exception\> Error
 Triggered when there is an error. 
