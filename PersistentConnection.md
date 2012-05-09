@@ -130,8 +130,40 @@ public class MyEndPoint : PersistentConnection
 ### Task Broadcast(object value)
 Broadcasts a message to all on this connection.
 
+### Task Send(string signal, object value)
+Sends a value to the specified signal (e.g. the connection Id).
 * **NOTE: the value is JSON serialized**
 
+## Managing Groups
+You can add connections to groups and send messages to particular groups. Groups are not persisted on the server so applications are responsible for keeping track of what connections are in what groups so things like group count can be achieved.
+
+## Adding a connection to a group
+```csharp
+public class MyConnection : PersistentConnection
+{
+    protected override Task OnConnectedAsync(IRequest request, string connectionId)
+    {
+        return Groups.Add(connectionId, "foo");
+    }
+
+    protected override Task OnReceivedAsync(IRequest request, string connectionId, string data)
+    {
+        // Messages are sent with the following format
+        // group:message
+        string[] decoded = data.Split(':');
+        string groupName = decoded[0];
+        string message = decoded[1];
+
+        // Send a message to the specified
+        return Groups.Send(groupName, message);
+    }
+
+    protected override Task OnDisconnectAsync(string connectionId)
+    {
+        return Groups.Remove(connectionId, "foo");
+    }
+}
+```
 ## Broadcasting over a connection from outside of a PersistentConnection
 Sometimes you have some arbitrary code in an application that you want to be able to notify all clients connected when some event occurs. An example of this might be a background task that sends data at a certain interval. 
 
