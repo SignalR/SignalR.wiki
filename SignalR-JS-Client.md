@@ -55,7 +55,7 @@ connection.error(function(error) {
 connection.reconnected(function(data) {
     console.log(data);
 });
-
+```
 ### connection.sending( handler )
 * **handler** - A function to execute before the transport establishes a connection to the server.
 
