@@ -189,4 +189,24 @@ namespace WebApplication1
 }
 ```
 
-Once you have the connection, you can call Broadcast to send a message to all clients.
+Once you have the context, you can call Broadcast to send a message to all clients, or groups of connections:
+
+
+```csharp
+
+using System;
+using System.Web.Routing;
+using SignalR;
+
+namespace WebApplication1
+{
+    public class Global : System.Web.HttpApplication
+    {
+        void Application_Start(object sender, EventArgs e)
+        {
+            var context = GlobalHost.ConnectionManager.GetConnectionContext<MyEndPoint>();
+            context.Groups.Send("gunit", "Wassap");
+        }
+    }
+}
+```
