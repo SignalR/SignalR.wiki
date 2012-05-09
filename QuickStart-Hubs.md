@@ -9,18 +9,21 @@ Go to NuGet and install the SignalR package into a **WebApplication**:
 ## Server
 Create a class that derives from Hub:
 
+```csharp
     public class Chat : Hub {
         public void Send(string message) {
             // Call the addMessage method on all clients
             Clients.addMessage(message);
         }
     }
+```
 
 ## Client
 ### Javascript + HTML
 
+```html
     <script src="Scripts/jquery-1.6.2.min.js" type="text/javascript"></script>
-    <script src="Scripts/jquery.signalR.min.js" type="text/javascript"></script>
+    <script src="Scripts/jquery.signalR-0.5.min.js" type="text/javascript"></script>
     <script src="/signalr/hubs" type="text/javascript"></script>
     <script type="text/javascript">
     $(function () {
@@ -53,3 +56,4 @@ Create a class that derives from Hub:
 
     <ul id="messages">
     </ul>
+```
