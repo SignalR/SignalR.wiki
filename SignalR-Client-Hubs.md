@@ -20,6 +20,7 @@ Creates a client side proxy to the hub on the server side.
 * **NOTE: Breaking change, this needs to be the Short name of the hub.**
 
 **Example**
+
 Server:
 ```csharp
 public class MyHub : Hub
@@ -38,6 +39,7 @@ IHubProxy myHub = connection.CreateProxy("MyHub");
 
 If a HubName is specified, then that takes precedence:
 
+Server
 ```csharp
 [HubName("My")]
 public class MyHub : Hub
@@ -47,7 +49,7 @@ public class MyHub : Hub
         return Clients.addMessage(message);
     }
 }
-``
+```
 Client:
 
 ```csharp
