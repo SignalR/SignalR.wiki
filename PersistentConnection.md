@@ -4,9 +4,9 @@ A PersistentConnection is the base class that has an api for exposing a SignalR 
 To create a new endpoint. Create a new class that derives from **PersistentConnection**.
 
 ```csharp
-    public class MyEndPoint : PersistentConnection 
-    {
-    }
+public class MyEndPoint : PersistentConnection 
+{
+}
 ```
 
 To make this endpoint accessible, add a route to Application_Start (or something similar):
