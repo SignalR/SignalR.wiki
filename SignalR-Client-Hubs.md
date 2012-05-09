@@ -7,12 +7,21 @@ See [[SignalR Client|SignalR Client]] for instructions on how to get started wit
 ## HubConnection API
 To connect to a hub using SignalR, create a HubConnection with the appropriate url. 
 
-* **NOTE: This url will not point to a specific handler. But will instead point to the root of your site.**
+* **NOTE: This url will not point to a specific connection. But will instead point to the root of your site.**
 
 **Example**
 ```csharp
 var connection = new HubConnection("http://mysite/");
 ```
+
+If you've changed the default hub url on the server (to something other than /signalr), you can connection to that by doing:
+
+```csharp
+var connection = new HubConnection("http://mysite/myhubs", appendDefaultUrl: false);
+```
+
+Set the appendDefaultUrl to false to stop the default logic from appending /signalr to the url.
+
 ### IHubProxy CreateProxy(string hubName)
 Creates a client side proxy to the hub on the server side.
 
