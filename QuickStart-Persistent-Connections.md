@@ -15,8 +15,10 @@ Create a class the derives from PersistentConnection:
     using System.Threading.Tasks;
     using SignalR;
     
-    public class MyConnection : PersistentConnection {
-        protected override Task OnReceivedAsync(IRequest request, string connectionId, string data) {
+    public class MyConnection : PersistentConnection 
+    {
+        protected override Task OnReceivedAsync(IRequest request, string connectionId, string data) 
+        {
             // Broadcast data to all clients
             return Connection.Broadcast(data);
         }
@@ -33,8 +35,10 @@ Make a route for your connection:
     using System.Web.Routing;
     using SignalR;
 
-    public class Global : System.Web.HttpApplication {
-        protected void Application_Start(object sender, EventArgs e) {
+    public class Global : System.Web.HttpApplication 
+    {
+        protected void Application_Start(object sender, EventArgs e) 
+        {
             RouteTable.Routes.MapConnection<MyConnection>("echo", "echo/{*operation}");
         }
     }
