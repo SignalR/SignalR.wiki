@@ -10,8 +10,10 @@ Go to NuGet and install the SignalR package into a **WebApplication**:
 Create a class that derives from Hub:
 
 ```csharp
-    public class Chat : Hub {
-        public void Send(string message) {
+    public class Chat : Hub 
+    {
+        public void Send(string message) 
+        {
             // Call the addMessage method on all clients
             Clients.addMessage(message);
         }
