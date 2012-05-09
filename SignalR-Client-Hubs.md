@@ -29,7 +29,7 @@ public class MyHub : Hub
         return Clients.addMessage(message);
     }
 }
-``
+```
 Client:
 
 ```csharp
