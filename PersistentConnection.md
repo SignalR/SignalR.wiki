@@ -3,48 +3,55 @@ A PersistentConnection is the base class that has an api for exposing a SignalR 
 
 To create a new endpoint. Create a new class that derives from **PersistentConnection**.
 
+```csharp
     public class MyEndPoint : PersistentConnection 
     {
     }
+```
 
 To make this endpoint accessible, add a route to Application_Start (or something similar):
 
-    using SignalR.Hosting.AspNet.Routing;
+```csharp
+    using SignalR;
 
-    public void Application_Start() {
+    public void Application_Start() 
+    {
         RouteTable.Routes.MapConnection<MyEndPoint>("echo", "echo/{*operation}");
     }
+```
 
 This will expose /echo as a SignalR endpoint.
 
 ## PersistentConnection API
 
-### Task OnConnectedAsync(IRequest request, IEnumerable<string> groups, string clientId)
+### Task OnConnectedAsync(IRequest request, string connectionId)
 Called when a new connection is made.
 
 * **request** - The request associated with this connection.
-* **groups** - A list of groups the client is a part of.
-* **clientId** - The client id of the new connection.
+* **connectionId** - The id of the new connection.
 
 **Example**
 
+```csharp
     public class MyEndPoint : PersistentConnection 
     {
-        protected override Task OnConnectedAsync(IRequest request, IEnumerable<string> groups, string clientId)
+        protected override Task OnConnectedAsync(IRequest request, string connectionId)
         {
-            return Connection.Broadcast("Client " + clientId + " connected");
+            return Connection.Broadcast("Connection " + connectionId + " connected");
         }
     }
+```
 
-### Task OnReconnectedAsync(IRequest request, IEnumerable<string> groups, string clientId)
+### Task OnReconnectedAsync(IRequest request, IEnumerable<string> groups, string connectionId)
 Called when a connection is restored.
 
 * **request** - The request associated with this connection.
 * **groups** - A list of groups the client is a part of.
-* **clientId** - The client id of the new connection.
+* **connectionId** - The id of the new connection.
 
 **Example**
 
+```csharp
     public class MyEndPoint : PersistentConnection 
     {
         protected override Task OnReconnectedAsync(IRequest request, IEnumerable<string> groups, string clientId)
@@ -52,55 +59,60 @@ Called when a connection is restored.
             return Connection.Broadcast("Client " + clientId + " re-connected");
         }
     }
+```
 
-
-### Task OnReceivedAsync(string clientId, string data)
+### Task OnReceivedAsync(IRequest request, string connectionId, string data)
 Called when data is received on the connection.
 
-* **clientId** - The id of the client that sent the data
-* **data** - The payload received from the client
+* **request** - The request associated with the connection that sent the data.
+* **connectionId** - The id of the connection that sent the data.
+* **data** - The payload received from the client.
 
 **Example**
 
+```csharp
     public class MyEndPoint : PersistentConnection 
     {
-        protected override Task OnReceivedAsync(string clientId, string data) 
+        protected override Task OnReceivedAsync(IRequest request, string connectionId, string data) 
         {
-            return Connection.Broadcast("Client " + clientId + " sent " + data);   
+            return Connection.Broadcast("Connection " + connectionId+ " sent " + data);   
         }
     }
+```
 
-### Task OnDisconnectAsync(string clientId)
-Called when a client is disconnected from the connection.
+### Task OnDisconnectAsync(string connectionId)
+Called when a connection goes away (client is no longer connected, e.g. browser close).
 
-* **clientId** - The id of the client that disconnected
+* **connectionId** - The id of the client that disconnected
 
 **Example**
 
+```csharp
     public class MyEndPoint : PersistentConnection 
     {
-        protected override Task OnDisconnectAsync(string clientId) 
+        protected override Task OnDisconnectAsync(string connectionId) 
         {
-            return Connection.Broadcast("Client " + clientId + " disconncted");   
+            return Connection.Broadcast("Connection " + connectionId+ " disconncted");   
         }
     }
+```
 
-### Task OnErrorAsync(string clientId)
+### Task OnErrorAsync(Exception error)
 Called when an error occurs on the connection.
 
-* **clientId** - The id of the client the error occured on
-* **NOTE: You can use OnError if you just want to do synchronous work and not have to return a Task.**
+* **error** - The error that occurred.
 
 **Example**
 
+```csharp
     public class MyEndPoint : PersistentConnection 
     {
-        protected override Task OnErrorAsync(string clientId) 
+        protected override Task OnErrorAsync(Exception error) 
         {
-            return Connection.Broadcast("Error with " + clientId);   
+            return Connection.Broadcast("Error ocurred " + error);
         }
     }
-
+```
 
 ### Task Send(string clientId, object value)
 Sends a message to the specified client.
@@ -179,6 +191,7 @@ Sends a message to the specified group.
 ### Task Broadcast(object value)
 Broadcasts a message to all on this connection.
 
+
 * **NOTE: the value is JSON serialized**
 
 ## Broadcasting over a connection from outside of a PersistentConnection
@@ -186,13 +199,14 @@ Sometimes you have some arbitrary code in an application that you want to be abl
 
 You can use the dependency resolver for the current host to resolve the `IConnectionManager` interface which allows you to get ahold of the connection object.
 
-In these scenarios, you can get an IConnection for a specific persistent connection by calling connectionManager.GetConnection\<T\>. In ASP.NET you can do:
+In these scenarios, you can get an IConnection for a specific persistent connection by calling connectionManager.GetConnectionContext\<T\>:
 
-    using SignalR.Infrastructure;
+```csharp
+    using SignalR;
 
-    IConnectionManager connectonManager = AspNetHost.DependencyResolver.Resolve<IConnectionManager>();
-    IConnection connection = connectonManager.GetConnection<MyEndPoint>();
+    var context = GlobalHost.ConnectionManager.GetConnectionContext<MyEndPoint>();
+    context.Connection.Broadcast("Hello from outside of the connection!");
+
+```
 
 Once you have the connection, you can call Broadcast to send a message to all clients.
-
-For a self-host (console application) you can access the DependencyResolver on the server instance.  Make sure you include 'using SignalR.Infrastructure;' otherwise the Resolve method might not show up (it's an extension method).
