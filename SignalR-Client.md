@@ -74,6 +74,17 @@ connection.Received += data =>
     Console.WriteLine(data);
 };
 ```
+### event Action Reconnected
+Triggered when the underlying connection is re-established. 
+
+**Example**
+```csharp
+connection.Reconnected += ex =>
+{
+    Console.WriteLine("The connection was re-established");
+};
+```
+
 ### event Action\<Exception\> Error
 Triggered when there is an error. 
 
