@@ -137,7 +137,6 @@ Sends a value to the specified signal (e.g. the connection Id).
 ## Managing Groups
 You can add connections to groups and send messages to particular groups. Groups are not persisted on the server so applications are responsible for keeping track of what connections are in what groups so things like group count can be achieved.
 
-## Adding a connection to a group
 ```csharp
 public class MyConnection : PersistentConnection
 {
