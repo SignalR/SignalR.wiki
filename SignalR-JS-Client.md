@@ -78,7 +78,23 @@ Starts the connection using the default settings and executes the passed callbac
 connection.start(function() {
     console.log("connection started!");
 });
+
+connection.stop();
+
+// The callback will be raised again!
+connection.start();
 ```
+
+**NOTE:** This callback attaches an event handler that will be raised every time the connection is started. This means that subsequent calls to start raise the callback. To avoid this, see below.
+
+**Example**
+```javascript
+// This callback will only run once
+connection.start().done(function() {
+    console.log("connection started!");
+});
+```
+
 ### connection.start( settings  )
 Starts the connection using the passed settings.
 
