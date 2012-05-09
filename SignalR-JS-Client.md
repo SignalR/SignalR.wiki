@@ -20,7 +20,7 @@ Creates a new connection.
 
 **Example**
 ```javascript
-    var connection = $.connection('/echo');
+var connection = $.connection('/echo');
 ```
 ### connection.received( handler(data) )
 * **handler(data)** - A function to execute each time data is received.
@@ -29,32 +29,32 @@ Creates a new connection.
 * **NOTE: data is a JSON object**
 
 **Example**
-
-    connection.received(function(data) {
-        console.log(data);
-    });
-
+```javascript
+connection.received(function(data) {
+    console.log(data);
+});
+```
 ### connection.error( handler(error) )
 * **handler(error)** - A function to execute each time an error occurs.
 
 * Returns a connection.
 
 **Example**
-
-    connection.error(function(error) {
-        console.warn(error);
-    });
-
+```javascript
+connection.error(function(error) {
+    console.warn(error);
+});
+```
 ### connection.reconnected( handler() )
 * **handler()** - A function to execute each time the connection has successfully reconnected.
 
 * Returns a connection.
 
 **Example**
-
-    connection.reconnected(function(data) {
-        console.log(data);
-    });
+```javascript
+connection.reconnected(function(data) {
+    console.log(data);
+});
 
 ### connection.sending( handler )
 * **handler** - A function to execute before the transport establishes a connection to the server.
@@ -65,20 +65,20 @@ Starts the connection using the default settings.
 * **NOTE: A connection cannot send or receive messages until the start method has been called and the connection successfully established.**
 
 **Example**
-
-    connection.start();
-
+```javascript
+connection.start();
+```
 ### connection.start( callback )
 Starts the connection using the default settings and executes the passed callback once the connection has been established.
 
 - **callback** - A callback function to invoke when the connection has been successfully established.**
 
 **Example**
-
-    connection.start(function() {
-        console.log("connection started!");
-    });
-
+```javascript
+connection.start(function() {
+    console.log("connection started!");
+});
+```
 ### connection.start( settings  )
 Starts the connection using the passed settings.
 
@@ -87,16 +87,16 @@ Starts the connection using the passed settings.
     * **callback** - A callback function to invoke when the connection has been successfully established. Defaults to    undefined (no callback).
 
 **Example**
+```javascript
+// Only try longPolling, by name  
+connection.start({ transport: 'longPolling' });
 
-    // Only try longPolling, by name  
-    connection.start({ transport: 'longPolling' });
+// Only try webSockets, by object 
+connection.start({ transport: signalR.transports.webSockets }); 
 
-    // Only try webSockets, by object 
-    connection.start({ transport: signalR.transports.webSockets }); 
-
-    // Try longPolling then webSockets  
-    connection.start({ transport: ['longPolling','webSockets'] });
-
+// Try longPolling then webSockets  
+connection.start({ transport: ['longPolling','webSockets'] });
+```
 ### connection.start( settings, callback )
 Starts the connection using the passed settings, and executes the passed callback once the connection has been established.
 
@@ -106,20 +106,19 @@ Starts the connection using the passed settings, and executes the passed callbac
 * **callback** A callback function to invoke when the connection has been successfully established.
 
 **Example**
-
-    connection.start({ transport: 'longPolling' }, function() {
-        console.log('connection started!');
-    });
-
-
+```javascript
+connection.start({ transport: 'longPolling' }, function() {
+    console.log('connection started!');
+});
+```
 ### connection.send( data )
 * **data** - data to send over the connection.
 
 **Example**
-
-    connection.send("Hello World");
-
-### connection.clientId
+```javascript
+connection.send("Hello World");
+```
+### connection.id
 * Gets or sets the client id for the current connection.
 
 ### connection.messageId
