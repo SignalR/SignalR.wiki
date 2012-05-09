@@ -2,11 +2,11 @@
 
 ## Setup
 Include the following scripts on your page:
-
-    <script src="Scripts/jquery-1.6.2.min.js" type="text/javascript"></script>
-    <script src="Scripts/jquery.signalR.min.js" type="text/javascript"></script>
-    <script src="signalr/hubs" type="text/javascript"></script>
-
+```html
+<script src="Scripts/jquery-1.6.2.min.js" type="text/javascript"></script>
+<script src="Scripts/jquery.signalR.min.js" type="text/javascript"></script>
+<script src="signalr/hubs" type="text/javascript"></script>
+```
 **NOTE: In an MVC application use Url.Content to reference scripts.**
 
 ### Automatic Proxy Generation
@@ -25,9 +25,9 @@ Access a client side hub from the generated proxy.
 * **NOTE: The name of the hub is camel cased (i.e. if the server Hub is MyHub the property on connection will be myHub)**
 
 **Example**
-
-    var myHub = $.connection.myHub;
-
+```javascript
+var myHub = $.connection.myHub;
+```
 ### $.connection.hub
 The connection for all hubs (url points to /signlar).
 
@@ -42,9 +42,9 @@ Starts the connection for all hubs.
 * See other overloads to [[start()|SignalR JS Client]]
 
 **Example**
-
-    $.connection.hub.start();
-
+```javascript
+$.connection.hub.start();
+```
 ## Exposing methods on the client for the server to invoke
 The javascript client can declare methods that the server can invoke. To expose these methods, declare a function on the client side hub.
 
@@ -59,22 +59,22 @@ Declares a function the server can invoke.
 * **NOTE: In the callback, *this* points to the hub instance.**
 
 **Example**
-
-    myHub.addMessage = function(value) {
-        console.log('Called addMessage(' + value + ')');
-    };
-
+```javascript
+ myHub.addMessage = function(value) {
+    console.log('Called addMessage(' + value + ')');
+};
+```
 ## Round-tripping state
 To set state on the hub. Just assign values to properties on the hub object:
-
-    myHub.name = "David";
-
+```javascript
+myHub.name = "David";
+```
 Whenever a call to the hub the state will be sent to the server.
 
 Similarly, you can access state set on the server using myHub.property:
-
-    var age = myHub.age;
-
+```javascript
+var age = myHub.age;
+```
 ## Invoking methods on the server
 The proxy will generate methods on each hub for the associated server methods. You can invoke these methods to call a server side hub method.
 
@@ -82,9 +82,10 @@ The proxy will generate methods on each hub for the associated server methods. Y
 * **NOTE: Method names will be camel cased similarly to hub names**
 
 **Example**
-
-    myHub.someMethod()
-         .done(function(result) {
-         })
-         .fail(function(error) {
-         });
+```javascript
+myHub.someMethod()
+     .done(function(result) {
+     })
+     .fail(function(error) {
+     });
+```
