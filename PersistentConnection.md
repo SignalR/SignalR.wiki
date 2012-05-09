@@ -171,11 +171,22 @@ You can use the dependency resolver for the current host to resolve the `IConnec
 In these scenarios, you can get an IConnection for a specific persistent connection by calling connectionManager.GetConnectionContext\<T\>:
 
 ```csharp
-    using SignalR;
 
-    var context = GlobalHost.ConnectionManager.GetConnectionContext<MyEndPoint>();
-    context.Connection.Broadcast("Hello from outside of the connection!");
+using System;
+using System.Web.Routing;
+using SignalR;
 
+namespace WebApplication1
+{
+    public class Global : System.Web.HttpApplication
+    {
+        void Application_Start(object sender, EventArgs e)
+        {
+            var context = GlobalHost.ConnectionManager.GetConnectionContext<MyEndPoint>();
+            context.Connection.Broadcast("Hello from outside of the connection!");
+        }
+    }
+}
 ```
 
 Once you have the connection, you can call Broadcast to send a message to all clients.
