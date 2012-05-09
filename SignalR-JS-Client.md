@@ -139,3 +139,13 @@ connection.send("Hello World");
 
 ### connection.messageId
 * Gets or sets the message id for the current connection.
+
+## Cross Domain Support
+You can talk to SignalR servers via the jsonp transport or by using cors (not supported by all browsers).
+
+```javascript
+var connection = $.connection('http://localhost:8081/echo');
+
+// Use jsonp longpolling
+connection.start({ transport: 'longPolling', xdomain: true });
+```
