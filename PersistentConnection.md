@@ -12,12 +12,20 @@ public class MyEndPoint : PersistentConnection
 To make this endpoint accessible, add a route to Application_Start (or something similar):
 
 ```csharp
-    using SignalR;
+using System;
+using System.Web.Routing;
+using SignalR;
 
-    public void Application_Start() 
+namespace WebApplication1
+{
+    public class Global : System.Web.HttpApplication
     {
-        RouteTable.Routes.MapConnection<MyEndPoint>("echo", "echo/{*operation}");
+        void Application_Start(object sender, EventArgs e)
+        {
+            RouteTable.Routes.MapConnection<MyEndPoint>("echo", "echo/{*operation}");
+        }
     }
+}
 ```
 
 This will expose /echo as a SignalR endpoint.
@@ -33,13 +41,13 @@ Called when a new connection is made.
 **Example**
 
 ```csharp
-    public class MyEndPoint : PersistentConnection 
+public class MyEndPoint : PersistentConnection 
+{
+    protected override Task OnConnectedAsync(IRequest request, string connectionId)
     {
-        protected override Task OnConnectedAsync(IRequest request, string connectionId)
-        {
-            return Connection.Broadcast("Connection " + connectionId + " connected");
-        }
+        return Connection.Broadcast("Connection " + connectionId + " connected");
     }
+}
 ```
 
 ### Task OnReconnectedAsync(IRequest request, IEnumerable<string> groups, string connectionId)
@@ -52,13 +60,13 @@ Called when a connection is restored.
 **Example**
 
 ```csharp
-    public class MyEndPoint : PersistentConnection 
+public class MyEndPoint : PersistentConnection 
+{
+    protected override Task OnReconnectedAsync(IRequest request, IEnumerable<string> groups, string clientId)
     {
-        protected override Task OnReconnectedAsync(IRequest request, IEnumerable<string> groups, string clientId)
-        {
-            return Connection.Broadcast("Client " + clientId + " re-connected");
-        }
+        return Connection.Broadcast("Client " + clientId + " re-connected");
     }
+}
 ```
 
 ### Task OnReceivedAsync(IRequest request, string connectionId, string data)
@@ -71,13 +79,13 @@ Called when data is received on the connection.
 **Example**
 
 ```csharp
-    public class MyEndPoint : PersistentConnection 
+public class MyEndPoint : PersistentConnection 
+{
+    protected override Task OnReceivedAsync(IRequest request, string connectionId, string data) 
     {
-        protected override Task OnReceivedAsync(IRequest request, string connectionId, string data) 
-        {
-            return Connection.Broadcast("Connection " + connectionId+ " sent " + data);   
-        }
+        return Connection.Broadcast("Connection " + connectionId+ " sent " + data);   
     }
+}
 ```
 
 ### Task OnDisconnectAsync(string connectionId)
@@ -88,13 +96,13 @@ Called when a connection goes away (client is no longer connected, e.g. browser 
 **Example**
 
 ```csharp
-    public class MyEndPoint : PersistentConnection 
+public class MyEndPoint : PersistentConnection 
+{
+    protected override Task OnDisconnectAsync(string connectionId) 
     {
-        protected override Task OnDisconnectAsync(string connectionId) 
-        {
-            return Connection.Broadcast("Connection " + connectionId+ " disconncted");   
-        }
+        return Connection.Broadcast("Connection " + connectionId+ " disconncted");   
     }
+}
 ```
 
 ### Task OnErrorAsync(Exception error)
@@ -105,83 +113,14 @@ Called when an error occurs on the connection.
 **Example**
 
 ```csharp
-    public class MyEndPoint : PersistentConnection 
+public class MyEndPoint : PersistentConnection 
+{
+    protected override Task OnErrorAsync(Exception error) 
     {
-        protected override Task OnErrorAsync(Exception error) 
-        {
-            return Connection.Broadcast("Error ocurred " + error);
-        }
+        return Connection.Broadcast("Error ocurred " + error);
     }
+}
 ```
-
-### Task Send(string clientId, object value)
-Sends a message to the specified client.
-
-* **clientId** - Client id to send the message to
-* **data** - The payload to send
-* **NOTE: Objects will be JSON serialized**
-
-**Example**
-
-    public class MyEndPoint : PersistentConnection 
-    {
-        protected override Task OnReceivedAsync(string clientId, string data) 
-        {
-            return Send(clientId, data);   
-        }
-    }
-
-### Task AddToGroup(string clientId, string groupName)
-Adds a client to the specified group.
-
-* **clientId** - client id to add to the group
-* **groupName** - name of the group to add the client to
-* **NOTE: The task returned from this method does not mean the client was successfully added to the group.**
-
-**Example**
-
-    public class MyEndPoint : PersistentConnection 
-    {
-        protected override Task OnReceivedAsync(string clientId, string data) 
-        {
-            return AddToGroup(clientId, "foo");   
-        }
-    }
-
-### Task RemoveFromGroup(string clientId, string groupName)
-Removes a client from the specified group.
-
-* **clientId** - client id to remove from the group
-* **groupName** - name of the group to remove the client from
-* **NOTE: The task returned from this method does not mean the client was successfully removed from the group.**
-
-**Example**
-
-    public class MyEndPoint : PersistentConnection 
-    {
-        protected override Task OnReceivedAsync(string clientId, string data) 
-        {
-            return RemoveFromGroup(clientId, "foo");   
-        }
-    }
-
-
-### Task SendToGroup(string groupName, object value)
-Sends a message to the specified group.
-
-* **groupName** - name of the group to send the message to
-* **value** - The payload to send
-* **NOTE: Objects will be JSON serialized**
-
-**Example**
-
-    public class MyEndPoint : PersistentConnection 
-    {
-        protected override Task OnReceivedAsync(string clientId, string data) 
-        {
-            return SendToGroup("foo", data);   
-        }
-    }
 
 ### IConnection Connection
 * Gets the IConnection for this PersistentConnection.
@@ -190,7 +129,6 @@ Sends a message to the specified group.
 
 ### Task Broadcast(object value)
 Broadcasts a message to all on this connection.
-
 
 * **NOTE: the value is JSON serialized**
 
