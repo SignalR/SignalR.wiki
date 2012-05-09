@@ -16,7 +16,7 @@ Create a class the derives from PersistentConnection:
     using SignalR;
     
     public class MyConnection : PersistentConnection {
-        protected override Task OnReceivedAsync(string connectionId, string data) {
+        protected override Task OnReceivedAsync(IRequest request, string connectionId, string data) {
             // Broadcast data to all clients
             return Connection.Broadcast(data);
         }
@@ -31,7 +31,7 @@ Make a route for your connection:
 ```csharp
     using System;
     using System.Web.Routing;
-    using SignalR.Hosting.AspNet.Routing;
+    using SignalR;
 
     public class Global : System.Web.HttpApplication {
         protected void Application_Start(object sender, EventArgs e) {
