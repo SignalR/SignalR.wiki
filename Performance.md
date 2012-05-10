@@ -47,7 +47,7 @@ When the total amount of connections exceed the `maxConcurrentRequestsPerCPU` se
 * Set the `autoConfig` attribute to false and the `requestQueueLimit` attribute to a suitable number
 
 **Example**
-``xml
+```xml
 <processModel autoConfig="false" requestQueueLimit="250000" />
 ```
 
