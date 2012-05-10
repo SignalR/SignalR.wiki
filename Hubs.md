@@ -85,7 +85,7 @@ public class MyHub : Hub
 You can add connections to groups and send messages to particular groups. Groups are not persisted on the server so applications are responsible for keeping track of what connections are in what groups so things like group count can be achieved.
 
 ```csharp
-public class MyHub : Hub
+public class MyHub : Hub, IDisconnect
 {
     public Task Join()
     {
@@ -97,9 +97,9 @@ public class MyHub : Hub
         return Clients["foo"].addMessage(message);
     }
 
-    protected override Task OnDisconnectAsync(string connectionId)
+    public Task Disconnect()
     {
-        return Groups.Remove(connectionId, "foo");
+        return Groups.Remove(Context.ConnectionId, "foo");
     }
 }
 ```
