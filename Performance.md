@@ -23,22 +23,22 @@ By default ASP.NET 4.0 sets the maximum concurrent connections to 5000 per CPU. 
 * Copy from the sample below (ensure case is correct!)
 
 **Example**
-
-    <?xml version="1.0" encoding="UTF-8" ?>
-    <configuration>
-        <runtime>
-            <legacyUnhandledExceptionPolicy enabled="false" />
-            <legacyImpersonationPolicy enabled="true"/>
-            <alwaysFlowImpersonationPolicy enabled="false"/>
-            <SymbolReadingPolicy enabled="1" />
-            <shadowCopyVerifyByTimestamp enabled="true"/>
-        </runtime>
-        <startup useLegacyV2RuntimeActivationPolicy="true" />
-        <system.web>
-            <applicationPool maxConcurrentRequestsPerCPU="20000" />
-        </system.web>
-    </configuration>
-
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+<configuration>
+    <runtime>
+        <legacyUnhandledExceptionPolicy enabled="false" />
+        <legacyImpersonationPolicy enabled="true"/>
+        <alwaysFlowImpersonationPolicy enabled="false"/>
+        <SymbolReadingPolicy enabled="1" />
+        <shadowCopyVerifyByTimestamp enabled="true"/>
+    </runtime>
+    <startup useLegacyV2RuntimeActivationPolicy="true" />
+    <system.web>
+        <applicationPool maxConcurrentRequestsPerCPU="20000" />
+    </system.web>
+</configuration>
+```
 ### Request Queue Limit
 When the total amount of connections exceed the `maxConcurrentRequestsPerCPU` setting (i.e. maxConcurrentRequestsPerCPU * number of logical processors), ASP.NET will start throttling requests using a queue. To control the size of the queue, you can tweak the `requestQueueLimit`.
 
@@ -47,8 +47,9 @@ When the total amount of connections exceed the `maxConcurrentRequestsPerCPU` se
 * Set the `autoConfig` attribute to false and the `requestQueueLimit` attribute to a suitable number
 
 **Example**
-
-    <processModel autoConfig="false" requestQueueLimit="250000" />
+``xml
+<processModel autoConfig="false" requestQueueLimit="250000" />
+```
 
 ## Performance Counters 
 The following performance counters may be useful to watch while conducting concurrency testing and adjusting the settings detailed above:
