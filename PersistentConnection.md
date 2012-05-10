@@ -178,12 +178,12 @@ using SignalR;
 
 namespace WebApplication1
 {
-    public class Global : System.Web.HttpApplication
+    public class Notifier
     {
-        void Application_Start(object sender, EventArgs e)
+        public void Notify(string message)
         {
             var context = GlobalHost.ConnectionManager.GetConnectionContext<MyEndPoint>();
-            context.Connection.Broadcast("Hello from outside of the connection!");
+            context.Connection.Broadcast(message);
         }
     }
 }
@@ -200,12 +200,12 @@ using SignalR;
 
 namespace WebApplication1
 {
-    public class Global : System.Web.HttpApplication
+    public class MyHelper
     {
-        void Application_Start(object sender, EventArgs e)
+        public static void GroupNotify(string group, string message)
         {
             var context = GlobalHost.ConnectionManager.GetConnectionContext<MyEndPoint>();
-            context.Groups.Send("gunit", "Wassap");
+            context.Groups.Send(group, message);
         }
     }
 }
