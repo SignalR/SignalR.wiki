@@ -30,7 +30,9 @@ If the above still doesn't work, make sure you have RAMMFAR set in your web.conf
 
 * **Why do I see the error "Connection must be started before data can be sent. Call .start() before .send()"?**
     
-    There can be a couple of reasons for this. The first thing to recognize is that connection.start() is async. To do work after connection.start() (or $.connection.hub.start() if using hubs), specify a callback or use the jQuery deferred object returned to do work directly after start. See https://github.com/SignalR/SignalR/wiki/SignalR-JS-Client for more details.
+    There can be a couple of reasons for this. The first thing to recognize is that connection.start() is async. To do work after connection.start() (or $.connection.hub.start() if using hubs), specify a callback or use the jQuery deferred object returned to do work directly after start. 
+
+    See https://github.com/SignalR/SignalR/wiki/SignalR-JS-Client for more details.
     
     If this isn't the problem, there was probably an error during negotiation. To get more information about the exception, view the raw response in your browser tools or fiddler.
 
