@@ -216,12 +216,12 @@ using SignalR;
 
 namespace WebApplication1
 {
-    public class Global : System.Web.HttpApplication
+    public class Notifier
     {
-        void Application_Start(object sender, EventArgs e)
+        public static void Notify(string message)
         {
             var context = GlobalHost.ConnectionManager.GetHubContext<MyHub>();
-            context.Clients.say("Hello from outside of the hub!");
+            context.Clients.say(message);
         }
     }
 }
@@ -237,12 +237,12 @@ using SignalR;
 
 namespace WebApplication1
 {
-    public class Global : System.Web.HttpApplication
+    public class Notifier
     {
-        void Application_Start(object sender, EventArgs e)
+        public static void GroupNotify(string group, string message)
         {
             var context = GlobalHost.ConnectionManager.GetHubContext<MyHub>();
-            context.Clients["gunit"].say("Wassap");
+            context.Clients[group].say(message);
         }
     }
 }
