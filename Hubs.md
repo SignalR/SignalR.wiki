@@ -64,8 +64,8 @@ The above code will invoke the addMessage method on the client with specified da
 
 **NOTE: Parameters passed to the method will be JSON serialized before being sent to the client**
 
-## Calling methods on specific clients or groups
-Invoking methods on the the Clients property will broadcast that message to all connected clients. But there are some cases where we want to send a message to specific clients or groups. We can use the indexer on the Clients object to specify a group name or a client id. You can also use the Caller property on the Hub to invoke methods on the calling client.
+## Calling methods on specific connections
+Invoking methods on the the Clients property will broadcast that message to all connected clients. But there are some cases where we want to send a message to specific clients or groups. We can use the indexer on the Clients object to specify a connection id. You can also use the Caller property on the Hub to invoke methods on the calling client.
 ```csharp
 public class MyHub : Hub
 {
@@ -76,13 +76,33 @@ public class MyHub : Hub
 
          // Similar to above, the more verbose way
          Clients[Context.ConnectionId].addMessage(data);
-
-         // Invoke addMessage on all clients in group foo
-         Clients["foo"].addMessage(data);
      }
 }
 ```
 **NOTE: Even it the group/client does not exist, the indexer will never be null.**
+
+## Managing Groups
+You can add connections to groups and send messages to particular groups. Groups are not persisted on the server so applications are responsible for keeping track of what connections are in what groups so things like group count can be achieved.
+
+```csharp
+public class MyHub : Hub
+{
+    public Task Join()
+    {
+        return Groups.Add(Context.ConnectionId, "foo");
+    }
+
+    public Task Send(string message)
+    {
+        return Clients["foo"].addMessage(message);
+    }
+
+    protected override Task OnDisconnectAsync(string connectionId)
+    {
+        return Groups.Remove(connectionId, "foo");
+    }
+}
+```
 
 ### How it works
 Under the covers the **Clients/Caller** property is a dynamic object that wraps an IConnection. Method calls on that object call Broadcast with method invocation data that the clients interprets.
