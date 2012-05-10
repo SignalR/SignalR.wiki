@@ -107,14 +107,15 @@ public class MyHub : Hub
          return new Person { Name = "John Doe", Age = 40 };
      }
      
-     public Task<int> AsyncWork() {
-         return Task.Factory.StartNew(() => 
-         {
-             // Don't do this in the real world
-             Thread.Sleep(500);
-             return 10;
-         });
-     }
+    public Task<int> AsyncWork() 
+    {
+        return Task.Factory.StartNew(() => 
+        {
+            // Don't do this in the real world
+            Thread.Sleep(500);
+            return 10;
+        });
+    }
 }
 ```
 ## Round-tripping state between client and server
@@ -205,17 +206,44 @@ Encapsulates all Connection-specific information about an individual Hub request
 ## Broadcasting over a Hub from outside of a Hub
 Sometimes you have some arbitrary code in an application that you want to be able to notify all clients connected when some event occurs. An example of this might be a background task that sends data at a certain interval. 
 
-You can use the dependency resolver for the current host to resolve the IConnectionManager interface which allows you to get ahold of the clients object for a hub.
+You can use the dependency resolver for the current host to resolve the IConnectionManager interface which allows you to get ahold of the context object for a hub.
 
-In ASP.NET you can get do the following:
+```csharp
 
-    using SignalR.Infrastructure;
+using System;
+using System.Web.Routing;
+using SignalR;
 
-    IConnectionManager connectionManager = AspNetHost.DependencyResolver.Resolve<IConnectionManager>();
-    dynamic clients = connectionManager.GetClients<MyHub>();
+namespace WebApplication1
+{
+    public class Global : System.Web.HttpApplication
+    {
+        void Application_Start(object sender, EventArgs e)
+        {
+            var context = GlobalHost.ConnectionManager.GetHubContext<MyHub>();
+            context.Clients.say("Hello from outside of the hub!");
+        }
+    }
+}
+```
 
-Once you have the clients property, you can call methods like you would if you were inside the hub.
+Once you have the context, you can call Broadcast to send a message to all clients, or groups of connections:
 
-    clients.MethodOnTheJavascriptSide(); 
+```csharp
 
-**NOTE: This API is far from complete and is subject to change.**
+using System;
+using System.Web.Routing;
+using SignalR;
+
+namespace WebApplication1
+{
+    public class Global : System.Web.HttpApplication
+    {
+        void Application_Start(object sender, EventArgs e)
+        {
+            var context = GlobalHost.ConnectionManager.GetHubContext<MyHub>();
+            context.Clients["gunit"].say("Wassap");
+        }
+    }
+}
+```
