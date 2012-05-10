@@ -16,7 +16,7 @@ The following lists the pluggable interfaces in SignalR.
 
 * `IMessageBus` - Message bus.
 * `IConnectionIdGenerator` - Generates connection ids.
-* `IAssemblyResolver` - Locates assemblies to find hubs in.
+* `IAssemblyLocator` - Locates assemblies to find hubs in.
 * `IJavaScriptProxyGenerator` - Generates the client proxy for hubs.
 
 
