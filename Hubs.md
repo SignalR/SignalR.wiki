@@ -219,7 +219,7 @@ namespace WebApplication1
 {
     public class Notifier
     {
-        public static void Notify(string message)
+        public static void Say(string message)
         {
             var context = GlobalHost.ConnectionManager.GetHubContext<MyHub>();
             context.Clients.say(message);
@@ -241,7 +241,7 @@ namespace WebApplication1
 {
     public class Notifier
     {
-        public static void GroupNotify(string group, string message)
+        public static void Say(string group, string message)
         {
             var context = GlobalHost.ConnectionManager.GetHubContext<MyHub>();
             context.Clients[group].say(message);
