@@ -2,76 +2,86 @@
 Hubs provide a higher level MVC style framework over a `PersistentConnection`. If you have different types of messages that you want to send between server and client then hubs is recommended so you don't have to do your own dispatching.
 
 To get started using Hubs, create a class that derives from Hub.
+```csharp
+public class MyHub : Hub 
+{
+}
+```
+Unlike low level PersistentConnections, there's no need to specify a route for the hub as they are automatically accessible over a special url (/signalr). This url is configurable:
 
-    public class MyHub : Hub 
+```csharp
+public class Global : System.Web.HttpApplication
+{
+    protected void Application_Start(object sender, EventArgs e)
     {
+        RouteTable.Routes.MapHubs("~/signalr2");
     }
-
-Unlike low level PersistentConnections, there's no need to specify a route for the hub as they are automatically accessible over a special url (/signalr/hubs). 
+}
+```
+The above changes the default hubs url to signalr2
 
 ## Client Calling the server
 To expose methods on the hub that you want to be callable from the client. Simply declare a public method:
-
-    public class MyHub : Hub
-    {
-         public string Send(string data)
-         {
-             return data;
-         }
-    }
-
+```csharp
+public class MyHub : Hub
+{
+     public string Send(string data)
+     {
+         return data;
+     }
+}
+```
 This makes the Send method callable from any SignalR client.
 
 SignalR will handle the binding of complex objects and arrays of objects automatically.
+```csharp
+public class Person
+{
+    public string Name { get; set; }
+    public int Age { get; set; }
+}
 
-    public class Person
+public class MyHub : Hub
+{
+    public string ExtractName(Person person)
     {
-        public string Name { get; set; }
-        public int Age { get; set; }
+         return person.Name;
     }
-
-    public class MyHub : Hub
-    {
-         public string ExtractName(Person person)
-         {
-             return person.Name;
-         }
-    }
-
-
+}
+```
 ## Server calling the client
 To call client event/methods from the server use the Clients property.
-
-    public class MyHub : Hub
-    {
-         public void Send(string data)
-         {
-             Clients.addMessage(data);
-         }
-    }
-
+```csharp
+public class MyHub : Hub
+{
+     public void Send(string data)
+     {
+         Clients.addMessage(data);
+     }
+}
+```
 The above code will invoke the addMessage method on the client with specified data.
 
 **NOTE: Parameters passed to the method will be JSON serialized before being sent to the client**
 
 ## Calling methods on specific clients or groups
 Invoking methods on the the Clients property will broadcast that message to all connected clients. But there are some cases where we want to send a message to specific clients or groups. We can use the indexer on the Clients object to specify a group name or a client id. You can also use the Caller property on the Hub to invoke methods on the calling client.
+```csharp
+public class MyHub : Hub
+{
+     public void Send(string data)
+     {
+         // Invoke a method on the calling client
+         Caller.addMessage(data);
 
-    public class MyHub : Hub
-    {
-         public void Send(string data)
-         {
-             // Invoke a method on the calling client
-             Caller.addMessage(data);
+         // Similar to above, the more verbose way
+         Clients[Context.ConnectionId].addMessage(data);
 
-             // Similar to above, the more verbose way
-             Clients[Context.ConnectionId].addMessage(data);
-
-             // Invoke addMessage on all clients in group foo
-             Clients["foo"].addMessage(data);
-         }
-    }
-
+         // Invoke addMessage on all clients in group foo
+         Clients["foo"].addMessage(data);
+     }
+}
+```
 **NOTE: Even it the group/client does not exist, the indexer will never be null.**
 
 ### How it works
@@ -82,62 +92,79 @@ Under the covers the **Clients/Caller** property is a dynamic object that wraps 
 * You may also return Task/Task\<T\> from a hub if you need to do async work.
 
 **Example**
+```csharp
+public class Person
+{
+    public string Name { get; set; }
+    public int Age { get; set; }
+}
 
-    public class Person
-    {
-        public string Name { get; set; }
-        public int Age { get; set; }
-    }
-
-    public class MyHub : Hub
-    {
-         public Person Send(string data)
+public class MyHub : Hub
+{
+     public Person Send(string data)
+     {
+         // This will be serialized into JSON
+         return new Person { Name = "John Doe", Age = 40 };
+     }
+     
+     public Task<int> AsyncWork() {
+         return Task.Factory.StartNew(() => 
          {
-             // This will be serialized into JSON
-             return new Person { Name = "John Doe", Age = 40 };
-         }
-         
-         public Task<int> AsyncWork() {
-             return Task.Factory.StartNew(() => 
-             {
-                 // Don't do this in the real world
-                 Thread.Sleep(500);
-                 return 10;
-             });
-         }
-    }
-
+             // Don't do this in the real world
+             Thread.Sleep(500);
+             return 10;
+         });
+     }
+}
+```
 ## Round-tripping state between client and server
 * Any state sent from the client can be accessed via the Caller property.
 * You can also set client side state just by setting any property on Caller.
 
 **Example**
+```csharp
+public class MyHub : Hub
+{
+     public void Send(string data)
+     {
+         // Access the id property set from the client.
+         string id = Caller.id;
 
-    public class MyHub : Hub
-    {
-         public void Send(string data)
-         {
-             // Access the id property set from the client.
-             string id = Caller.id;
+         // Set a property on the client state
+         Caller.name = "SignalR";
+     }
+}
+```
+## Detecting connect, reconnect and disconnect clients in Hubs
+Unlike PersistentConnections, Hubs don't have a Connect, Reconnect or Disconnect event. To detect disconnects when using hubs, implement the IDisconnect interface. To detect connects and reconnects, implement IConnected:
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using SignalR.Hosting;
+using SignalR.Hubs;
 
-             // Set a property on the client state
-             Caller.name = "SignalR";
-         }
-    }
-
-## Detecting disconnected clients in Hubs
-Unlike PersistentConnections, Hubs don't have a Disconnect event. To detect disconnect when using hubs, implement the IDisconnect interface:
-
-    public class MyHub : Hub, IDisconnect
+namespace ConnectDisconnectDemo
+{
+    public class Status : Hub, IDisconnect, IConnected
     {
         public Task Disconnect()
         {
-            // Query the database to find the user by it's client id.
-            var user = db.Users.Where(u => u.ConnectionId == Context.ConnectionId);
-            return Clients.disconnected(user.Name);
+            return Clients.leave(Context.ConnectionId, DateTime.Now.ToString());
+        }
+
+        public Task Connect()
+        {
+            return Clients.joined(Context.ConnectionId, DateTime.Now.ToString());
+        }
+
+        public Task Reconnect(IEnumerable<string> groups)
+        {
+            return Clients.rejoined(Context.ConnectionId, DateTime.Now.ToString());
         }
     }
-
+}
+```
 Whenever a client disconnects, the Disconnect method will be invoked on all hubs that implement IDisconnect. When this method is called you can use Context.ConnectionId to access the client that disconnected.
 
 **NOTE: This method is called from the server, that means state on the Caller object, as well as the HubContext's User and Cookies will not be populated.**
@@ -154,40 +181,10 @@ Whenever a client disconnects, the Disconnect method will be invoked on all hubs
 ### dynamic Clients
 * Gets the dynamic object that represents all connected clients.
 
-### IGroupManager GroupManager
+### IGroupManager Groups
 * Gets the group manager for this Hub.
 
-### Task AddToGroup(string groupName)
-Add the calling client to the specified group.
-
-* **groupName** - name of the group to add the client to
-
-**Example**
-
-    public class MyHub : Hub
-    {
-         public void JoinRoom(string room)
-         {
-             AddToGroup(room);
-         }
-    }
-
-### Task RemoveFromGroup(string groupName)
-Remove the calling client to the specified group.
-
-* **groupName** - name of the group to remove the client from
-
-**Example**
-
-    public class MyHub : Hub
-    {
-         public void LeaveRoom(string room)
-         {
-             RemoveFromGroup(room);
-         }
-    }
-
-## HubContext API
+## HubCallerContext API
 Encapsulates all Connection-specific information about an individual Hub request.
 
 ### string ConnectionId
@@ -220,9 +217,5 @@ In ASP.NET you can get do the following:
 Once you have the clients property, you can call methods like you would if you were inside the hub.
 
     clients.MethodOnTheJavascriptSide(); 
-
-You can also get access to the group manager for the hub by casting to an IGroupManager:
-
-    var groupManager = clients as IGroupManager;
 
 **NOTE: This API is far from complete and is subject to change.**
