@@ -200,7 +200,7 @@ using SignalR;
 
 namespace WebApplication1
 {
-    public class MyHelper
+    public class Notifier
     {
         public static void GroupNotify(string group, string message)
         {
