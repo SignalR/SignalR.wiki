@@ -227,7 +227,7 @@ namespace WebApplication1
 }
 ```
 
-Once you have the context, you can call Broadcast to send a message to all clients, or groups of connections:
+Once you have the context, you can call methods on all connections, or groups of connections:
 
 ```csharp
 
