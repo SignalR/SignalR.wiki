@@ -36,7 +36,7 @@ If the above still doesn't work, make sure you have RAMMFAR set in your web.conf
     
     If this isn't the problem, there was probably an error during negotiation. To get more information about the exception, view the raw response in your browser tools or fiddler.
 
-* **Why does SignalR stop accepting connections after ~10 or so?*
+* **Why does SignalR stop accepting connections after ~10 or so?**
 
     If you are doing development with full IIS on Windows 7, there's a built in limitation of 10 concurrent connections. You need to use IIS Express or Windows Server.
 
