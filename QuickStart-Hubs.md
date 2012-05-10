@@ -25,7 +25,7 @@ Create a class that derives from Hub:
 
 ```html
     <script src="Scripts/jquery-1.6.2.min.js" type="text/javascript"></script>
-    <script src="Scripts/jquery.signalR-0.5.min.js" type="text/javascript"></script>
+    <script src="Scripts/jquery.signalR-0.5.0.min.js" type="text/javascript"></script>
     <script src="/signalr/hubs" type="text/javascript"></script>
     <script type="text/javascript">
     $(function () {
