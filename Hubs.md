@@ -213,6 +213,7 @@ You can use the dependency resolver for the current host to resolve the IConnect
 using System;
 using System.Web.Routing;
 using SignalR;
+using SignalR.Hubs;
 
 namespace WebApplication1
 {
@@ -234,6 +235,7 @@ Once you have the context, you can call methods on all connections, or groups of
 using System;
 using System.Web.Routing;
 using SignalR;
+using SignalR.Hubs;
 
 namespace WebApplication1
 {
