@@ -135,7 +135,7 @@ Sends a value to the specified signal (e.g. the connection Id).
 * **NOTE: the value is JSON serialized**
 
 ### Sending to a specific connection
-```chsarp
+```csharp
 public class MyEndPoint : PersistentConnection 
 {
     protected override Task OnReceivedAsync(IRequest request, string connectionId, string data) 
