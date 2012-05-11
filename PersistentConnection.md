@@ -134,6 +134,17 @@ Broadcasts a message to all on this connection.
 Sends a value to the specified signal (e.g. the connection Id).
 * **NOTE: the value is JSON serialized**
 
+### Sending to a specific connection
+```chsarp
+public class MyEndPoint : PersistentConnection 
+{
+    protected override Task OnReceivedAsync(IRequest request, string connectionId, string data) 
+    {
+        return Connection.Send(connectionId, "Connection " + connectionId+ " sent " + data);   
+    }
+}
+```
+
 ## Managing Groups
 You can add connections to groups and send messages to particular groups. Groups are not persisted on the server so applications are responsible for keeping track of what connections are in what groups so things like group count can be achieved.
 
