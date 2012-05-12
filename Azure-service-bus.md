@@ -13,7 +13,7 @@ Install the SignalR.WindowsAzureServiceBus package using NuGet:
 ## Wiring Up the Windows Azure Service Bus Provider ##
 To wire up the service bus implementation, you'll need to add a little code to your App_Start or Global.asax.cs file, or by use of a custom IHttpModule. The use of a single extension method allows for the wire-up process, the signature of which is displayed below. 
 
-````C#
+```csharp
 UseWindowsAzureServiceBus
 (
    serviceBusNamespace, /* the service bus namespace prefix */
@@ -22,10 +22,10 @@ UseWindowsAzureServiceBus
    topicPathPrefix, /* the prefix applied to the name of each topic used */
    numberOfTopics /* how many topics across which messages will be sharded */
 );
-````
+```
 <a name="sample-globalasaxcs-usage" />
 ### Sample Global.asax.cs Usage ###
-````C#
+```csharp
 using System;
 using SignalR.WindowsAzureServiceBus;
 
@@ -51,4 +51,4 @@ namespace WindowsAzureServiceBusBackedSignalR
         }
    }
 }
-````
+```
