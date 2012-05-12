@@ -269,3 +269,31 @@ namespace WebApplication1
     }
 }
 ```
+
+You can also add/remove connections to groups:
+
+```csharp
+
+using System;
+using System.Web.Routing;
+using SignalR;
+using SignalR.Hubs;
+
+namespace WebApplication1
+{
+    public class MemberManager
+    {
+        public static void AddConnection(string connectionId, string groupName)
+        {
+            var context = GlobalHost.ConnectionManager.GetHubContext<MyHub>();
+            context.Groups.Add(connectionId, groupName);
+        }
+
+        public static void RemoveConnection(string connectionId, string groupName)
+        {
+            var context = GlobalHost.ConnectionManager.GetHubContext<MyHub>();
+            context.Groups.Remove(connectionId, groupName);
+        }
+    }
+}
+```
