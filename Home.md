@@ -12,6 +12,8 @@
 * [[Extensibility|Extensibility]]
 * [[Configuring SignalR]]
 * [[SignalR and Webfarms|Scaling Out SignalR]]
+    * [[Azure Service Bus]]
+    * [[Redis]]
 * [[Performance Tuning SignalR|Performance]]
 * [[Transport Fallback]]
 * [[WebSockets|WebSockets]]
