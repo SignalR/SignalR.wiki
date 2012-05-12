@@ -18,6 +18,64 @@ The following lists the pluggable interfaces in SignalR.
 * `IConnectionIdGenerator` - Generates connection ids.
 * `IAssemblyLocator` - Locates assemblies to find hubs in.
 * `IJavaScriptProxyGenerator` - Generates the client proxy for hubs.
+* `IJavaScriptMinifier` - Allows the dynamic javascript proxy to be minified.
+* `IJsonSerializer` - Used to serialize and deserialze outgoing/incoming data.
+
+## Replacing the IJsonSerializer
+If you want to add custom serialization logic, you can replace the default `IJsonSerializer`. This may be useful for doing things like changing the default date format or using custom serialization settings.
+**NOTE:** SignalR's clients are case sensitive so do not change the case of members when serializing.
+
+The following sample shows an implementation that changes the default date format to the MicrosoftDateFormat in JSON.NET.
+
+```csharp
+public class CustomJsonNetSerializer : IJsonSerializer
+{
+    private readonly JsonSerializerSettings _settings;
+
+    public CustomJsonNetSerializer(JsonSerializerSettings settings)
+    {
+        _settings = settings;
+    }
+   
+    public string Stringify(object obj)
+    {
+        return JsonConvert.SerializeObject(obj, _settings);
+    }
+  
+    public object Parse(string json)
+    {
+        return JsonConvert.DeserializeObject(json);
+    }
+ 
+    public object Parse(string json, Type targetType)
+    {
+        return JsonConvert.DeserializeObject(json, targetType);
+    }
+
+    public T Parse<T>(string json)
+    {
+        return JsonConvert.DeserializeObject<T>(json);
+    }
+}
+```
+
+You can register this custom serializer in Global.asax.
+
+```csharp
+public class Global : System.Web.HttpApplication
+{
+    protected void Application_Start(object sender, EventArgs e)
+    {
+        var serializer = new CustomJsonNetSerializer(new CustomJsonNetSerializer(new JsonSerializerSettings
+        {
+            DateFormatHandling = DateFormatHandling.MicrosoftDateFormat,
+            NullValueHandling = NullValueHandling.Ignore
+        });
+
+        GlobalHost.DependencyResolver.Register(typeof(IJsonSerializer), () => serializer); 
+    }
+}
+```
 
 
 ## Replacing the DependencyResolver
