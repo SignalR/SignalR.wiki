@@ -7,15 +7,12 @@
     * [[Hubs|QuickStart Hubs]]
 
 ### Main Pages
-* [[Concepts|Concepts]]
-* [[Architecture|Architecture]]
 * [[Extensibility|Extensibility]]
 * [[Configuring SignalR]]
 * SignalR and Webfarms
     * [[Azure Service Bus]]
     * [[Redis]]
 * [[Performance Tuning SignalR|Performance]]
-* [[Transport Fallback]]
 * [[WebSockets|WebSockets]]
 * [[Benchmarks|Benchmarks]]
 * [[Projects Using SignalR]]
