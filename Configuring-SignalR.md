@@ -18,6 +18,8 @@ namespace WebApplication1
     {
         void Application_Start(object sender, EventArgs e)
         {
+            // Make connections wait 50s maximum for any response. After
+            // 50s are up, trigger a timeout command and make the client reconnect.
             GlobalHost.Configuration.ConnectionTimeout = TimeSpan.FromSeconds(50);
         }
     }
