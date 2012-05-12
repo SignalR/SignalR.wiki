@@ -21,9 +21,11 @@
 * [Release Notes](https://github.com/SignalR/SignalR/blob/master/ReleaseNotes.md)
 
 ### **API Reference**
-* **Server - ASP.NET**
-    * [[Persistent Connections|PersistentConnection]]
-    * [[Hubs|Hubs]]
+* **Server**
+    * ASP.NET
+        * [[Persistent Connections|PersistentConnection]]
+        * [[Hubs|Hubs]]
+    * [[Self Host]]
 * **Client - .NET Library**
     * [[Persistent Connections|SignalR Client]]
     * [[Hubs|SignalR Client Hubs]]
