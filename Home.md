@@ -11,7 +11,7 @@
 * [[Architecture|Architecture]]
 * [[Extensibility|Extensibility]]
 * [[Configuring SignalR]]
-* [[SignalR and Webfarms|Scaling Out SignalR]]
+* SignalR and Webfarms
     * [[Azure Service Bus]]
     * [[Redis]]
 * [[Performance Tuning SignalR|Performance]]
