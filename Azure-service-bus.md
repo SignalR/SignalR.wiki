@@ -27,6 +27,7 @@ UseWindowsAzureServiceBus
 ### Sample Global.asax.cs Usage ###
 ```csharp
 using System;
+using SignalR;
 using SignalR.WindowsAzureServiceBus;
 
 namespace WindowsAzureServiceBusBackedSignalR
@@ -41,7 +42,7 @@ namespace WindowsAzureServiceBusBackedSignalR
 
         protected void Application_Start(object sender, EventArgs e)
         {
-            SignalR.GlobalHost.DependencyResolver.UseWindowsAzureServiceBus(
+            GlobalHost.DependencyResolver.UseWindowsAzureServiceBus(
                 serviceBusNamespace, /* the service bus namespace prefix */
                 serviceBusAccount,   /* "owner" or some other account */
                 serviceBusAccountKey, /* the key, which can be copied from the Windows Azure portal */
