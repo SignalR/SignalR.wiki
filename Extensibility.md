@@ -23,6 +23,7 @@ The following lists the pluggable interfaces in SignalR.
 
 ## Replacing the IJsonSerializer
 If you want to add custom serialization logic, you can replace the default `IJsonSerializer`. This may be useful for doing things like changing the default date format or using custom serialization settings.
+
 **NOTE:** SignalR's clients are case sensitive so do not change the case of members when serializing.
 
 The following sample shows an implementation that changes the default date format to the MicrosoftDateFormat in JSON.NET.
