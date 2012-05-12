@@ -43,3 +43,6 @@ If you are doing development with full IIS on Windows 7, there's a built in limi
 ## Why don't I see disconnect notifications?
 
 If you're running the built in visual studio development server, disconnect will never fire (there's a bug in the server implementation that prevents it from working). Use IIS Express or full IIS.
+
+## Why do I see a 301/302 then 403/404 sometimes
+Do you have a folder in your project called signalR at the root? If yes, rename it so something else. The common convention for naming the folder with Hub classes is calling that folder `Hubs`.
