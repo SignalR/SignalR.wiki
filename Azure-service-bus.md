@@ -92,12 +92,7 @@ When the site runs and SignalR messages are transmitted, new topics will appear 
 ![Site running as a Windows Azure Web Role](http://bradygaster.blob.core.windows.net/images/signalr-azure-bus-wiki/6.png)
 
 To increase the number of topics used by the Service Bus (and therefore increase throughput and performance), increase the _topicCount_ field. 
-<!-- mark:5 -->
 ```csharp
-private string serviceBusNamespace = "SignalRDemoNamespace";
-private string serviceBusAccount = "owner";
-private string serviceBusAccountKey = "sFH3zkD3uaEu6hu83rt6tyXt7tUghj8kq5rmQ2+sddsdfzwVIKMaLUegc=";
-private string topicPathPrefix = "mywebapp";
 private int numberOfTopics = 4;
 ```
 This will result in more topics being created in the Service Bus namespace.
