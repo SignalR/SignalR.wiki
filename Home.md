@@ -10,7 +10,7 @@
 * **Server**
     * [[Persistent Connections|PersistentConnection]]
     * [[Hubs|Hubs]]
-    * [[ASP.NET Host]]
+    * [[Owin Host]]
     * [[Self Host]]
 * **Client - .NET Library**
     * [[Persistent Connections|SignalR Client]]
