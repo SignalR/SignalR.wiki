@@ -6,7 +6,7 @@
     * [[Persistent Connection|QuickStart Persistent Connections]]
     * [[Hubs|QuickStart Hubs]]
 
-### **API Reference**
+### **In Depth**
 * **Server**
     * [[Persistent Connections|PersistentConnection]]
     * [[Hubs|Hubs]]
