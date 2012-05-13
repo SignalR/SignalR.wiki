@@ -24,8 +24,7 @@ namespace SignalR.Hosting.Self.Samples
             var server = new Server(url);
             
             // Map connections
-            server.MapConnection<MyConnection>("/echo")
-                  .MapHubs();
+            server.MapConnection<MyConnection>("/echo");
 
             // Start the server
             server.Start();
