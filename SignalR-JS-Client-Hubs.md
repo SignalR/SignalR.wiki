@@ -93,6 +93,10 @@ myHub.someMethod()
 ## Cross Domain Support
 You can talk to SignalR servers via the jsonp transport or by using cors (not supported by all browsers).
 
+```html
+<script src="http://localhost:8081/signalr/hubs" type="text/javascript"></script>
+```
+
 ```javascript
 // Change the hub url
 $.connection.hub.url = 'http://localhost:8081/signalr'
