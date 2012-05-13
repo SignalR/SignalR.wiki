@@ -89,3 +89,14 @@ myHub.someMethod()
      .fail(function(error) {
      });
 ```
+
+## Cross Domain Support
+You can talk to SignalR servers via the jsonp transport or by using cors (not supported by all browsers).
+
+```javascript
+// Change the hub url
+$.connection.hub.url = 'http://localhost:8081/signalr'
+
+// Use jsonp longpolling
+$.connection.hub.start({ transport: 'longPolling', xdomain: true });
+```
