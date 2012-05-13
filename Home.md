@@ -22,9 +22,9 @@
 
 ### **API Reference**
 * **Server**
-    * ASP.NET
-        * [[Persistent Connections|PersistentConnection]]
-        * [[Hubs|Hubs]]
+    * [[Persistent Connections|PersistentConnection]]
+    * [[Hubs|Hubs]]
+    * [[ASP.NET Host]]
     * [[Self Host]]
 * **Client - .NET Library**
     * [[Persistent Connections|SignalR Client]]
