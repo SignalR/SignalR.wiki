@@ -6,20 +6,6 @@
     * [[Persistent Connection|QuickStart Persistent Connections]]
     * [[Hubs|QuickStart Hubs]]
 
-### Main Pages
-* [[Extensibility|Extensibility]]
-* [[Configuring SignalR]]
-* SignalR and Webfarms
-    * [[Azure Service Bus]]
-    * [[Redis]]
-* [[Performance Tuning SignalR|Performance]]
-* [[WebSockets|WebSockets]]
-* [[Benchmarks|Benchmarks]]
-* [[Projects Using SignalR]]
-* [[FAQ]]
-* [[Ways to Contribute]]
-* [Release Notes](https://github.com/SignalR/SignalR/blob/master/ReleaseNotes.md)
-
 ### **API Reference**
 * **Server**
     * [[Persistent Connections|PersistentConnection]]
@@ -32,3 +18,17 @@
 * **Client - JavaScript Library**
     * [[Persistent Connections|SignalR JS Client]]
     * [[Hubs|SignalR JS Client Hubs]]
+
+### More information
+* [[Extensibility|Extensibility]]
+* [[Configuring SignalR]]
+* SignalR and Webfarms
+    * [[Azure Service Bus]]
+    * [[Redis]]
+* [[Performance Tuning SignalR|Performance]]
+* [[WebSockets|WebSockets]]
+* [[Benchmarks|Benchmarks]]
+* [[Projects Using SignalR]]
+* [[FAQ]]
+* [[Ways to Contribute]]
+* [Release Notes](https://github.com/SignalR/SignalR/blob/master/ReleaseNotes.md)
