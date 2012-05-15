@@ -82,6 +82,8 @@ public class Global : System.Web.HttpApplication
 ## Replacing the DependencyResolver
 You can change the `DependencyResolver` to use your DI container of choice by setting `GlobalHost.DependencyResolver`.
 
+***NOTE: DO NOT Override the global resolver in PreApplicationStart, it will not work, or it'll work only sometimes. Do it in PostApplicationStart (using WebActivator) or in Global.asax.***
+
 ```csharp
 public class Global : System.Web.HttpApplication
 {
