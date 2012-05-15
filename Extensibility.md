@@ -93,8 +93,11 @@ public class Global : System.Web.HttpApplication
     }
 }
 ```
+Here, we're changing the global resolver and remapping the default hub route to pick it up. 
 
-Optionally, if you don't want to use the global resolver you can set the resolver for specific connections when routes:
+**NOTE: The hub route is automatically added at a very early stage in the application (PreApplicationStart) so we need to remap it to use the new default resolver.**
+
+We can also specify a new one for the hub route directly:
 
 ```csharp
 public class Global : System.Web.HttpApplication
