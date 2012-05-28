@@ -128,7 +128,7 @@ Invokes a server side hub method.
 
 **Example**
 ```csharp
-myHub.Invoke("GetValue").ContinueWith(task => 
+myHub.Invoke<string>("GetValue").ContinueWith(task => 
 {
     Console.WriteLine("Value from server {0}", task.Result);
 });
