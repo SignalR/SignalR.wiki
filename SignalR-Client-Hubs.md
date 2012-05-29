@@ -14,7 +14,7 @@ To connect to a hub using SignalR, create a HubConnection with the appropriate u
 var connection = new HubConnection("http://mysite/");
 ```
 
-If you've changed the default hub url on the server (to something other than /signalr), you can connection to that by doing:
+**IF** you've changed the default hub url on the server (to something other than /signalr), you can connection to that by doing:
 
 ```csharp
 var connection = new HubConnection("http://mysite/myhubs", appendDefaultUrl: false);
