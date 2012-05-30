@@ -79,7 +79,7 @@ public class MyHub : Hub
      }
 }
 ```
-**NOTE: Even it the group/client does not exist, the indexer will never be null.**
+**NOTE: Even if the group/client does not exist, the indexer will never be null.**
 
 ## Managing Groups
 You can add connections to groups and send messages to particular groups. Groups are not persisted on the server so applications are responsible for keeping track of what connections are in what groups so things like group count can be achieved.
