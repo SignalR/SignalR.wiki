@@ -23,10 +23,11 @@ var connection = new HubConnection("http://mysite/myhubs", appendDefaultUrl: fal
 Set the appendDefaultUrl to false to stop the default logic from appending /signalr to the url.
 
 ### IHubProxy CreateProxy(string hubName)
-Creates a client side proxy to the hub on the server side.
+Creates a client side proxy to the hub on the server side.  `hubname` is the short name of the type of the hub class or the name declared using a `HubName` attribute on the hub class.
+
 
 * Returns an IHubProxy.
-* **NOTE: Breaking change, this needs to be the Short name of the hub.**
+* **NOTE: Breaking change in v0.5: if you specify `hubname` using a Type name you must use the short name of the type and not the full name as was used in v0.4.**
 
 **Example**
 
