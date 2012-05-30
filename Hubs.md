@@ -20,6 +20,9 @@ public class Global : System.Web.HttpApplication
 ```
 The above changes the default hubs url to signalr2
 
+**Note:** You can also specify a name other than the type name for the Hub using the `[HubName("...")]` attribute.
+
+
 ## Client Calling the server
 To expose methods on the hub that you want to be callable from the client. Simply declare a public method:
 ```csharp
