@@ -99,7 +99,7 @@ public class MyHub : Hub, IDisconnect
 
     public Task Disconnect()
     {
-        return Groups.Remove(Context.ConnectionId, "foo");
+        return Clients["foo"].leave(Context.ConnectionId);
     }
 }
 ```
