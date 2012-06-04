@@ -17,7 +17,7 @@ var connection = new HubConnection("http://mysite/");
 **IF** you've changed the default hub url on the server (to something other than /signalr), you can connection to that by doing:
 
 ```csharp
-var connection = new HubConnection("http://mysite/myhubs", appendDefaultUrl: false);
+var connection = new HubConnection("http://mysite/myhubs", useDefaultUrl: false);
 ```
 
 Set the appendDefaultUrl to false to stop the default logic from appending /signalr to the url.
