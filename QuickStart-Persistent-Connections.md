@@ -14,6 +14,7 @@ Create a class the derives from PersistentConnection:
 ```csharp
     using System.Threading.Tasks;
     using SignalR;
+    using SignalR.Hosting;
     
     public class MyConnection : PersistentConnection 
     {
