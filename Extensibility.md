@@ -113,12 +113,18 @@ public class Global : System.Web.HttpApplication
 
 **NOTE: When using ASP.NET MVC, configure SignalR first, then ASP.NET MVC**
 ```csharp
-GlobalHost.DependencyResolver = new CustomResolver();
-RouteTable.Routes.MapHubs();
+public class Global : System.Web.HttpApplication
+{
+    protected void Application_Start(object sender, EventArgs e)
+    {
+      GlobalHost.DependencyResolver = new CustomResolver();
+      RouteTable.Routes.MapHubs();
             
-AreaRegistration.RegisterAllAreas();
-RegisterGlobalFilters(GlobalFilters.Filters);
-RegisterRoutes(RouteTable.Routes);
+      AreaRegistration.RegisterAllAreas();
+      RegisterGlobalFilters(GlobalFilters.Filters);
+      RegisterRoutes(RouteTable.Routes);
+    }
+}
 ```
 
 There are already some implementations in the community:
