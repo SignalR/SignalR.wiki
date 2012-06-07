@@ -5,7 +5,7 @@
 3. [Umbraco Now - realtime activity map of community activity](http://our.umbraco.org/now)
 4. [LoggR](http://loggr.net/) - Real time web app monitoring
 5. [WorkFu](http://workfu.com/) - Opportunities that find you ([how WorkFu was built](http://blog.appharbor.com/2012/1/04/featured-app-workfu))
-6. [HushFlow](http://hushflow.com) - Private discussion board for team
+6. [HushFlow](http://hushflow.com) - Private discussion board for teams
 7. [HurricaneJs](https://bitbucket.org/eldernos/hurricanejs) - HTML5/SignalR/.NET game server and engine.
 8. [Lege.no](https://lege.no/) - Chat with doctor online (Norwegian)
 9. [Compilify.net](https://compilify.net) - Compile and execute .NET from your web browser.
