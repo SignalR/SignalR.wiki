@@ -115,3 +115,4 @@ There are already some implementations in the community:
 
 * [SignalR.Ninject](http://nuget.org/List/Packages/SignalR.Ninject)
 * [SignalR.StructureMap](http://nuget.org/packages/SignalR.StructureMap)
+* [SignalR.MicroSliver](http://nuget.org/packages/SignalR.MicroSliver)
