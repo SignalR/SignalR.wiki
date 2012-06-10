@@ -153,7 +153,7 @@ connection.start({ transport: 'longPolling', xdomain: true });
 ```
 
 ## 0.5.1 (Breaking change)
-In 0.5.1 cross domain is auto detected. We'll us xhr by default if the client (your browser) supports it. Otherwise it'll fall back to jsonp longpolling.
+In 0.5.1 cross domain is auto detected. We'll use xhr by default if the client (your browser) supports it. Otherwise it'll fall back to jsonp longpolling.
 
 ```javascript
 var connection = $.connection('http://localhost:8081/echo');
