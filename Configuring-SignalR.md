@@ -4,7 +4,7 @@ Each host has access to an `IConfigurationManager` which allows you to tweak som
 1. **ConnectionTimeout** - Represents the amount of time to leave a connection open before timing out. Default is 110 seconds.
 2. **DisconnectTimeout** - Represents the amount of time to wait after a connection goes away before raising the disconnect event. Default is 20 seconds.
 3. **HeartBeatInterval** - Represents the interval for checking the state of a connection. Default is 10 seconds.
-4. **KeepAlive** - Representing the amount of time to wait before sending a keep alive packet over an idle connection. Set to null to disable keep alive. This is null by default. 
+4. **KeepAlive** - Representing the amount of time to wait before sending a keep alive packet over an idle connection. Set to null to disable keep alive. This is set to 30 seconds by default. When this is on, the ConnectionTimeout will have no effect. 
 
 **ASP.NET Example (Global.asax)**
 
