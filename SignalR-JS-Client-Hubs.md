@@ -114,7 +114,7 @@ In 0.5.1 cross domain is auto detected. We'll use xhr by default if the client (
 ```javascript
 $.connection.hub.url = 'http://localhost:8081/signalr'
 
-$.connection,hub.start();
+$.connection.hub.start();
 ```
 
 To use jsonp longpolling, you can specify that option explicitly:
