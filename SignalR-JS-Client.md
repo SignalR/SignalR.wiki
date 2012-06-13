@@ -62,6 +62,8 @@ connection.reconnected(function(data) {
 ### connection.start( )
 Starts the connection using the default settings.
 
+* Returns a deferred.
+
 * **NOTE: A connection cannot send or receive messages until the start method has been called and the connection successfully established.**
 
 **Example**
