@@ -78,7 +78,7 @@ connection.reconnected(function(data) {
 ### connection.sending( handler )
 * **handler** - A function to execute before the transport establishes a connection to the server.
 
-### connection.start( )
+### connection.start()
 Starts the connection using the default settings.
 
 * Returns a deferred.
