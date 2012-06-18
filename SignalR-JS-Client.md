@@ -45,6 +45,27 @@ connection.error(function(error) {
     console.warn(error);
 });
 ```
+
+### connection.stateChanged( handler(change) )
+* **handler()** - A function to execute each time the connection state changes.
+
+* Returns a connection.
+
+**Example**
+```javascript
+connection.stateChanged(function (change) {
+    if (change.newState === $.signalR.connectionState.reconnecting) {
+        $('#state').css('backgroundColor', 'red')
+                   .html('Re-connecting');
+    }
+    else if (timeout && change.newState === $.signalR.connectionState.connected) {
+        $('#state').css('backgroundColor', 'green')
+                   .html('The server is online');
+    } 
+});
+```
+
+
 ### connection.reconnected( handler() )
 * **handler()** - A function to execute each time the connection has successfully reconnected.
 
