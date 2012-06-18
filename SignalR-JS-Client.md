@@ -57,7 +57,7 @@ connection.stateChanged(function (change) {
     if (change.newState === $.signalR.connectionState.reconnecting) {
         console.log('Re-connecting');
     }
-    else if (timeout && change.newState === $.signalR.connectionState.connected) {
+    else if (change.newState === $.signalR.connectionState.connected) {
         console.log('The server is online');
     } 
 });
