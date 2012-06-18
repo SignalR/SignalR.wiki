@@ -27,7 +27,6 @@
     * [[Azure Service Bus]]
     * [[Redis]]
 * [[Performance Tuning SignalR|Performance]]
-* [[WebSockets|WebSockets]]
 * [[Benchmarks|Benchmarks]]
 * [[Projects Using SignalR]]
 * [[FAQ]]
