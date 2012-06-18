@@ -55,12 +55,10 @@ connection.error(function(error) {
 ```javascript
 connection.stateChanged(function (change) {
     if (change.newState === $.signalR.connectionState.reconnecting) {
-        $('#state').css('backgroundColor', 'red')
-                   .html('Re-connecting');
+        console.log('Re-connecting');
     }
     else if (timeout && change.newState === $.signalR.connectionState.connected) {
-        $('#state').css('backgroundColor', 'green')
-                   .html('The server is online');
+        console.log('The server is online');
     } 
 });
 ```
