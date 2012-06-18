@@ -22,7 +22,7 @@ SignalR is broken up into a few packages:
 
 * [SignalR.Hosting.Self](http://nuget.org/List/Packages/SignalR.Hosting.Self) - HttpListener host for SignalR
 
-# Clients
+### Clients
 
 * [SignalR.Js](http://nuget.org/List/Packages/SignalR.Js) - Javascript client for SignalR
 
