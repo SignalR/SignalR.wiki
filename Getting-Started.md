@@ -30,7 +30,9 @@ SignalR is broken up into a few packages:
 
 * [SignalR.Client.WP7](http://nuget.org/List/Packages/SignalR.Client.WP7) - Windows Phone client for SignalR
 
-* [SignalR.Client.Silverlight](http://nuget.org/List/Packages/SignalR.Client.Silverlight) - Silverlight client for SignalR
+* [SignalR.Client.Silverlight](http://nuget.org/List/Packages/SignalR.Client.Silverlight) - Silverlight 4 client for SignalR
+
+* [SignalR.Client.Silverlight5](http://nuget.org/List/Packages/SignalR.Client.Silverlight5) - Silverlight 5 client for SignalR
 
 ### Dependency Resolvers
 
