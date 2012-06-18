@@ -71,8 +71,8 @@ connection.stateChanged(function (change) {
 
 **Example**
 ```javascript
-connection.reconnected(function(data) {
-    console.log(data);
+connection.reconnected(function() {
+    console.log('Reconnected');
 });
 ```
 ### connection.sending( handler )
