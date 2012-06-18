@@ -26,7 +26,7 @@ SignalR is broken up into a few packages:
 
 * [SignalR.Js](http://nuget.org/List/Packages/SignalR.Js) - Javascript client for SignalR
 
-* [SignalR.Client](http://nuget.org/List/Packages/SignalR.Client) - .NET client for SignalR
+* [SignalR.Client](http://nuget.org/List/Packages/SignalR.Client) - .NET client for SignalR (include WinRT client)
 
 * [SignalR.Client.WP7](http://nuget.org/List/Packages/SignalR.Client.WP7) - Windows Phone client for SignalR
 
