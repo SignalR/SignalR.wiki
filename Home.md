@@ -33,3 +33,4 @@
 * [[FAQ]]
 * [[Ways to Contribute]]
 * [Release Notes](https://github.com/SignalR/SignalR/blob/master/ReleaseNotes.md)
+* [[Videos]]
