@@ -23,5 +23,3 @@ SignalR is broken up into a few packages:
 * [SignalR.Client.Silverlight](http://nuget.org/List/Packages/SignalR.Client.Silverlight) - Silverlight client for SignalR
 
 * [SignalR.Ninject](http://nuget.org/List/Packages/SignalR.Ninject) - Ninject dependeny resolver for SignalR
-
-* [SignalR.WebSockets](http://nuget.org/List/Packages/SignalR.WebSockets) - WebSocket transport for SignalR
