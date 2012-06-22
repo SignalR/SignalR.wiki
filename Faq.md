@@ -46,3 +46,6 @@ If you're running the built in visual studio development server, disconnect will
 
 ## Why do I see a 301/302 then 403/404 sometimes?
 Do you have a folder in your project called signalR at the root? If yes, rename it so something else. The common convention for naming the folder with Hub classes is calling that folder `Hubs`.
+
+## Why can't SignalR expose a count?
+http://stackoverflow.com/questions/11143220/signalr-groups-filtering-handled-on-client-or-server
