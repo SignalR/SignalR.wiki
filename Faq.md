@@ -49,3 +49,6 @@ Do you have a folder in your project called signalR at the root? If yes, rename 
 
 ## Why can't SignalR expose a count?
 http://stackoverflow.com/questions/11143220/signalr-groups-filtering-handled-on-client-or-server
+
+## Could not load type 'SignalR.PersistentConnection' from assembly 'SignalR
+http://stackoverflow.com/questions/11173923/problems-with-signalr-using-nuget/11174076
