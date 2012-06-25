@@ -74,3 +74,28 @@ If you are setting up other routes, the SignalR mapping needs to be done before 
     <ul id="messages">
     </ul>
 ```
+
+### .NET
+```csharp
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        // Connect to the service
+        var connection = new Connection("http://localhost/mysite/echo");
+
+        // Print the message when it comes in
+        connection.Received += data => Console.WriteLine(message);
+
+        // Start the connection
+        connection.Start().Wait();
+
+        string line = null;
+        while((line = Console.ReadLine()) != null)
+        {
+            // Send a message to the server
+            connection.Send(line).Wait();
+        }
+    }
+}
+```
