@@ -25,7 +25,7 @@ Create a class that derives from Hub:
 
 ```html
     <script src="Scripts/jquery-1.6.2.min.js" type="text/javascript"></script>
-    <script src="Scripts/jquery.signalR-0.5.0.min.js" type="text/javascript"></script>
+    <script src="Scripts/jquery.signalR-0.5.1.min.js" type="text/javascript"></script>
     <script src="/signalr/hubs" type="text/javascript"></script>
     <script type="text/javascript">
     $(function () {
@@ -58,4 +58,32 @@ Create a class that derives from Hub:
 
     <ul id="messages">
     </ul>
+```
+
+### .NET
+```csharp
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        // Connect to the service
+        var hubConnection = new HubConnection("http://localhost/mysite");
+
+        // Create a proxy to the chat service
+        var chat = hubConnection.CreateProxy("chat");
+
+        // Print the message when it comes in
+        chat.On("addMessage", message => Console.WriteLine(message));
+
+        // Start the connection
+        hubConnecton.Start().Wait();
+
+        string line = null;
+        while((line = Console.ReadLine()) != null)
+        {
+            // Send a message to the server
+            chat.Invoke("Send", line).Wait();
+        }
+    }
+}
 ```
