@@ -29,6 +29,6 @@
 * [[Performance Tuning SignalR|Performance]]
 * [[Benchmarks|Benchmarks]]
 * [[Projects Using SignalR]]
-* [[FAQ]]
+* [[Frequently Asked Questions|FAQ]]
 * [Release Notes](https://github.com/SignalR/SignalR/blob/master/ReleaseNotes.md)
 * [[Talks]]
