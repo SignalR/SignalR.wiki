@@ -110,3 +110,5 @@ namespace SignalR.Hosting.Self.Samples
     }
 }
 ```
+## Cross Domain Support
+The JS SignalR Hubs script supports cross-domain requests, allowing a self-hosted server to be consumed from a JS client by setting the `url` property on the connection before calling `start()`. For more information, please see the section on Cross Domain Support in [SignalR JS Client Hubs](http://github.com/SignalR/SignalR/wiki/SignalR-JS-Client-Hubs).
