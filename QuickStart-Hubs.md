@@ -76,7 +76,7 @@ public class Program
         chat.On("addMessage", message => Console.WriteLine(message));
 
         // Start the connection
-        hubConnecton.Start().Wait();
+        hubConnection.Start().Wait();
 
         string line = null;
         while((line = Console.ReadLine()) != null)
