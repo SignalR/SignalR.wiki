@@ -1,6 +1,6 @@
 # Frequently Asked Questions
 
-## Why doesn't SignalR work in browser X?
+## Why doesn't SignalR work in browser IE6/IE7?
 
 SignalR requires a JSON parser and ability to send xhr requests (for long polling). If your browser has none, you'll need to include json2.js in your application (SignalR will throw an error telling your you need it as well). You can get it on [NuGet](http://nuget.org/List/Packages/json2).
 
