@@ -85,7 +85,7 @@ public class Program
         var connection = new Connection("http://localhost/mysite/echo");
 
         // Print the message when it comes in
-        connection.Received += data => Console.WriteLine(message);
+        connection.Received += data => Console.WriteLine(data);
 
         // Start the connection
         connection.Start().Wait();
