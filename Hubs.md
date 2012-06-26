@@ -193,17 +193,6 @@ Whenever a client disconnects, the Disconnect method will be invoked on all hubs
 
 **NOTE: This method is called from the server, that means state on the Caller object, any state that was with the connection, as well as the HubContext's User and Cookies will not be populated.**
 
-## Connecting to Remote Hubs with the JavaScript Proxy
-The SignalR JavaScript library will use the server where the page is executing from as a default. You can override this behavior by setting the `url` property on the hub before calling `start()`.
-
-```
-// Start the connection
-$.connection.hub.url = 'http://[hubserver]:[port]/signalr';
-$.connection.hub.start();
-```
-
-The above line allows, for example, a web page to use a hub on a self-hosted Windows Service or console application.
-
 ## Hub API
 **NOTE: Hubs are per call, that is, each call from the client to the hub will create a new hub instance. So don't setup static event handlers in hub methods.**
 
