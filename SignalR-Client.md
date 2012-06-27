@@ -113,7 +113,7 @@ connection.Closed += () =>
 ### string ClientId
 * Gets or sets the client Id for the current connection.
 
-### long? MessageId
+### string MessageId
 * Gets or sets the message id for the current connection.
 
 ## Using Rx with SignalR.Client connections
