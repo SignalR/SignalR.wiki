@@ -164,7 +164,7 @@ connection.send("Hello World");
 ## Cross Domain Support
 You can talk to SignalR servers via the jsonp transport or by using cors (not supported by all browsers).
 
-Cross domain is auto detected. We'll use xhr by default if the client (your browser) supports it. Otherwise it'll fall back to jsonp longpolling.
+Cross domain urls are auto detected. We'll use xhr by default if the client (your browser) supports it. Otherwise it'll fall back to jsonp longpolling.
 
 ```javascript
 var connection = $.connection('http://localhost:8081/echo');
