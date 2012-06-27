@@ -93,23 +93,7 @@ myHub.someMethod()
 ## Cross Domain Support
 You can talk to SignalR servers either using websockets, cors enabled longpolling (not supported by all browsers) or jsonp longpolling.
 
-## 0.5
-
-```html
-<script src="http://localhost:8081/signalr/hubs" type="text/javascript"></script>
-```
-
-```javascript
-// Change the hub url
-$.connection.hub.url = 'http://localhost:8081/signalr'
-
-// Use jsonp longpolling
-$.connection.hub.start({ transport: 'longPolling', xdomain: true });
-```
-
-## 0.5.1 (Breaking change)
-
-In 0.5.1 cross domain is auto detected. We'll use xhr by default if the client (your browser) supports it. Otherwise it'll fall back to jsonp longpolling.
+Cross domain urls are auto detected. We'll use xhr by default if the client (your browser) supports it. Otherwise it'll fall back to jsonp longpolling.
 
 ```javascript
 $.connection.hub.url = 'http://localhost:8081/signalr'
