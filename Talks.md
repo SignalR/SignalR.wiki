@@ -4,3 +4,4 @@
 * [Microsoft’s Modern Web Stack, Starring ASP.NET Web API, Knockout JS and SignalR](http://vimeo.com/43603472)
 * [Damian Edwards and David Fowler Demonstrate SignalR](http://channel9.msdn.com/Shows/Web+Camps+TV/Damian-Edwards-and-David-Fowler-Demonstrate-SignalR)
 * [SignalR. Code, not toothpaste.](http://channel9.msdn.com/Events/TechDays/TechDays-2012-Belgium/246)
+* [2012 Brady Gaster on SignalR and Windows Azure](http://azgroups.looplogic.com/2012-brady-gaster-signalr-windows-azure)
