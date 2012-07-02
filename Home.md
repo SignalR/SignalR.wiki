@@ -1,4 +1,5 @@
 # Documentation
+* [[Frequently Asked Questions|FAQ]]
 
 ### Introduction
 * [[Getting Started|Getting Started]]
@@ -29,6 +30,5 @@
 * [[Performance Tuning SignalR|Performance]]
 * [[Benchmarks|Benchmarks]]
 * [[Projects Using SignalR]]
-* [[Frequently Asked Questions|FAQ]]
 * [Release Notes](https://github.com/SignalR/SignalR/blob/master/ReleaseNotes.md)
 * [[Talks]]
