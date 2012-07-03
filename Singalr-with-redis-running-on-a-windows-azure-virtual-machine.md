@@ -155,7 +155,7 @@ As we configured our web applications without a host name and they are exposed t
 
 No matter which server it goes, the message will be broadcasted to every client because we will be using Redis as a message bus.
 
-# References:
+# References
 
 * [SignalR.Redis on Github](https://github.com/SignalR/SignalR.Redis "https://github.com/SignalR/SignalR.Redis")
 * [Redis on Windows prototype](https://github.com/MSOpenTech/redis "https://github.com/MSOpenTech/redis")
