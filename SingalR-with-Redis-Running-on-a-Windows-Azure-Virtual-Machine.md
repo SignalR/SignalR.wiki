@@ -28,9 +28,9 @@ After you build the project, you will have all the files you need under *msvs\bi
 
 	requirepass 1234567
 
-> Take this note into considiration when you are setting up your redis password:
-> 
-> *Warning: since Redis is pretty fast an outside user can try up to 150k passwords per second against a good box. This means that you should use a very strong password otherwise it will be very easy to break.*
+    > Take this note into considiration when you are setting up your redis password:
+    > 
+    > *Warning: since Redis is pretty fast an outside user can try up to 150k passwords per second against a good box. This means that you should use a very strong password otherwise it will be very easy to break.*
 
 * Then, extract the **rediswatcherbin.zip** somewhere and run the **InstallWatcher.msi** to install the service.
 
