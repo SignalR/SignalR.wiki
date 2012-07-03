@@ -1,7 +1,7 @@
 This wiki article will walk your through on how you can run your SignalR application in multiple machines with Redis as your backplane using Windows Azure Virtual Machines for scale out scenarios.
 
 #Creating the Windows Azure Virtual Machines
-Firs of all, we will spin up our virtual machines. What we want here is to have two **Windows Server 2008 R2** virtual machines for our SignalR application and we will name them as **Web1-08R2** and **Web2-08R2**. We will have the IIS installed on both of these servers and at the end, we will load balance the request on port 80.
+First of all, we will spin up our virtual machines. What we want here is to have two **Windows Server 2008 R2** virtual machines for our SignalR application and we will name them as **Web1-08R2** and **Web2-08R2**. We will have the IIS installed on both of these servers and at the end, we will load balance the request on port 80.
 
 Our third virtual machine will be another Windows Server 2008 R2 only for our Redis server. We will call this server **Redis-08R2**.
 
@@ -11,7 +11,7 @@ To spin up the VMs, go to [new Windows Azure Management Portal](https://manage.w
 
 Creating a virtual machine running Windows Server 2008 R2 is explained [here](https://www.windowsazure.com/en-us/manage/windows/tutorials/virtual-machine-from-gallery/ "https://www.windowsazure.com/en-us/manage/windows/tutorials/virtual-machine-from-gallery/") in details. We followed the same steps to create our first VM named **Web1-08R2**.
 
-The second VM we will be creating has a slightly different approach than the first one. Under the hood, every virtual machine is a cloud service instance and we want to put our second VM (Web2-08R2) under the same clound service that our first web VM is running under. To do that, we need to follow the same steps as explained inside the previously mentioned article but when we come to 3rd step in the creation wizard, we should chose **Connect to existing Virtual Machine** option this time and we should choose our first VM we have just created.
+The second VM we will be creating has a slightly different approach than the first one. Under the hood, every virtual machine is a cloud service instance and we want to put our second VM (Web2-08R2) under the same cloud service that our first web VM is running under. To do that, we need to follow the same steps as explained inside the previously mentioned article but when we come to 3rd step in the creation wizard, we should chose **Connect to existing Virtual Machine** option this time and we should choose our first VM we have just created.
 
 ![image](http://tugberk.blob.core.windows.net/tugberkugurlu-blog/SingalR-with-Redis-Running-on-a-Windows-Azure-Virtual-Machine_9.PNG)
 
@@ -20,7 +20,7 @@ As the last step, we now need to create our redis VM which will be named Redis-0
 # Setting Up Redis as a Windows Service
 To use Redis on a Windows machine, we went to [Redis on Windows prototype](https://github.com/MSOpenTech/redis "https://github.com/MSOpenTech/redis") GitHub page and cloned the repository and followed the steps explained under [How to build Redis using Visual Studio](https://github.com/MSOpenTech/redis#how-to-build-redis-using-visual-studio "https://github.com/MSOpenTech/redis#how-to-build-redis-using-visual-studio") section.
 
-After you build the project, you will have all the files you need under *msvs\bin\release* path as zip files. **redisbin.zip** file will contain the redis server, redis comman line interface and some other stuff. **rediswatcherbin.zip** file will contain the msi file to install redis as a windows service. You can just copy those zip files to your Redis VM and extract redisbin.zip under *c:\redis\bin*. Then follow the steps:
+After you build the project, you will have all the files you need under *msvs\bin\release* path as zip files. **redisbin.zip** file will contain the redis server, redis command line interface and some other stuff. **rediswatcherbin.zip** file will contain the msi file to install redis as a windows service. You can just copy those zip files to your Redis VM and extract redisbin.zip under *c:\redis\bin*. Then follow the steps:
 
 * Currently, [there is a bug in the RedisWatcher installer](https://github.com/MSOpenTech/redis/issues/1#issuecomment-6722716 "https://github.com/MSOpenTech/redis/issues/1#issuecomment-6722716") and if you don't have [Microsoft Visual C++ 2010 Redistributable Package](http://www.microsoft.com/en-us/download/details.aspx?id=5555 "http://www.microsoft.com/en-us/download/details.aspx?id=5555") installed on your machine, the service won't start. So, I installed it first.
 
@@ -77,7 +77,7 @@ When you are inside one of your web VMs, you can simply look up the redis VM by 
 
 ![image](http://tugberk.blob.core.windows.net/tugberkugurlu-blog/SingalR-with-Redis-Running-on-a-Windows-Azure-Virtual-Machine_15.PNG)
 
-The hostname will resolve to DIP (Dynamic IP Address) which Windows Azure will use intenally. We can configure public endpoints through Windows Azure Management Portal easily but in that case, we would be opening redis to the whole world. Also, if we communicate to our redis server through VIP (Virtual IP Address), we would always go through the load balancer which has its own additional cost.
+The hostname will resolve to DIP (Dynamic IP Address) which Windows Azure will use internally. We can configure public endpoints through Windows Azure Management Portal easily but in that case, we would be opening redis to the whole world. Also, if we communicate to our redis server through VIP (Virtual IP Address), we would always go through the load balancer which has its own additional cost.
 
 So, we can easily connect to our redis server from any other connected VM by hostname.
 
@@ -113,7 +113,7 @@ Let's test them quickly before going public. I fired the both web applications i
 Perfectly running! Let's open them up to the world.
 
 # Opening up the Port 80 and Load Balancing the Requets
-Our requirement here is to make our application reacheable over HTTP and at the same time, we want to load balance the request between our two web servers.
+Our requirement here is to make our application reachable over HTTP and at the same time, we want to load balance the request between our two web servers.
 
 To do that, we need to go to Windows Azure Management portal and set up the TCP endpoints for port 80.
 
@@ -137,7 +137,7 @@ After that, our endpoint will be created:
 
 ![image](http://tugberk.blob.core.windows.net/tugberkugurlu-blog/SingalR-with-Redis-Running-on-a-Windows-Azure-Virtual-Machine_21.PNG)
 
-Follow the same steps of Web2-08R2 VM as well and open the *Add Endpoint* wizard. This time, we will be able to select Load-balance trafc on an existing port. Chose the previously created port and continue:
+Follow the same steps of Web2-08R2 VM as well and open the *Add Endpoint* wizard. This time, we will be able to select Load-balance traffic on an existing port. Chose the previously created port and continue:
 
 ![image](http://tugberk.blob.core.windows.net/tugberkugurlu-blog/SingalR-with-Redis-Running-on-a-Windows-Azure-Virtual-Machine_22.PNG)
 
@@ -153,7 +153,7 @@ As we configured our web applications without a host name and they are exposed t
 
 ![image](http://tugberk.blob.core.windows.net/tugberkugurlu-blog/SingalR-with-Redis-Running-on-a-Windows-Azure-Virtual-Machine_25_small.PNG)
 
-No matter which server it goes, the message will be brodcasted to every client because we will be using Redis as a message bus.
+No matter which server it goes, the message will be broadcasted to every client because we will be using Redis as a message bus.
 
 # References:
 
