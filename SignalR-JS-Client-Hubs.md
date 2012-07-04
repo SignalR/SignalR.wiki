@@ -102,6 +102,7 @@ myHub.someMethod()
 
 ```javascript
 $.connection.hub.logging = true;
+
 var myHub = $.connection.myHub;
 myHub.someState = "SomeValue";
 
