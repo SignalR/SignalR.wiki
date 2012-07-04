@@ -107,15 +107,15 @@ var myHub = $.connection.myHub;
 myHub.someState = "SomeValue";
 
 function connectionReady() {
-  alert("Done calling first hub serverside-function");
+    alert("Done calling first hub serverside-function");
 };
 
 myHub.SomeClientFunction = function() {
-  alert("serverside called 'Clients.SomeClientFunction()'");
+    alert("serverside called 'Clients.SomeClientFunction()'");
 };
 
 $.connection.hub.error(function() {
-   alert("An error occured");
+    alert("An error occured");
 });
 
 $.connection.hub.start()
