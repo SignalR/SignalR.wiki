@@ -16,7 +16,6 @@ Include the following scripts on your page:
 Creates a new connection.
 
 * Returns a connection.
-* **NOTE: There is currently no cross domain support**
 
 **Example**
 ```javascript
