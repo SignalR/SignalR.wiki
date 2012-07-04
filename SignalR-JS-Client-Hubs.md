@@ -10,18 +10,18 @@ Include the following scripts on your page:
 **NOTE: In an MVC application use Url.Content to reference scripts.**
 
 ### Automatic Proxy Generation
-If you navigate to **signalr/hubs** in your browser, you'll see a script that is dynamically generated based on the hubs declared on the server. Each hub on the server will become a property on the client side `$.connection`. 
+If you navigate to **signalr/hubs** in your browser, you'll see a script that is dynamically generated based on the hubs declared on the server. Each hub on the server will become a property on the client side `$.connection`, e.g. `$.connection.myHub`. 
 
 ### How it works
 SignalR registers some code to run at application start time that finds all hubs in your application. On the first request to signalr/hubs, the proxy is generated and cached for the lifetime of the application.
 
 ## Programming Model
 
-### $.connection.{hub}
+### $.connection.{hubname}
 Access a client side hub from the generated proxy.
 
 * Returns a Hub.
-* **hub** - Name of the hub on the server.
+* **hubname** - Name of the hub on the server.
 * **NOTE: The name of the hub is camel cased (i.e. if the server Hub is MyHub the property on connection will be myHub)**
 
 **Example**
@@ -36,32 +36,41 @@ The connection for all hubs (url points to /signlar).
 ### $.connection.hub.id
 The client id for the hub connection.
 
+### $.connection.hub.logging
+Set to true to enable logging. Default is false
+
 ### $.connection.hub.start()
 Starts the connection for all hubs.
 
 * See other overloads to [[start()|SignalR JS Client]]
+* Returns jQuery deferred
 
 **Example**
 ```javascript
-$.connection.hub.start();
+$.connection.hub.start()
+.done(function(){alert("Now connected!")})
+.fail(function(){alert("Could not Connect!")});
 ```
+
 ## Exposing methods on the client for the server to invoke
 The javascript client can declare methods that the server can invoke. To expose these methods, declare a function on the client side hub.
 
 * **NOTE: The function on the client side hub cannot be a method that exists on the server hub (i.e. if the server has a method called Send, you cannot define a client event called send).**
 
-### hub.{method} = callback
+### myHub.{method} = callback
 Declares a function the server can invoke.
 
 * **method** - name of the client side method.
 * **callback** - A function to execute when the server invokes the method.
 
 * **NOTE: In the callback, *this* points to the hub instance.**
+* **NOTE: if you misspell you will NOT get any warning or notifications even when logging is enabled.**
+* **NOTE: Unlike the name change in myHub, the function names here at the same as you call in Server code.**
 
 **Example**
 ```javascript
  myHub.addMessage = function(value) {
-    console.log('Called addMessage(' + value + ')');
+    console.log('Server called addMessage(' + value + ')');
 };
 ```
 ## Round-tripping state
