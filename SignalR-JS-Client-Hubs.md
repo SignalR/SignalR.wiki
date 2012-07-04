@@ -104,21 +104,27 @@ myHub.someMethod()
 $.connection.hub.logging = true;
 var myHub = $.connection.myHub;
 myHub.someState = "SomeValue";
+
 function connectionReady() {
   alert("Done calling first hub serverside-function");
 };
+
 myHub.SomeClientFunction = function() {
   alert("serverside called 'Clients.SomeClientFunction()'");
 };
-$.connection.hub.error = function() {
+
+$.connection.hub.error(function() {
    alert("An error occured");
-};
+});
+
 $.connection.hub.start()
-.done(function(){
-  myHub.SomeFunction(SomeParam) //e.g. a login or init
-  .done(connectionReady); 
-})
-.fail(function(){alert("Could not Connect!")});
+                .done(function() {
+                    myHub.SomeFunction(SomeParam) //e.g. a login or init
+                         .done(connectionReady); 
+                })
+                .fail(function() {
+                    alert("Could not Connect!");
+                 });
 ```
 
 ## Cross Domain Support
