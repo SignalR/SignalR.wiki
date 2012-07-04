@@ -17,17 +17,6 @@ SignalR registers some code to run at application start time that finds all hubs
 
 ## Programming Model
 
-### $.connection.{hubname}
-Access a client side hub from the generated proxy.
-
-* Returns a Hub.
-* **hubname** - Name of the hub on the server.
-* **NOTE: The name of the hub is camel cased (i.e. if the server Hub is MyHub the property on connection will be myHub)**
-
-**Example**
-```javascript
-var myHub = $.connection.myHub;
-```
 ### $.connection.hub
 The connection for all hubs (url points to /signlar).
 
@@ -50,6 +39,17 @@ Starts the connection for all hubs.
 $.connection.hub.start()
 .done(function(){alert("Now connected!")})
 .fail(function(){alert("Could not Connect!")});
+```
+### $.connection.{hubname}
+Access a client side hub from the generated proxy.
+
+* Returns a Hub.
+* **hubname** - Name of the hub on the server.
+* **NOTE: The name of the hub is camel cased (i.e. if the server Hub is MyHub the property on connection will be myHub)**
+
+**Example**
+```javascript
+var myHub = $.connection.myHub;
 ```
 
 ## Exposing methods on the client for the server to invoke
@@ -97,6 +97,28 @@ myHub.someMethod()
      })
      .fail(function(error) {
      });
+```
+## Complete example
+
+```javascript
+$.connection.hub.logging = true;
+var myHub = $.connection.myHub;
+myHub.someState = "SomeValue";
+function connectionReady() {
+  alert("Done calling first hub serverside-function");
+};
+myHub.SomeClientFunction = function() {
+  alert("serverside called 'Clients.SomeClientFunction()'");
+};
+$.connection.hub.error = function() {
+   alert("An error occured");
+};
+$.connection.hub.start()
+.done(function(){
+  myHub.SomeFunction(SomeParam) //e.g. a login or init
+  .done(connectionReady); 
+})
+.fail(function(){alert("Could not Connect!")});
 ```
 
 ## Cross Domain Support
