@@ -33,3 +33,4 @@
 * [[Projects Using SignalR]]
 * [Release Notes](https://github.com/SignalR/SignalR/blob/master/ReleaseNotes.md)
 * [[Talks]]
+* [[Using Fiddler with SignalR]]
