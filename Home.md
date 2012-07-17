@@ -1,11 +1,11 @@
 # Documentation
-* [[Frequently Asked Questions|FAQ]]
-
 ### Introduction
 * [[Getting Started|Getting Started]]
 * **Quickstart (Samples)**
     * [[Persistent Connection|QuickStart Persistent Connections]]
     * [[Hubs|QuickStart Hubs]]
+* [[Videos|Talks]]
+* [[Frequently Asked Questions|FAQ]]
 
 ### **In Depth**
 * **Server**
@@ -32,5 +32,4 @@
 * [[Benchmarks|Benchmarks]]
 * [[Projects Using SignalR]]
 * [Release Notes](https://github.com/SignalR/SignalR/blob/master/ReleaseNotes.md)
-* [[Talks]]
 * [[Using Fiddler with SignalR]]
