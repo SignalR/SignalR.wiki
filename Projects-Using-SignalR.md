@@ -13,6 +13,7 @@
 11. [NodeAssets](http://ajorkowski.github.com/NodeAssets) - Asset management solution that uses SignalR to push css updates as you are changing it
 12. [DIWICON AURA](http://auradev.diwicon.eu) - Indoor positioning system with panic messages.
 13. [Adopt Him](https://www.AdoptHim.com) - Romantic social network built around SignalR. Real time user interactions and chat. Finding love has never been so instant.
+14. [Fixposit](http://www.fixposit.com) - Allows groups of users to share their location with eachother in real time on a google map.
 
 ## SignalR Clients
 1. [SignalR-ObjC](http://dyknow.github.com/SignalR-ObjC/) - An iOS/Mac SignalR Client
