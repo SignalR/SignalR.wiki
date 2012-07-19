@@ -4,7 +4,7 @@
 
 SignalR requires a JSON parser and ability to send xhr requests (for long polling). If your browser has none, you'll need to include json2.js in your application (SignalR will throw an error telling your you need it as well). You can get it on [NuGet](http://nuget.org/List/Packages/json2).
 
-### Why does signalr/hubs return 404?
+### Why does signalr/hubs return 404 or Why do I get 'myhub' is undefined?
 
 If you're writing an MVC application, make sure that you are using `Url.Content` for your script references:
 ```html
