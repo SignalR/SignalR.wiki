@@ -27,7 +27,7 @@
 * SignalR and Webfarms
     * [[Azure Service Bus]]
     * [[Redis]]
-    * [[SingalR with Redis Running on a Windows Azure Virtual Machine]]
+    * [[SignalR with Redis Running on a Windows Azure Virtual Machine]]
 * [[Performance Tuning SignalR|Performance]]
 * [[Benchmarks|Benchmarks]]
 * [[Projects Using SignalR]]
