@@ -18,7 +18,7 @@ SignalR registers some code to run at application start time that finds all hubs
 ## Programming Model
 
 ### $.connection.hub
-The connection for all hubs (url points to /signlar).
+The connection for all hubs (url points to /signalr).
 
 * Returns a [[connection|SignalR JS Client]]
 
