@@ -9,7 +9,7 @@ Go to NuGet and install the SignalR package into a **WebApplication**:
 
 
 ## Server
-Create a class the derives from PersistentConnection:
+Create a class that derives from PersistentConnection:
 
 ```csharp
     using System.Threading.Tasks;
