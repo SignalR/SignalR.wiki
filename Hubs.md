@@ -68,7 +68,7 @@ The above code will invoke the addMessage method on the client with specified da
 **NOTE: Parameters passed to the method will be JSON serialized before being sent to the client**
 
 ## Calling methods on specific connections
-Invoking methods on the the Clients property will broadcast that message to all connected clients. But there are some cases where we want to send a message to specific clients or groups. We can use the indexer on the Clients object to specify a connection id. You can also use the Caller property on the Hub to invoke methods on the calling client.
+Invoking methods on the Clients property will broadcast that message to all connected clients. But there are some cases where we want to send a message to specific clients or groups. We can use the indexer on the Clients object to specify a connection id. You can also use the Caller property on the Hub to invoke methods on the calling client.
 ```csharp
 public class MyHub : Hub
 {
