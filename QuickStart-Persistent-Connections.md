@@ -76,7 +76,7 @@ If you are setting up other routes, the SignalR mapping needs to be done before 
 ```
 
 ### .NET
-If you want to use the .NET client, the install the package.
+If you want to use the .NET client, then install the package.
 
     Install-Package SignalR.Client
 
