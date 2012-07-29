@@ -111,6 +111,17 @@ Invokes a server side hub method.
 
 **Example**
 ```csharp
+public class MyHub : Hub
+{
+    public void MethodOnTheServer(int number, dynamic obj)
+    {
+         Debug.WriteLine("Received number " + number);
+         Debug.WriteLine("Received complex object " + obj.Name);
+    }
+}
+```
+
+```csharp
 myHub.Invoke("MethodOnTheServer", 10, new { Name = "SignalR" }).ContinueWith(task =>
 {
      if(task.IsFaulted) 
@@ -129,6 +140,16 @@ Invokes a server side hub method.
 * Returns a generic task with the return value of the hub.
 
 **Example**
+```csharp
+public class MyHub : Hub
+{
+    public string GetValue()
+    {
+        return "SignalR Rox!";
+    }
+}
+```
+
 ```csharp
 myHub.Invoke<string>("GetValue").ContinueWith(task => 
 {
