@@ -94,7 +94,7 @@ Subscribes to the event name and calls triggers onData when a messages for the s
 ```csharp
 myHub.On("receive", data => Console.WriteLine("Received data {0}", data));
 ```
-### IDisposable On\<T\>(string eventName, Action\<T\> onData) (Not on WP7)
+### IDisposable On\<T\>(string eventName, Action\<T\> onData)
 Subscribes to the event name and calls triggers onData when a messages for the specified event name is received.
 
 * **NOTE: There are various generic overloads to On which allow specifying up to 8 parameters (4 on WP7).**
