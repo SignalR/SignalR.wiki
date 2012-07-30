@@ -37,8 +37,8 @@ Starts the connection for all hubs.
 **Example**
 ```javascript
 $.connection.hub.start()
-.done(function(){alert("Now connected!")})
-.fail(function(){alert("Could not Connect!")});
+.done(function(){ alert("Now connected!"); })
+.fail(function(){ alert("Could not Connect!"); });
 ```
 ### $.connection.{hubname}
 Access a client side hub from the generated proxy.
