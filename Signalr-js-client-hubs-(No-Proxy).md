@@ -68,7 +68,7 @@ proxy.invoke('add', 1, 2)
 ```javascript
 var proxy = connection.createProxy('chat');
 proxy.on('addMessage', function(msg) {
-	console.log(msg);
+    console.log(msg);
 });
 ```
 
