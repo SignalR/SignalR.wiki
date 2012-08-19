@@ -55,7 +55,7 @@ var proxy = connection.createProxy('chat'),
 proxy.invoke('send', msg, room);
 ```
 
-**Example 3(Return value)**
+**Example 3 (Return value)**
 ```javascript
 proxy.invoke('add', 1, 2)
      .done(function(result) {
