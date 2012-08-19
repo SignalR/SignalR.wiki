@@ -20,6 +20,9 @@ Creates a new connection. The url is optional. By default it points to /signalr.
 ```javascript
 var connection = $.hubConnection();
 ```
+
+The hubConnection is a derived class of [$.connection](https://github.com/SignalR/SignalR/wiki/SignalR-JS-Client) with a few new methods specific to hubs.
+
 ### connection.createProxy( hubName )
 * **hubName** - The name of the hub to create a proxy for.
 
