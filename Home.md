@@ -19,7 +19,6 @@
 * **Client - JavaScript Library**
     * [[Persistent Connections|SignalR JS Client]]
     * [[Hubs|SignalR JS Client Hubs]]
-    * [[Hubs (Windows 8)|SignalR Win JS Client]]
 
 ### More information
 * [[Extensibility|Extensibility]]
