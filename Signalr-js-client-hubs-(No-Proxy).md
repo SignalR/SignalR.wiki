@@ -52,6 +52,14 @@ var proxy = connection.createProxy('chat'),
 proxy.invoke('send', msg, room);
 ```
 
+**Example 3(Return value)**
+```javascript
+proxy.invoke('add', 1, 2)
+     .done(function(result) {
+         console.log('The result is ' + result);
+     });
+```
+
 ### hubProxy.on( eventName, handler(args...) )
 * **eventName** - The name of the event to subscribe to
 * **handler(args...)** - The callback to the event name
