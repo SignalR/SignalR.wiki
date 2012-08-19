@@ -64,7 +64,7 @@ proxy.invoke('add', 1, 2)
 * **eventName** - The name of the event to subscribe to
 * **handler(args...)** - The callback to the event name
 
-**Example **
+**Example**
 ```javascript
 var proxy = connection.createProxy('chat');
 proxy.on('addMessage', function(msg) {
