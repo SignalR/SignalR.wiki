@@ -93,5 +93,5 @@ To use jsonp longpolling, you can specify that option explicitly:
 ```javascript
 var connection = $.hubConnection('http://localhost:8081/signalr');
 
-connection.start({jsonp: true});
+connection.start({ jsonp: true });
 ```
