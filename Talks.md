@@ -1,5 +1,6 @@
 * [Microsoft ASP.NET and the Realtime Web (Brady Gaster @ TechEd Europe 2012)](http://channel9.msdn.com/Events/TechEd/Europe/2012/DEV305)
 * [Microsoft ASP.NET and the Realtime Web (Damian Edwards @ TechEd US 2012)](http://channel9.msdn.com/Events/TechEd/NorthAmerica/2012/DEV305)
+* [Codemania 2012: Damien Edwards - SignalR](https://www.youtube.com/watch?v=nDe0x5AuFBg)
 * [SignalR: Awesome in Real-Time with ASP.NET (Damian Edwards @ NDC Oslo 2012)](http://vimeo.com/43659069)
 * [NDC 2012 Cage Match: NodeJS vs. ASP.NET (Damian Edwards & Rob Conery @ NDC Oslo 2012)](http://vimeo.com/43676938)
 * [Microsoft’s Modern Web Stack, Starring ASP.NET Web API, Knockout JS and SignalR (Brad Wilson @ NDC Oslo 2012)](http://vimeo.com/43603472)
