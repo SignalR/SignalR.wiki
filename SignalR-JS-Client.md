@@ -1,5 +1,5 @@
 # SignalR JavaScript Client (Persistent Connections)
-The SignalR javascript client comes in the form of a jQuery plugin.
+The SignalR JavaScript client comes in the form of a jQuery plugin.
 
 ## Setup
 
@@ -121,6 +121,9 @@ Starts the connection using the passed settings.
 * **settings** - A set of key value pairs that configure the connection. All settings are optional.
     * **transport** - Details of the transport to use. Can be a known transport name (that maps to a member on signalR.transports), a transport object, or an array of each. If an array, each transport will be tried until one succeeds or all fail. Defaults to "auto", which will try all transports on signalR.transports until one succeeds or all fail.
     * **callback** - A callback function to invoke when the connection has been successfully established. Defaults to    undefined (no callback).
+    * **waitForPageLoad** - Determines if SignalR should wait until the page is entirely loaded to start the connection (defaults to true).
+
+**NOTE:** If you are loading the SignalR JavaScript client asynchronously after page load, set waitForPageLoad to false (**Required for 0.5.3**).
 
 **Example**
 ```javascript
@@ -132,6 +135,9 @@ connection.start({ transport: signalR.transports.webSockets });
 
 // Try longPolling then webSockets  
 connection.start({ transport: ['longPolling','webSockets'] });
+
+// Auto select transport and start connection immediately  
+connection.start({ waitForPageLoad: false });
 ```
 ### connection.start( settings, callback )
 Starts the connection using the passed settings, and executes the passed callback once the connection has been established.
@@ -139,7 +145,10 @@ Starts the connection using the passed settings, and executes the passed callbac
 * **settings** - A set of key value pairs that configure the connection. All settings are optional.
     * **transport** - Details of the transport to use. Can be a known transport name, a transport object, or an array of each. If an array, each transport will be tried until one succeeds or all fail. Defaults to "auto", which will try all transports on signalR.transports until one succeeds or all fail.
     * **callback** - A callback function to invoke when the connection has been successfully established.
+    * **waitForPageLoad** - Determines if SignalR should wait until the page is entirely loaded to start the connection (defaults to true).
 * **callback** A callback function to invoke when the connection has been successfully established.
+
+**NOTE:** If you are loading the SignalR JavaScript client asynchronously after page load, set waitForPageLoad to false (**Required for 0.5.3**).
 
 **Example**
 ```javascript
