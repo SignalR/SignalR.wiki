@@ -156,6 +156,14 @@ connection.start({ transport: 'longPolling' }, function() {
     console.log('connection started!');
 });
 ```
+
+### connection.stop()
+Stops the connection.
+
+```javascript
+connection.stop();
+```
+
 ### connection.send( data )
 * **data** - data to send over the connection.
 
