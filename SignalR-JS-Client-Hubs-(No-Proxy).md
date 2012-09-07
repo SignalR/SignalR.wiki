@@ -82,7 +82,7 @@ You can talk to SignalR servers via the jsonp transport or by using cors (not su
 Cross domain urls are auto detected. We'll use xhr by default if the client (your browser) supports it. Otherwise it'll fall back to jsonp longpolling.
 
 ```javascript
-var connection = $.hubConnection('http://localhost:8081/signalr');
+var connection = $.hubConnection('http://localhost:8081/');
 
 connection.start();
 ```
@@ -91,7 +91,7 @@ To use jsonp longpolling, you can specify that option explicitly:
 
 
 ```javascript
-var connection = $.hubConnection('http://localhost:8081/signalr');
+var connection = $.hubConnection('http://localhost:8081/');
 
 connection.start({ jsonp: true });
 ```
