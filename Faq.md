@@ -52,3 +52,13 @@ http://stackoverflow.com/questions/11143220/signalr-groups-filtering-handled-on-
 
 ### Could not load type 'SignalR.PersistentConnection' from assembly 'SignalR
 http://stackoverflow.com/questions/11173923/problems-with-signalr-using-nuget/11174076
+
+### What transports does SignalR use in various browsers to mimic a real-time connection?
+SignalR uses a fallback mechanism to connect the browser to the server. After an initial negotiation request the following transports are tried in order until a successful connection can be made:
+
+1. WebSockets (if the both the server and browser indicate they can support websockets)
+2. Server Sent Events, aka EventSource (if the browser supports Server Sent Events, which is basically all browsers except Internet Explorer)
+3. Forever Frame (for Internet Explorer only)
+4. Ajax long polling
+
+WebSockets is the only true full-duplex connection transport. All other transports listed here use the technique/technology named for the incoming data from the server, and standard Ajax POSTs for sends from the client to the server.
