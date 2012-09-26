@@ -12,7 +12,7 @@ Increase the number of concurrent requests IIS will serve at once:
 
 **Example**
 
-    appcmd.exe set config /section:serverRuntime /appConcurrentRequestLimit:100000
+    appcmd.exe set config /section:system.webserver/serverRuntime /appConcurrentRequestLimit:100000
 
 ## ASP.NET Configuration
 
