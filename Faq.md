@@ -53,6 +53,9 @@ http://stackoverflow.com/questions/11143220/signalr-groups-filtering-handled-on-
 ### Could not load type 'SignalR.PersistentConnection' from assembly 'SignalR
 http://stackoverflow.com/questions/11173923/problems-with-signalr-using-nuget/11174076
 
+### When using jQuery Mobile OnConnected gets called twice.
+https://github.com/SignalR/SignalR/issues/850
+
 ### What transports does SignalR use in various browsers to mimic a real-time connection?
 SignalR uses a fallback mechanism to connect the browser to the server. After an initial negotiation request the following transports are tried in order until a successful connection can be made:
 
