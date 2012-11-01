@@ -17,7 +17,7 @@
 15. [Postworthy](http://postworthy.com) - Real time content curation tool. ([source code](http://postworthy.org))
 16. [LiveTiming](http://livetiming.raceresults.nu)/[TimeService](http://www.timeservice.nl) - Real time racetrack monitor for some BeNeLux racetracks, including TT Assen SuperBike track
 17. [bromelard](http://bromelard.com) - Offers a unique platform for global online sharing of geographical listings
-18. [ShootR] (http://shootr.cloudapp.net) - Multiplayer space shooter game (work in progress).
+18. [ShootR] (http://shootr.signalr.net) - Multiplayer space shooter game (work in progress).
 
 ## SignalR Clients
 1. [SignalR-ObjC](http://dyknow.github.com/SignalR-ObjC/) - An iOS/Mac SignalR Client
