@@ -1,3 +1,4 @@
+* [//BUILD 2012:Building Real-time Web Apps with ASP.NET SignalR 1.0alpha ](http://channel9.msdn.com/Events/Build/2012/3-034)
 * [Microsoft ASP.NET and the Realtime Web (Brady Gaster @ TechEd Europe 2012)](http://channel9.msdn.com/Events/TechEd/Europe/2012/DEV305)
 * [Microsoft ASP.NET and the Realtime Web (Damian Edwards @ TechEd US 2012)](http://channel9.msdn.com/Events/TechEd/NorthAmerica/2012/DEV305)
 * [Codemania 2012: Damien Edwards - SignalR](https://www.youtube.com/watch?v=nDe0x5AuFBg)
