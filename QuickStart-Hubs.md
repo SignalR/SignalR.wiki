@@ -1,9 +1,8 @@
 # QuickStart (Hubs)
 This quickstart was designed to get you up and running quickly with a working SignalR sample using Hubs. For more details, See the [[documentation|Hubs]].
 
-## Setup
+## Setup for WebApplication
 Go to NuGet and install the SignalR package into a **WebApplication**:
-
     Install-Package -pre Microsoft.AspNet.SignalR
 
 ## Server
@@ -31,8 +30,7 @@ Create a class that derives from Hub:
           // Proxy created on the fly          
           var chat = $.connection.chat;
 
-          // Declare a function on the chat hub so the server can invoke it
-          
+          // Declare a function on the chat hub so the server can invoke it          
           chat.client.addMessage = function (message) {
               $('#messages').append('<li>' + message + '</li>');
           };
@@ -57,6 +55,12 @@ Create a class that derives from Hub:
 ```
 
 ### .NET
+
+### Setup for .NET Application
+Go to NuGet and install the Microsoft.AspNet.SignalR.Client package into a **ConsoleApplication**:
+    Install-Package -pre Microsoft.AspNet.SignalR.Client
+
+
 ```csharp
 public class Program
 {
@@ -66,7 +70,7 @@ public class Program
         var hubConnection = new HubConnection("http://localhost/mysite");
 
         // Create a proxy to the chat service
-        var chat = hubConnection.CreateProxy("chat");
+        var chat = hubConnection.CreateHubProxy("chat");
 
         // Print the message when it comes in
         chat.On("addMessage", message => Console.WriteLine(message));
