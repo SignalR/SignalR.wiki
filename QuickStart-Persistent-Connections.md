@@ -5,7 +5,7 @@ This quickstart was designed to get you up and running quickly with a working Si
 ## Setup
 Go to NuGet and install the SignalR package into a **WebApplication**:
 
-    Install-Package SignalR
+    Install-Package Microsoft.AspNet.SignalR -pre
 
 
 ## Server
@@ -51,7 +51,7 @@ If you are setting up other routes, the SignalR mapping needs to be done before 
 
 ```html
     <script src="http://code.jquery.com/jquery-1.7.min.js" type="text/javascript"></script>
-    <script src="Scripts/jquery.signalR-0.5.1.min.js" type="text/javascript"></script>
+    <script src="Scripts/jquery.signalR-1.0.0-alpha2.min.js" type="text/javascript"></script>
     <script type="text/javascript">
     $(function () {
         var connection = $.connection('/echo');
@@ -78,7 +78,7 @@ If you are setting up other routes, the SignalR mapping needs to be done before 
 ### .NET
 If you want to use the .NET client, then install the package.
 
-    Install-Package SignalR.Client
+    Install-Package -pre Microsoft.AspNet.SignalR.Client
 
 ```csharp
 public class Program
