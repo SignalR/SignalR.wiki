@@ -59,7 +59,7 @@ public class MyHub : Hub
 {
      public void Send(string data)
      {
-         Clients.addMessage(data);
+         Clients.All.addMessage(data);
      }
 }
 ```
