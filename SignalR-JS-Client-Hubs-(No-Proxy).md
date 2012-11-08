@@ -30,7 +30,7 @@ The hubConnection is a derived class of [$.connection](https://github.com/Signal
 
 **Example**
 ```javascript
-var proxy = connection.createProxy('chat');
+var proxy = connection.createHubProxy('chat');
 ```
 
 ## The hub proxy
@@ -41,14 +41,14 @@ var proxy = connection.createProxy('chat');
 
 **Example 1**
 ```javascript
-var proxy = connection.createProxy('chat'),
+var proxy = connection.createHubProxy('chat'),
     msg = 'hello';
 proxy.invoke('send', msg);
 ```
 
 **Example 2 (Multiple parameters)**
 ```javascript
-var proxy = connection.createProxy('chat'),
+var proxy = connection.createHubProxy('chat'),
     msg = 'hello',
     room = 'main';
     
@@ -69,7 +69,7 @@ proxy.invoke('add', 1, 2)
 
 **Example**
 ```javascript
-var proxy = connection.createProxy('chat');
+var proxy = connection.createHubProxy('chat');
 proxy.on('addMessage', function(msg) {
     console.log(msg);
 });
