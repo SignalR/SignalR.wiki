@@ -18,6 +18,7 @@
 16. [LiveTiming](http://livetiming.raceresults.nu)/[TimeService](http://www.timeservice.nl) - Real time racetrack monitor for some BeNeLux racetracks, including TT Assen SuperBike track
 17. [bromelard](http://bromelard.com) - Offers a unique platform for global online sharing of geographical listings
 18. [ShootR] (http://shootr.signalr.net) - Multiplayer space shooter game (work in progress).
+19. [InspectB.in](http://inspectb.in/) - Test remote http clients and webhooks. Point to your InspectBin url and start inspecting.
 
 ## SignalR Clients
 1. [SignalR-ObjC](http://dyknow.github.com/SignalR-ObjC/) - An iOS/Mac SignalR Client
