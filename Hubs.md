@@ -75,10 +75,10 @@ public class MyHub : Hub
      public void Send(string data)
      {
          // Invoke a method on the calling client
-         Caller.addMessage(data);
+         Clients.Caller.addMessage(data);
 
          // Similar to above, the more verbose way
-         Clients[Context.ConnectionId].addMessage(data);
+         Clients.Client(Context.ConnectionId).addMessage(data);
      }
 }
 ```
@@ -97,19 +97,15 @@ public class MyHub : Hub, IDisconnect
 
     public Task Send(string message)
     {
-        return Clients["foo"].addMessage(message);
+        return Clients.Group("foo").addMessage(message);
     }
 
     public Task Disconnect()
     {
-        return Clients["foo"].leave(Context.ConnectionId);
+        return Clients.Group("foo").leave(Context.ConnectionId);
     }
 }
 ```
-
-### How it works
-Under the covers the **Clients/Caller** property is a dynamic object that wraps an IConnection. Method calls on that object call Broadcast with method invocation data that the clients interprets.
-
 ## Return types
 * Anything you return from the hub will be serialized into JSON and sent to the client. 
 * You may also return Task/Task\<T\> from a hub if you need to do async work.
@@ -152,10 +148,10 @@ public class MyHub : Hub
      public void Send(string data)
      {
          // Access the id property set from the client.
-         string id = Caller.id;
+         string id = Clients.Caller.id;
 
          // Set a property on the client state
-         Caller.name = "SignalR";
+         Clients.Caller.name = "SignalR";
      }
 }
 ```
@@ -174,17 +170,17 @@ namespace ConnectDisconnectDemo
     {
         public Task Disconnect()
         {
-            return Clients.leave(Context.ConnectionId, DateTime.Now.ToString());
+            return Clients.All.leave(Context.ConnectionId, DateTime.Now.ToString());
         }
 
         public Task Connect()
         {
-            return Clients.joined(Context.ConnectionId, DateTime.Now.ToString());
+            return Clients.All.joined(Context.ConnectionId, DateTime.Now.ToString());
         }
 
         public Task Reconnect(IEnumerable<string> groups)
         {
-            return Clients.rejoined(Context.ConnectionId, DateTime.Now.ToString());
+            return Clients.All.rejoined(Context.ConnectionId, DateTime.Now.ToString());
         }
     }
 }
@@ -199,11 +195,8 @@ Whenever a client disconnects, the Disconnect method will be invoked on all hubs
 ### HubContext Context
 * Gets the HubContext for this hub request.
 
-### dynamic Hub.Caller
-* Gets the dynamic object that represents the calling client (i.e the client that invoked the hub method).
-
-### dynamic Clients
-* Gets the dynamic object that represents all connected clients.
+### HubConnectionContext Clients
+* Gets the top level object that gives access to calling methods on different sets of clients.
 
 ### IGroupManager Groups
 * Gets the group manager for this Hub.
@@ -245,7 +238,7 @@ namespace WebApplication1
         public static void Say(string message)
         {
             var context = GlobalHost.ConnectionManager.GetHubContext<MyHub>();
-            context.Clients.say(message);
+            context.Clients.All.say(message);
         }
     }
 }
@@ -267,7 +260,7 @@ namespace WebApplication1
         public static void Say(string group, string message)
         {
             var context = GlobalHost.ConnectionManager.GetHubContext<MyHub>();
-            context.Clients[group].say(message);
+            context.Clients.Group(group).say(message);
         }
     }
 }
