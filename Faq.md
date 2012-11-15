@@ -10,6 +10,12 @@ If you're writing an MVC application, make sure that you are using `Url.Content`
 ```html
 <script type="text/javascript" src="@Url.Content("~/signalr/hubs")"></script>
 ```
+
+MVC4
+
+```html
+<script type="text/javascript" src="~/signalr/hubs"></script>
+```
     If you're writing a regular ASP.NET application use `ResolveClientUrl` for your script references:
 ```html
 <script type="text/javascript" src='<%= ResolveClientUrl("~/signalr/hubs") %>'></script>
