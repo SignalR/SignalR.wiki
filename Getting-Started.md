@@ -4,30 +4,27 @@ SignalR is broken up into a few packages:
 
 ### Samples
 
-* [SignalR.Sample](http://nuget.org/List/Packages/SignalR.Sample) - A sample stock ticker you can quickly and easily bring into your app to get a working sample up and running. 
+* [Microsoft.AspNet.SignalR.Sample](http://nuget.org/List/Packages/SignalR.Sample) - A sample stock ticker you can quickly and easily bring into your app to get a working sample up and running. 
 
 ### Meta package
 
-* [SignalR](http://nuget.org/List/Packages/SignalR) - A meta package that brings in SignalR.Server and SignalR.Js (you should install this)
+* [Microsoft.AspNet.SignalR](http://nuget.org/List/Packages/Microsoft.AspNet.SignalR) - A meta package that brings in everything you need to run it on IIS and ASP.NET (you should install this).
 
 ### Core
 
-* [SignalR.Server](http://nuget.org/List/Packages/SignalR.Server) - Server side components needed to build SignalR endpoints
+* [Microsoft.AspNet.SignalR.Core](http://nuget.org/List/Packages/Microsoft.AspNet.SignalR.Core) - Server side components needed to build SignalR endpoints
 
 ### Hosts
 
-* [SignalR.Hosting.AspNet](http://nuget.org/List/Packages/SignalR.Hosting.AspNet) - AspNet host for SignalR
-
-* [SignalR.Hosting.Owin](http://nuget.org/List/Packages/SignalR.Hosting.Owin) - OWIN host for SignalR
-
-* [SignalR.Hosting.Self](http://nuget.org/List/Packages/SignalR.Hosting.Self) - HttpListener host for SignalR
+* [Microsoft.AspNet.SignalR.Hosting.AspNet](http://nuget.org/List/Packages/Microsoft.AspNet.SignalR.Hosting.AspNet) - AspNet host for SignalR
 
 ### Clients
 
-* [SignalR.Js](http://nuget.org/List/Packages/SignalR.Js) - Javascript client for SignalR
+* [Microsoft.AspNet.SignalR.Js](http://nuget.org/List/Packages/SignalR.Js) - Javascript client for SignalR
 
-* [SignalR.Client](http://nuget.org/List/Packages/SignalR.Client) - .NET client for SignalR (includes WinRT client)
+* [Microsoft.AspNet.SignalR.Client](http://nuget.org/List/Packages/Microsoft.AspNet.SignalR.Client) - .NET client for SignalR (includes WinRT client)
 
+#### These packages are deprecated and new ones are coming to replace them
 * [SignalR.Client.WP7](http://nuget.org/List/Packages/SignalR.Client.WP7) - Windows Phone client for SignalR
 
 * [SignalR.Client.Silverlight](http://nuget.org/List/Packages/SignalR.Client.Silverlight) - Silverlight 4 client for SignalR
@@ -36,10 +33,12 @@ SignalR is broken up into a few packages:
 
 ### Dependency Resolvers
 
-* [SignalR.Ninject](http://nuget.org/List/Packages/SignalR.Ninject) - Ninject dependeny resolver for SignalR
+These need to be recompiled, we won't be shipping these.
+
+* Ninject dependeny resolver for SignalR - https://github.com/SignalR/SignalR.Ninject
 
 ### Scaleout Buses
 
-* [SignalR.Redis](http://nuget.org/List/Packages/SignalR.Redis) - Redis scaleout for SignalR
+* [Microsoft.AspNet.SignalR.Redis](http://nuget.org/List/Packages/SignalR.Redis) - Redis scaleout for SignalR
 
-* [SignalR.WindowsAzureServiceBus](http://nuget.org/List/Packages/SignalR.WindowsAzureServiceBus) - Azure service bus scaleout for SignalR
+* [Microsoft.AspNet.SignalR.ServiceBus](http://nuget.org/List/Packages/Microsoft.AspNet.SignalR.ServiceBus) - Service bus scaleout for SignalR
