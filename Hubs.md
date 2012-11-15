@@ -156,7 +156,8 @@ public class MyHub : Hub
 }
 ```
 ## Detecting connect, reconnect and disconnect clients in Hubs
-Unlike PersistentConnections, Hubs don't have a Connect, Reconnect or Disconnect event. To detect disconnects when using hubs, implement the IDisconnect interface. To detect connects and reconnects, implement IConnected:
+To handle when connections connect, reconnect or disconnect override the appropriate methods on the hub itself.
+
 ```csharp
 using System;
 using System.Collections.Generic;
@@ -166,19 +167,19 @@ using SignalR.Hubs;
 
 namespace ConnectDisconnectDemo
 {
-    public class Status : Hub, IDisconnect, IConnected
+    public class Chat : Hub
     {
-        public Task Disconnect()
-        {
-            return Clients.All.leave(Context.ConnectionId, DateTime.Now.ToString());
-        }
-
-        public Task Connect()
+        public override Task OnConnected()
         {
             return Clients.All.joined(Context.ConnectionId, DateTime.Now.ToString());
         }
 
-        public Task Reconnect(IEnumerable<string> groups)
+        public override Task OnDisconnected()
+        {
+            return Clients.All.leave(Context.ConnectionId, DateTime.Now.ToString());
+        }
+
+        public override Task OnReconnected()
         {
             return Clients.All.rejoined(Context.ConnectionId, DateTime.Now.ToString());
         }
