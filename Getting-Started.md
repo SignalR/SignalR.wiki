@@ -39,6 +39,6 @@ These need to be recompiled, we won't be shipping these.
 
 ### Scaleout Buses
 
-* [Microsoft.AspNet.SignalR.Redis](http://nuget.org/List/Packages/SignalR.Redis) - Redis scaleout for SignalR
+* [Microsoft.AspNet.SignalR.Redis](http://nuget.org/List/Packages/Microsoft.AspNet.SignalR.Redis) - Redis scaleout for SignalR
 
 * [Microsoft.AspNet.SignalR.ServiceBus](http://nuget.org/List/Packages/Microsoft.AspNet.SignalR.ServiceBus) - Service bus scaleout for SignalR
