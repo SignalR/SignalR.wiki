@@ -69,7 +69,7 @@ public class MyEndPoint : PersistentConnection
 ```
 
 
-### Task OnRejoiningGroups(IRequest request, IEnumerable<string> groups, string connectionId)
+### IEnumerable<string> OnRejoiningGroups(IRequest request, IEnumerable<string> groups, string connectionId)
 Called when a connection is restored.
 
 * **request** - The request associated with this connection.
@@ -81,14 +81,14 @@ Called when a connection is restored.
 ```csharp
 public class MyEndPoint : PersistentConnection 
 {
-    protected override Task OnReconnectedAsync(IRequest request, string connectionId)
+    protected override IEnumerable<string> OnRejoiningGroups(IRequest request, IEnumerable<string> groups, string connectionId)
     {
-        return Connection.Broadcast("Client " + connectionId + " re-connected");
+        return groups;
     }
 }
 ```
 
-### IEnumerable<string> OnReceivedAsync(IRequest request, string connectionId, string data)
+### Task OnReceivedAsync(IRequest request, string connectionId, string data)
 Called when data is received on the connection.
 
 * **request** - The request associated with the connection that sent the data.
@@ -100,9 +100,9 @@ Called when data is received on the connection.
 ```csharp
 public class MyEndPoint : PersistentConnection 
 {
-    protected override IEnumerable<string> OnRejoiningGroups(IRequest request, IEnumerable<string> groups, string connectionId)
+    protected override Task OnReceivedAsync(IRequest request, string connectionId, string data) 
     {
-        return groups;
+        return Connection.Broadcast("Connection " + connectionId+ " sent " + data);   
     }
 }
 ```
