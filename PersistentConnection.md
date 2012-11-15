@@ -54,7 +54,6 @@ public class MyEndPoint : PersistentConnection
 Called when a connection is restored.
 
 * **request** - The request associated with this connection.
-* **groups** - A list of groups the client is a part of.
 * **connectionId** - The id of the new connection.
 
 **Example**
@@ -62,14 +61,34 @@ Called when a connection is restored.
 ```csharp
 public class MyEndPoint : PersistentConnection 
 {
-    protected override Task OnReconnectedAsync(IRequest request, IEnumerable<string> groups, string clientId)
+    protected override Task OnReconnectedAsync(IRequest request, string connectionId)
     {
-        return Connection.Broadcast("Client " + clientId + " re-connected");
+        return Connection.Broadcast("Client " + connectionId + " re-connected");
     }
 }
 ```
 
-### Task OnReceivedAsync(IRequest request, string connectionId, string data)
+
+### Task OnRejoiningGroups(IRequest request, IEnumerable<string> groups, string connectionId)
+Called when a connection is restored.
+
+* **request** - The request associated with this connection.
+* **groups** - The groups the connection are a part of.
+* **connectionId** - The id of the new connection.
+
+**Example**
+
+```csharp
+public class MyEndPoint : PersistentConnection 
+{
+    protected override Task OnReconnectedAsync(IRequest request, string connectionId)
+    {
+        return Connection.Broadcast("Client " + connectionId + " re-connected");
+    }
+}
+```
+
+### IEnumerable<string> OnReceivedAsync(IRequest request, string connectionId, string data)
 Called when data is received on the connection.
 
 * **request** - The request associated with the connection that sent the data.
@@ -81,14 +100,14 @@ Called when data is received on the connection.
 ```csharp
 public class MyEndPoint : PersistentConnection 
 {
-    protected override Task OnReceivedAsync(IRequest request, string connectionId, string data) 
+    protected override IEnumerable<string> OnRejoiningGroups(IRequest request, IEnumerable<string> groups, string connectionId)
     {
-        return Connection.Broadcast("Connection " + connectionId+ " sent " + data);   
+        return groups;
     }
 }
 ```
 
-### Task OnDisconnectAsync(string connectionId)
+### Task OnDisconnectAsync(IRequest request, string connectionId)
 Called when a connection goes away (client is no longer connected, e.g. browser close).
 
 * **connectionId** - The id of the client that disconnected
@@ -98,26 +117,9 @@ Called when a connection goes away (client is no longer connected, e.g. browser 
 ```csharp
 public class MyEndPoint : PersistentConnection 
 {
-    protected override Task OnDisconnectAsync(string connectionId) 
+    protected override Task OnDisconnectAsync(IRequest request, string connectionId) 
     {
         return Connection.Broadcast("Connection " + connectionId+ " disconncted");   
-    }
-}
-```
-
-### Task OnErrorAsync(Exception error)
-Called when an error occurs on the connection.
-
-* **error** - The error that occurred.
-
-**Example**
-
-```csharp
-public class MyEndPoint : PersistentConnection 
-{
-    protected override Task OnErrorAsync(Exception error) 
-    {
-        return Connection.Broadcast("Error ocurred " + error);
     }
 }
 ```
