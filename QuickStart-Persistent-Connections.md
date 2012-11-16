@@ -13,7 +13,7 @@ Create a class that derives from PersistentConnection:
 
 ```csharp
     using System.Threading.Tasks;
-    using SignalR;
+    using Microsoft.AspNet.SignalR;
     
     public class MyConnection : PersistentConnection 
     {
