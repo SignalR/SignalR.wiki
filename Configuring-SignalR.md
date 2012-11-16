@@ -10,7 +10,7 @@ Each host has access to an `IConfigurationManager` which allows you to tweak som
 
 ```csharp
 using System;
-using SignalR;
+using Microsoft.AspNet.SignalR;
 
 namespace WebApplication1
 {
