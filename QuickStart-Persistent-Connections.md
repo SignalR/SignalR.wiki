@@ -33,7 +33,7 @@ Make a route for your connection:
 ```csharp
     using System;
     using System.Web.Routing;
-    using SignalR;
+    using Microsoft.AspNet.SignalR;
 
     public class Global : System.Web.HttpApplication 
     {
@@ -78,7 +78,7 @@ If you are setting up other routes, the SignalR mapping needs to be done before 
 ### .NET
 If you want to use the .NET client, then install the package.
 
-    Install-Package -pre Microsoft.AspNet.SignalR.Client
+    Install-Package Microsoft.AspNet.SignalR.Client -pre
 
 ```csharp
 public class Program
