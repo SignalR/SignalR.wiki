@@ -14,7 +14,7 @@ To make this endpoint accessible, add a route to Application_Start (or something
 ```csharp
 using System;
 using System.Web.Routing;
-using SignalR;
+using Microsoft.AspNet.SignalR;
 
 namespace WebApplication1
 {
@@ -187,7 +187,7 @@ In these scenarios, you can get an IConnection for a specific persistent connect
 
 using System;
 using System.Web.Routing;
-using SignalR;
+using Microsoft.AspNet.SignalR;
 
 namespace WebApplication1
 {
@@ -209,7 +209,7 @@ Once you have the context, you can call Broadcast to send a message to all conne
 
 using System;
 using System.Web.Routing;
-using SignalR;
+using Microsoft.AspNet.SignalR;
 
 namespace WebApplication1
 {
