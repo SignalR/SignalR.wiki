@@ -163,7 +163,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using SignalR.Hosting;
-using SignalR.Hubs;
+using Microsoft.AspNet.SignalR.Hubs;
 
 namespace ConnectDisconnectDemo
 {
@@ -229,8 +229,8 @@ You can use the dependency resolver for the current host to resolve the IConnect
 
 using System;
 using System.Web.Routing;
-using SignalR;
-using SignalR.Hubs;
+using Microsoft.AspNet.SignalR;
+using Microsoft.AspNet.SignalR.Hubs;
 
 namespace WebApplication1
 {
@@ -251,8 +251,8 @@ Once you have the context, you can call methods on all connections, or groups of
 
 using System;
 using System.Web.Routing;
-using SignalR;
-using SignalR.Hubs;
+using Microsoft.AspNet.SignalR;
+using Microsoft.AspNet.SignalR.Hubs;
 
 namespace WebApplication1
 {
@@ -273,8 +273,8 @@ You can also add/remove connections to groups:
 
 using System;
 using System.Web.Routing;
-using SignalR;
-using SignalR.Hubs;
+using Microsoft.AspNet.SignalR;
+using Microsoft.AspNet.SignalR.Hubs;
 
 namespace WebApplication1
 {
