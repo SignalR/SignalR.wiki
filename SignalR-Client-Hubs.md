@@ -27,9 +27,6 @@ Creates a client side proxy to the hub on the server side.  `hubname` is the sho
 
 * Returns an IHubProxy.
 
-* **NOTE: THIS HAS TO BE CALLED BEFORE CALLING START.**
-* **NOTE: Breaking change in v0.5: if you specify `hubname` using a Type name you must use the short name of the type and not the full name as was used in v0.4.**
-
 **Example**
 
 Server:
