@@ -162,7 +162,6 @@ To handle when connections connect, reconnect or disconnect override the appropr
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using SignalR.Hosting;
 using Microsoft.AspNet.SignalR.Hubs;
 
 namespace ConnectDisconnectDemo
