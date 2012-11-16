@@ -8,14 +8,14 @@ GlobalHost.DependencyResolver.Register(type, Func<object>):
 ```
 
 ```csharp
-GlobalHost.DependencyResolver.Register(typeof(IConnectionIdFactory), () => new CustomIdFactory());
+GlobalHost.DependencyResolver.Register(typeof(IConnectionIdPrefixGenerator), () => new CustomConnectionIdPrefixGenerator());
 ```
 
 ## Replaceable components
 The following lists the pluggable interfaces in SignalR.
 
 * `IMessageBus` - Message bus.
-* `IConnectionIdGenerator` - Generates connection ids.
+* `IConnectionIdPrefixGenerator` - Generates connection id prefixes.
 * `IAssemblyLocator` - Locates assemblies to find hubs in.
 * `IJavaScriptProxyGenerator` - Generates the client proxy for hubs.
 * `IJavaScriptMinifier` - Allows the dynamic javascript proxy to be minified.
@@ -126,10 +126,3 @@ public class Global : System.Web.HttpApplication
     }
 }
 ```
-
-There are already some implementations in the community:
-
-* [SignalR.Ninject](http://nuget.org/List/Packages/SignalR.Ninject)
-* [SignalR.StructureMap](http://nuget.org/packages/SignalR.StructureMap)
-* [SignalR.MicroSliver](http://nuget.org/packages/SignalR.MicroSliver)
-* [SignalR.Autofac](https://github.com/pszmyd/SignalR.Autofac)
