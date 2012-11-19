@@ -22,7 +22,7 @@ var connection = new HubConnection("http://mysite/myhubs", useDefaultUrl: false)
 
 Set the appendDefaultUrl to false to stop the default logic from appending /signalr to the url.
 
-### IHubProxy CreateProxy(string hubName)
+### IHubProxy CreateHubProxy(string hubName)
 Creates a client side proxy to the hub on the server side.  `hubname` is the short name of the type of the hub class or the name declared using a `HubName` attribute on the hub class.
 
 * Returns an IHubProxy.
@@ -42,7 +42,7 @@ public class MyHub : Hub
 Client:
 
 ```csharp
-IHubProxy myHub = connection.CreateProxy("MyHub");
+IHubProxy myHub = connection.CreateHubProxy("MyHub");
 ```
 
 If a HubName is specified, then that takes precedence:
@@ -61,7 +61,7 @@ public class MyHub : Hub
 Client:
 
 ```csharp
-IHubProxy myHub = connection.CreateProxy("My");
+IHubProxy myHub = connection.CreateHubProxy("My");
 ```
 
 ### Task Start()
@@ -69,7 +69,7 @@ Starts the connection for all hubs.
 
 ## IHubProxy API
 The hub proxy object can be used to subscribe to events and invoke methods on the server side hub.
-To create a hub proxy, use HubConnection.CreateProxy.
+To create a hub proxy, use HubConnection.CreateHubProxy.
 
 ### Subscription Subscribe(string eventName)
 Subscribes for notifications on the specified event.
