@@ -4,7 +4,7 @@ The default SelfHost implementation is built on HttpListener and can be hosted i
 **NOTE: The current self host implementation is being deprecated in favor of the OWIN host. Shortly after RTM we'll have a unified self host story via OWIN. If you need to use the current self host, continue reading.**
 
 ## Getting Started
-To get started, download the [source](https://github.com/SignalR/SignalR/archive/1.0alpha2.zip)
+To get started, download the [source](https://github.com/SignalR/SignalR/archive/1.0alpha2.zip) and build Microsoft.AspNet.SignalR.SelfHost.
 
 ## Full Sample - Persistent Connection
 ```csharp
