@@ -23,7 +23,7 @@ var connection = $.hubConnection();
 
 The hubConnection is a derived class of [$.connection](https://github.com/SignalR/SignalR/wiki/SignalR-JS-Client) with a few new methods specific to hubs.
 
-### connection.createProxy( hubName )
+### connection.createHubProxy( hubName )
 * **hubName** - The name of the hub to create a proxy for.
 
 * Returns a hub proxy.
