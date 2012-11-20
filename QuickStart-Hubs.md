@@ -4,7 +4,7 @@ This quickstart was designed to get you up and running quickly with a working Si
 ## Setup for WebApplication
 Go to NuGet and install the SignalR package into a **WebApplication**:
 
-    Install-Package -pre Microsoft.AspNet.SignalR
+    Install-Package Microsoft.AspNet.SignalR -pre 
 
 ## Server
 Create a class that derives from Hub:
@@ -25,6 +25,8 @@ Create a class that derives from Hub:
 
 ```html
   <script src="Scripts/jquery.signalR-1.0.0-alpha2.min.js" type="text/javascript"></script>
+  <!--  If this is an MVC project then use the following -->
+  <!--  <script src="~/signalr/hubs" type="text/javascript"></script> -->
   <script src="/signalr/hubs" type="text/javascript"></script>
   <script type="text/javascript">
       $(function () {
