@@ -27,7 +27,7 @@ The code below demonstrates how to wire up the Service Bus from within a C# Glob
 
 ```csharp
 using System;
-using SignalR.WindowsAzureServiceBus;
+using Microsoft.AspNet.SignalR;
 
 namespace WindowsAzureServiceBusBackedSignalR
 {
