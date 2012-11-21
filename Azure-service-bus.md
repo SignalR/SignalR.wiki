@@ -41,7 +41,7 @@ namespace WindowsAzureServiceBusBackedSignalR
    }
 }
 ```
-**Note**, this web site is an ASP.NET site that runs in an Azure web role.  As of 1.0alpha2 there are some bugs in AzureWebSites due to which ServiceBus Scale out scenarios do not work well(if you are using websockets)
+**Note**, this web site is an ASP.NET site that runs in an Azure web role.  As of 1.0alpha2 there are some bugs in AzureWebSites due to which ServiceBus Scale out scenarios do not work well. We are working on resolving this for the future
 
 
 <a name="anchor-name-here" />
