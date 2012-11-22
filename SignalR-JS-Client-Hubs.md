@@ -57,7 +57,7 @@ The javascript client can declare methods that the server can invoke. To expose 
 
 * **NOTE: The function on the client side hub cannot be a method that exists on the server hub (i.e. if the server has a method called Send, you cannot define a client event called send).**
 
-### myHub.{method} = callback
+### myHub.client.{method} = callback
 Declares a function the server can invoke.
 
 * **method** - name of the client side method.
@@ -69,20 +69,20 @@ Declares a function the server can invoke.
 
 **Example**
 ```javascript
- myHub.addMessage = function(value) {
+ myHub.client.addMessage = function(value) {
     console.log('Server called addMessage(' + value + ')');
 };
 ```
 ## Round-tripping state
 To set state on the hub. Just assign values to properties on the hub object:
 ```javascript
-myHub.name = "David";
+myHub.state.name = "David";
 ```
 Whenever a call to the hub the state will be sent to the server.
 
 Similarly, you can access state set on the server using myHub.property:
 ```javascript
-var age = myHub.age;
+var age = myHub.state.age;
 ```
 ## Invoking methods on the server
 The proxy will generate methods on each hub for the associated server methods. You can invoke these methods to call a server side hub method.
@@ -92,7 +92,7 @@ The proxy will generate methods on each hub for the associated server methods. Y
 
 **Example**
 ```javascript
-myHub.someMethod()
+myHub.server.someMethod()
      .done(function(result) {
      })
      .fail(function(error) {
@@ -104,13 +104,13 @@ myHub.someMethod()
 $.connection.hub.logging = true;
 
 var myHub = $.connection.myHub;
-myHub.someState = "SomeValue";
+myHub.state.someState = "SomeValue";
 
 function connectionReady() {
     alert("Done calling first hub serverside-function");
 };
 
-myHub.SomeClientFunction = function() {
+myHub.client.SomeClientFunction = function() {
     alert("serverside called 'Clients.SomeClientFunction()'");
 };
 
@@ -120,7 +120,7 @@ $.connection.hub.error(function() {
 
 $.connection.hub.start()
                 .done(function() {
-                    myHub.SomeFunction(SomeParam) //e.g. a login or init
+                    myHub.server.SomeFunction(SomeParam) //e.g. a login or init
                          .done(connectionReady); 
                 })
                 .fail(function() {
