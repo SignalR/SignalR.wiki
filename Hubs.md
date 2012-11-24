@@ -82,7 +82,39 @@ public class MyHub : Hub
      }
 }
 ```
-**NOTE: Even if the group/client does not exist, the indexer will never be null.**
+
+## Summary
+```csharp
+public class Chat : Hub
+{
+    public void Send(string message)
+    {
+        // Call send on everyone
+        Clients.All.send(message);
+
+        // Call send on everyone except the caller
+        Clients.Others.send(message);
+
+        // Call send on everyone except the specified connection ids
+        Clients.AllExcept(Context.ConnectionId).send(message);
+
+        // Call send on the caller
+        Clients.Caller.send(message);
+
+        // Call send on everyone in group "foo"
+        Clients.Group("foo").send(message);
+
+        // Call send on everyone else but the caller in group "foo"
+        Clients.OthersInGroup("foo").send(message);
+
+        // Call send on everyone in "foo" excluding the specified connection ids
+        Clients.Group("foo", Context.ConnectionId).send(message);
+
+        // Call send on to a specific connection
+        Clients.Client(Context.ConnectionId).send(message);
+    }
+}
+```
 
 ## Managing Groups
 You can add connections to groups and send messages to particular groups. Groups are not persisted on the server so applications are responsible for keeping track of what connections are in what groups so things like group count can be achieved.
