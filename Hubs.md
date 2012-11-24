@@ -83,7 +83,26 @@ public class MyHub : Hub
 }
 ```
 
-## Summary
+## Managing Groups
+You can add connections to groups and send messages to particular groups. Groups are not persisted on the server so applications are responsible for keeping track of what connections are in what groups so things like group count can be achieved.
+
+```csharp
+public class MyHub : Hub
+{
+    public Task Join()
+    {
+        return Groups.Add(Context.ConnectionId, "foo");
+    }
+
+    public Task Send(string message)
+    {
+        return Clients.Group("foo").addMessage(message);
+    }
+}
+```
+**NOTE: When connections disconnect, they will be removed from groups.**
+
+## Summary of ways to send messages to clients
 ```csharp
 public class Chat : Hub
 {
@@ -115,25 +134,6 @@ public class Chat : Hub
     }
 }
 ```
-
-## Managing Groups
-You can add connections to groups and send messages to particular groups. Groups are not persisted on the server so applications are responsible for keeping track of what connections are in what groups so things like group count can be achieved.
-
-```csharp
-public class MyHub : Hub
-{
-    public Task Join()
-    {
-        return Groups.Add(Context.ConnectionId, "foo");
-    }
-
-    public Task Send(string message)
-    {
-        return Clients.Group("foo").addMessage(message);
-    }
-}
-```
-**NOTE: When connections disconnect, they will be removed from groups.**
 
 ## Return types
 * Anything you return from the hub will be serialized into JSON and sent to the client. 
