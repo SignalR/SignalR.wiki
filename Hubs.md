@@ -103,7 +103,37 @@ public class MyHub : Hub
 **NOTE: When connections disconnect, they will be removed from groups.**
 
 ## Summary of ways to send messages to clients
-<script src="https://gist.github.com/4057152.js?file=AllMethods.cs"></script>
+```csharp
+public class Chat : Hub
+{
+    public void Send(string message)
+    {
+        // Call send on everyone
+        Clients.All.send(message);
+
+        // Call send on everyone except the caller
+        Clients.Others.send(message);
+
+        // Call send on everyone except the specified connection ids
+        Clients.AllExcept(Context.ConnectionId).send(message);
+
+        // Call send on the caller
+        Clients.Caller.send(message);
+
+        // Call send on everyone in group "foo"
+        Clients.Group("foo").send(message);
+
+        // Call send on everyone else but the caller in group "foo"
+        Clients.OthersInGroup("foo").send(message);
+
+        // Call send on everyone in "foo" excluding the specified connection ids
+        Clients.Group("foo", Context.ConnectionId).send(message);
+
+        // Call send on to a specific connection
+        Clients.Client(Context.ConnectionId).send(message);
+    }
+}
+```
 
 ## Return types
 * Anything you return from the hub will be serialized into JSON and sent to the client. 
