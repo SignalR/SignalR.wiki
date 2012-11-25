@@ -19,7 +19,7 @@
 * **Client - JavaScript Library**
     * [[Persistent Connections|SignalR JS Client]]
     * [[Hubs|SignalR JS Client Hubs]]
-    * [[Hubs (No Proxy)|Signalr js client hubs (No Proxy)]]
+    * [[Hubs (No Proxy) / Windows 8 JS |Signalr js client hubs (No Proxy)]]
 
 ### More information
 * [[Extensibility|Extensibility]]
