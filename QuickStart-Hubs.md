@@ -39,13 +39,13 @@ Create a class that derives from Hub:
               $('#messages').append('<li>' + message + '</li>');
           };
 
-          $("#broadcast").click(function () {
-              // Call the chat method on the server
-              chat.server.send($('#msg').val());
-          });
-
           // Start the connection
-          $.connection.hub.start();
+          $.connection.hub.start().done(function() {
+              $("#broadcast").click(function () {
+                  // Call the chat method on the server
+                  chat.server.send($('#msg').val());
+              });
+          });
       });
   </script>
     
