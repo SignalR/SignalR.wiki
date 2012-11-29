@@ -21,6 +21,9 @@
     * [[Hubs|SignalR JS Client Hubs]]
     * [[Hubs (No Proxy) / Windows 8 JS |Signalr js client hubs (No Proxy)]]
 
+## Contributing
+**Coding Guidelines** - http://aspnetwebstack.codeplex.com/wikipage?title=CodingConventions
+
 ### More information
 * [[Extensibility|Extensibility]]
 * [[Configuring SignalR]]
