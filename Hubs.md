@@ -267,7 +267,7 @@ namespace WebApplication1
         public static void Say(string message)
         {
             var context = GlobalHost.ConnectionManager.GetHubContext<MyHub>();
-            context.Clients.All.say(message);
+            context.Clients.All.addMessage(message);
         }
     }
 }
@@ -289,7 +289,7 @@ namespace WebApplication1
         public static void Say(string group, string message)
         {
             var context = GlobalHost.ConnectionManager.GetHubContext<MyHub>();
-            context.Clients.Group(group).say(message);
+            context.Clients.Group(group).addMessage(message);
         }
     }
 }
