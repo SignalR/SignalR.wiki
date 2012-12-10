@@ -60,11 +60,12 @@ If you are setting up other routes, the SignalR mapping needs to be done before 
             $('#messages').append('<li>' + data + '</li>');
         });
         
-        connection.start();
-        
-        $("#broadcast").click(function () {
-            connection.send($('#msg').val());
+        connection.start().done(function() { 
+            $("#broadcast").click(function () {
+                connection.send($('#msg').val());
+            });
         });
+
     });
     </script>
 
