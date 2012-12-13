@@ -1,4 +1,4 @@
-# Getting Started
+# Package Overview
 ### SignalR is on [NuGet](http://www.nuget.org)
 SignalR is broken up into a few packages:
 
