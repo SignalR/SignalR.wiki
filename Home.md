@@ -1,6 +1,6 @@
 # Documentation
 ### Introduction
-* [[Getting Started|Getting Started]]
+* [[Package Overview|Getting Started]]
 * **Quickstart (Samples)**
     * [[Persistent Connection|QuickStart Persistent Connections]]
     * [[Hubs|QuickStart Hubs]]
