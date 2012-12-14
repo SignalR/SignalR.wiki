@@ -22,3 +22,4 @@
 20. [SRChat](https://github.com/upadhyayadhaval/SRChat) - A chat application using SignalR
 ## SignalR Clients
 1. [SignalR-ObjC](http://dyknow.github.com/SignalR-ObjC/) - An iOS/Mac SignalR Client
+2. [Hatchvid](http://hatchvid.com/) -  A video pre-production and creative collaboration application
