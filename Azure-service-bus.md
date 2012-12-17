@@ -36,8 +36,8 @@ namespace WindowsAzureServiceBusBackedSignalR
     {
         protected void Application_Start(object sender, EventArgs e)
         {
-         string connectionString = "";                 
-         GlobalHost.DependencyResolver.UseWindowsAzureServiceBus(connectionString, 1);  
+            string connectionString = "";                 
+            GlobalHost.DependencyResolver.UseWindowsAzureServiceBus(connectionString, 1);  
         }
    }
 }
