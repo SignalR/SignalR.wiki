@@ -1,4 +1,5 @@
-This article explains how to use the Windows Azure Service Bus backplane for SignalR. [Introduced by Clemens Vasters on his blog](http://vasters.com/clemensv/2012/02/13/SignalR+Powered+By+Service+Bus.aspx) and distributed via [this NuGet package](http://nuget.org/packages/Microsoft.AspNet.SignalR.ServiceBus), this backplane uses the Windows Azure Service Bus as a messaging layer. 
+This article explains how to use the Windows Azure Service Bus backplane for SignalR.
+
 <a name="setup" />
 ## Setup ##
 <a name="service-bus-setup" />
