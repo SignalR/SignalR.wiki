@@ -37,7 +37,7 @@ namespace WindowsAzureServiceBusBackedSignalR
         protected void Application_Start(object sender, EventArgs e)
         {
          string connectionString = "";                 
-         Microsoft.AspNet.SignalR.GlobalHost.DependencyResolver.UseWindowsAzureServiceBus(connectionString, 1);  
+         GlobalHost.DependencyResolver.UseWindowsAzureServiceBus(connectionString, 1);  
         }
    }
 }
