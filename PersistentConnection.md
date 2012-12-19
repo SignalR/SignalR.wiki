@@ -174,6 +174,11 @@ public class MyConnection : PersistentConnection
     {
         return Groups.Remove(connectionId, "foo");
     }
+
+    protected override IEnumerable<string> OnRejoiningGroups(IRequest request, IEnumerable<string> groups, string connectionId)
+    {
+        return groups;
+    }
 }
 ```
 ## Broadcasting over a connection from outside of a PersistentConnection
