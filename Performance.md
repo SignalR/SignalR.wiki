@@ -84,7 +84,7 @@ The following performance counters may be useful to watch while conducting concu
 * .NET CLR LocksAndThreads\ # of current physical Threads
 
 ## Generating Client Load with crank
-SignalR uses a particular protocol to communicate so it's best that you use our tool to generate load for testing your server(s). Checkout the github repository (https://github.com/SignalR/crank) for more details.
+SignalR uses a particular protocol to communicate so it's best that you use our tool to generate load for testing your server(s). Checkout the project (https://github.com/SignalR/SignalR/tree/dev/src/Microsoft.AspNet.SignalR.Crank) for more details.
 
 ### Other Resources
 * [applicationPool configuration section in aspnet.config](http://msdn.microsoft.com/en-us/library/dd560842.aspx)
