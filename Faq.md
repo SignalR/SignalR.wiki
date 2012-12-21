@@ -1,8 +1,15 @@
 # Frequently Asked Questions
 
-### Why doesn't SignalR work in browser IE6/IE7?
+### Why doesn't SignalR work in browser IE?
 
 SignalR requires a JSON parser and ability to send xhr requests (for long polling). If your browser has none, you'll need to include json2.js in your application (SignalR will throw an error telling your you need it as well). You can get it on [NuGet](http://nuget.org/List/Packages/json2).
+
+Also check that the document mode in the IE browser tools isn't set to IE7. You can force IE to use the latest by adding this to your webpage:
+
+```html
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+```
+
 
 ### Why does signalr/hubs return 404 or Why do I get 'myhub' is undefined?
 
