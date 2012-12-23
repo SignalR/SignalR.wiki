@@ -12,7 +12,7 @@ Install-Package Microsoft.AspNet.SignalR.Owin -pre
 
 ```csharp
 using System;
-using Microsoft.Hosting.Owin;      
+using Microsoft.Owin.Hosting;
 using Owin;
 
 namespace SignalR.Hosting.Self.Samples
