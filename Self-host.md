@@ -44,7 +44,7 @@ namespace SignalR.Hosting.Self.Samples
     {
         public void Send(string message)
         {
-            Clients.addMessage(message);
+            Clients.All.addMessage(message);
         }
     }
 }
