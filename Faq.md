@@ -13,7 +13,7 @@ Also check that the document mode in the IE browser tools isn't set to IE7. You 
 
 ### Why does signalr/hubs return 404 or Why do I get 'myhub' is undefined?
 
-First, make sure you have a call to MapHubs() in Global.asax
+First, make sure you have a call to MapHubs() in Global.asax. Please make sure that the Hub route is registered before any other routes in your application.
 
 ```csharp
 RouteTable.Routes.MapHubs();
