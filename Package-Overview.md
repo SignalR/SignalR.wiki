@@ -16,7 +16,9 @@ SignalR is broken up into a few packages:
 
 ### Hosts
 
-* [Microsoft.AspNet.SignalR.SystemWeb](http://nuget.org/List/Packages/Microsoft.AspNet.SignalR.SystemWeb) - Pulls in the required packages to host SignalR in ASP.NET
+* [Microsoft.AspNet.SignalR.SystemWeb](http://nuget.org/List/Packages/Microsoft.AspNet.SignalR.SystemWeb) - Pulls in the required packages to host SignalR in ASP.NET (via OWIN ASP.NET host)
+
+* [Microsoft.AspNet.SignalR.Owin](http://nuget.org/List/Packages/Microsoft.AspNet.SignalR.Owin) - OWIN host for SignalR
 
 ### Clients
 
