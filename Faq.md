@@ -81,9 +81,6 @@ Do you have a folder in your project called signalR at the root? If yes, rename 
 ### How do I get a list of clients/connections?
 http://stackoverflow.com/questions/11143220/signalr-groups-filtering-handled-on-client-or-server
 
-### Could not load type 'SignalR.PersistentConnection' from assembly 'SignalR
-http://stackoverflow.com/questions/11173923/problems-with-signalr-using-nuget/11174076
-
 ### When using jQuery Mobile OnConnected gets called twice
 https://github.com/SignalR/SignalR/issues/850
 
