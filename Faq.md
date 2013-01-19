@@ -10,7 +10,6 @@ Also check that the document mode in the IE browser tools isn't set to IE7. You 
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 ```
 
-
 ### Why does signalr/hubs return 404 or Why do I get 'myhub' is undefined?
 
 First, make sure you have a call to MapHubs() in Global.asax. 
@@ -45,6 +44,16 @@ If the above still doesn't work, make sure you have RAMMFAR set in your web.conf
     </system.webServer>
 </configuration>
 ```
+
+### Why isn't my client side method getting called?
+
+You can turn logging on client side to see all incoming calls from server to client.
+
+```javascript
+$.connection.hub.logging = true;
+$.connection.hub.start();
+```
+To see the generated logs, open the console window in the browser tools.
 
 ### Why do I get an exception saying "Unknown Transport" on the server side?
 
