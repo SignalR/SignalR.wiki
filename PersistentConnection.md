@@ -14,7 +14,6 @@ To make this endpoint accessible, add a route to Application_Start (or something
 ```csharp
 using System;
 using System.Web.Routing;
-using Microsoft.AspNet.SignalR;
 
 namespace WebApplication1
 {
