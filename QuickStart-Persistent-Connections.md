@@ -33,7 +33,6 @@ Make a route for your connection:
 ```csharp
     using System;
     using System.Web.Routing;
-    using Microsoft.AspNet.SignalR;
 
     public class Global : System.Web.HttpApplication 
     {
