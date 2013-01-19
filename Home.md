@@ -11,7 +11,6 @@
 * **Server**
     * [[Persistent Connections|PersistentConnection]]
     * [[Hubs|Hubs]]
-    * [[Owin Host]]
     * [[Self Host]]
 * **Client - .NET Library**
     * [[Persistent Connections|SignalR Client]]
