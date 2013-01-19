@@ -20,7 +20,7 @@ SignalR is broken up into a few packages:
 
 ### Clients
 
-* [Microsoft.AspNet.SignalR.Js](http://nuget.org/List/Packages/SignalR.Js) - Javascript client for SignalR
+* [Microsoft.AspNet.SignalR.Js](http://nuget.org/List/Packages/Microsoft.AspNet.SignalR.Js) - Javascript client for SignalR
 
 * [Microsoft.AspNet.SignalR.Client](http://nuget.org/List/Packages/Microsoft.AspNet.SignalR.Client) - .NET client for SignalR (includes WinRT, Windows Phone 8 and Silverlight5 clients)
 
