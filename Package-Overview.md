@@ -28,7 +28,7 @@ SignalR is broken up into a few packages:
 
 These need to be recompiled, we won't be shipping these.
 
-* Ninject dependeny resolver for SignalR - https://github.com/SignalR/SignalR.Ninject
+* Ninject dependeny resolver for SignalR - https://github.com/davidfowl/SignalR.Ninject
 
 ### Scaleout Buses
 
