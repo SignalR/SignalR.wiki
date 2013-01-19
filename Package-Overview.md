@@ -16,20 +16,13 @@ SignalR is broken up into a few packages:
 
 ### Hosts
 
-* [Microsoft.AspNet.SignalR.Hosting.AspNet](http://nuget.org/List/Packages/Microsoft.AspNet.SignalR.Hosting.AspNet) - AspNet host for SignalR
+* [Microsoft.AspNet.SignalR.SystemWeb](http://nuget.org/List/Packages/Microsoft.AspNet.SignalR.SystemWeb) - Pulls in the required packages to host SignalR in ASP.NET
 
 ### Clients
 
 * [Microsoft.AspNet.SignalR.Js](http://nuget.org/List/Packages/SignalR.Js) - Javascript client for SignalR
 
-* [Microsoft.AspNet.SignalR.Client](http://nuget.org/List/Packages/Microsoft.AspNet.SignalR.Client) - .NET client for SignalR (includes WinRT client)
-
-#### These packages are deprecated and new ones are coming to replace them
-* [SignalR.Client.WP7](http://nuget.org/List/Packages/SignalR.Client.WP7) - Windows Phone client for SignalR
-
-* [SignalR.Client.Silverlight](http://nuget.org/List/Packages/SignalR.Client.Silverlight) - Silverlight 4 client for SignalR
-
-* [SignalR.Client.Silverlight5](http://nuget.org/List/Packages/SignalR.Client.Silverlight5) - Silverlight 5 client for SignalR
+* [Microsoft.AspNet.SignalR.Client](http://nuget.org/List/Packages/Microsoft.AspNet.SignalR.Client) - .NET client for SignalR (includes WinRT/Silverlight5 client)
 
 ### Dependency Resolvers
 
