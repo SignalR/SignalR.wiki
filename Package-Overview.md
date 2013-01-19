@@ -22,13 +22,7 @@ SignalR is broken up into a few packages:
 
 * [Microsoft.AspNet.SignalR.Js](http://nuget.org/List/Packages/SignalR.Js) - Javascript client for SignalR
 
-* [Microsoft.AspNet.SignalR.Client](http://nuget.org/List/Packages/Microsoft.AspNet.SignalR.Client) - .NET client for SignalR (includes WinRT/Silverlight5 client)
-
-### Dependency Resolvers
-
-These need to be recompiled, we won't be shipping these.
-
-* Ninject dependeny resolver for SignalR - https://github.com/davidfowl/SignalR.Ninject
+* [Microsoft.AspNet.SignalR.Client](http://nuget.org/List/Packages/Microsoft.AspNet.SignalR.Client) - .NET client for SignalR (includes WinRT, Windows Phone 8 and Silverlight5 clients)
 
 ### Scaleout Buses
 
