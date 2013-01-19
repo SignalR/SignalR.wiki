@@ -22,7 +22,7 @@ namespace WebApplication1
     {
         void Application_Start(object sender, EventArgs e)
         {
-            RouteTable.Routes.MapConnection<MyEndPoint>("echo", "echo/{*operation}");
+            RouteTable.Routes.MapConnection<MyEndPoint>("echo", "/echo");
         }
     }
 }
