@@ -36,7 +36,7 @@ namespace SignalR.Hosting.Self.Samples
     {
         public void Configuration(IAppBuilder app)
         {
-            app.MapHubs("/signalr");
+            app.MapHubs();
         }
     }
         
