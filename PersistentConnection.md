@@ -31,7 +31,7 @@ This will expose /echo as a SignalR endpoint.
 
 ## PersistentConnection API
 
-### Task OnConnectedAsync(IRequest request, string connectionId)
+### Task OnConnected(IRequest request, string connectionId)
 Called when a new connection is made.
 
 * **request** - The request associated with this connection.
@@ -42,14 +42,14 @@ Called when a new connection is made.
 ```csharp
 public class MyEndPoint : PersistentConnection 
 {
-    protected override Task OnConnectedAsync(IRequest request, string connectionId)
+    protected override Task OnConnected(IRequest request, string connectionId)
     {
         return Connection.Broadcast("Connection " + connectionId + " connected");
     }
 }
 ```
 
-### Task OnReconnectedAsync(IRequest request, IEnumerable<string> groups, string connectionId)
+### Task OnReconnected(IRequest request, IEnumerable<string> groups, string connectionId)
 Called when a connection is restored.
 
 * **request** - The request associated with this connection.
@@ -60,7 +60,7 @@ Called when a connection is restored.
 ```csharp
 public class MyEndPoint : PersistentConnection 
 {
-    protected override Task OnReconnectedAsync(IRequest request, string connectionId)
+    protected override Task OnReconnected(IRequest request, string connectionId)
     {
         return Connection.Broadcast("Client " + connectionId + " re-connected");
     }
@@ -87,7 +87,7 @@ public class MyEndPoint : PersistentConnection
 }
 ```
 
-### Task OnReceivedAsync(IRequest request, string connectionId, string data)
+### Task OnReceived(IRequest request, string connectionId, string data)
 Called when data is received on the connection.
 
 * **request** - The request associated with the connection that sent the data.
@@ -99,14 +99,14 @@ Called when data is received on the connection.
 ```csharp
 public class MyEndPoint : PersistentConnection 
 {
-    protected override Task OnReceivedAsync(IRequest request, string connectionId, string data) 
+    protected override Task OnReceived(IRequest request, string connectionId, string data) 
     {
         return Connection.Broadcast("Connection " + connectionId+ " sent " + data);   
     }
 }
 ```
 
-### Task OnDisconnectAsync(IRequest request, string connectionId)
+### Task OnDisconnect(IRequest request, string connectionId)
 Called when a connection goes away (client is no longer connected, e.g. browser close).
 
 * **connectionId** - The id of the client that disconnected
@@ -116,7 +116,7 @@ Called when a connection goes away (client is no longer connected, e.g. browser 
 ```csharp
 public class MyEndPoint : PersistentConnection 
 {
-    protected override Task OnDisconnectAsync(IRequest request, string connectionId) 
+    protected override Task OnDisconnect(IRequest request, string connectionId) 
     {
         return Connection.Broadcast("Connection " + connectionId+ " disconncted");   
     }
@@ -139,7 +139,7 @@ Sends a value to the specified signal (e.g. the connection Id).
 ```csharp
 public class MyEndPoint : PersistentConnection 
 {
-    protected override Task OnReceivedAsync(IRequest request, string connectionId, string data) 
+    protected override Task OnReceived(IRequest request, string connectionId, string data) 
     {
         return Connection.Send(connectionId, "Connection " + connectionId+ " sent " + data);   
     }
@@ -152,12 +152,12 @@ You can add connections to groups and send messages to particular groups. Groups
 ```csharp
 public class MyConnection : PersistentConnection
 {
-    protected override Task OnConnectedAsync(IRequest request, string connectionId)
+    protected override Task OnConnected(IRequest request, string connectionId)
     {
         return Groups.Add(connectionId, "foo");
     }
 
-    protected override Task OnReceivedAsync(IRequest request, string connectionId, string data)
+    protected override Task OnReceived(IRequest request, string connectionId, string data)
     {
         // Messages are sent with the following format
         // group:message
@@ -169,7 +169,7 @@ public class MyConnection : PersistentConnection
         return Groups.Send(groupName, message);
     }
 
-    protected override Task OnDisconnectAsync(string connectionId)
+    protected override Task OnDisconnect(string connectionId)
     {
         return Groups.Remove(connectionId, "foo");
     }
