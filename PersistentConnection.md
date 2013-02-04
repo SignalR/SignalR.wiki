@@ -106,7 +106,7 @@ public class MyEndPoint : PersistentConnection
 }
 ```
 
-### Task OnDisconnect(IRequest request, string connectionId)
+### Task OnDisconnected(IRequest request, string connectionId)
 Called when a connection goes away (client is no longer connected, e.g. browser close).
 
 * **connectionId** - The id of the client that disconnected
@@ -116,9 +116,9 @@ Called when a connection goes away (client is no longer connected, e.g. browser 
 ```csharp
 public class MyEndPoint : PersistentConnection 
 {
-    protected override Task OnDisconnect(IRequest request, string connectionId) 
+    protected override Task OnDisconnected(IRequest request, string connectionId) 
     {
-        return Connection.Broadcast("Connection " + connectionId+ " disconncted");   
+        return Connection.Broadcast("Connection " + connectionId + " disconncted");   
     }
 }
 ```
