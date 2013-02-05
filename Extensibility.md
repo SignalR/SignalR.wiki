@@ -15,7 +15,6 @@ GlobalHost.DependencyResolver.Register(typeof(IConnectionIdPrefixGenerator), () 
 The following lists the pluggable interfaces in SignalR.
 
 * `IMessageBus` - Message bus.
-* `IConnectionIdPrefixGenerator` - Generates connection id prefixes.
 * `IAssemblyLocator` - Locates assemblies to find hubs in.
 * `IJavaScriptProxyGenerator` - Generates the client proxy for hubs.
 * `IJavaScriptMinifier` - Allows the dynamic javascript proxy to be minified.
