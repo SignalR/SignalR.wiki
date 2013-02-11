@@ -36,6 +36,7 @@ namespace SignalR.Hosting.Self.Samples
     {
         public void Configuration(IAppBuilder app)
         {
+            // This will map out to http://localhost:8080/signalr by default
             app.MapHubs();
         }
     }
