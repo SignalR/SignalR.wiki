@@ -20,6 +20,23 @@ Create a class that derives from Hub:
     }
 ```
 
+## Global.asax
+```csharp
+using System;
+using System.Web.Routing;
+
+namespace SampleWebApplication
+{
+    public class Global : System.Web.HttpApplication
+    {
+        protected void Application_Start(object sender, EventArgs e)
+        {
+            RouteTable.Routes.MapHubs();
+        }
+    }
+}
+```
+
 ## Client
 ### Javascript + HTML
 
