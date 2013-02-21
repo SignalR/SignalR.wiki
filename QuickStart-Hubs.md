@@ -42,7 +42,7 @@ namespace SampleWebApplication
 
 ```html
   <script src="http://code.jquery.com/jquery-1.8.2.min.js" type="text/javascript"></script>
-  <script src="Scripts/jquery.signalR-1.0.0-rc1.min.js" type="text/javascript"></script>
+  <script src="Scripts/jquery.signalR-1.0.0.min.js" type="text/javascript"></script>
   <!--  If this is an MVC project then use the following -->
   <!--  <script src="~/signalr/hubs" type="text/javascript"></script> -->
   <script src="/signalr/hubs" type="text/javascript"></script>
