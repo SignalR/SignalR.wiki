@@ -68,8 +68,8 @@ public class MyEndPoint : PersistentConnection
 ```
 
 
-### ```IList<string> OnRejoiningGroups(IRequest request, IList<string> groups, string connectionId)
-```Called when a connection is restored.
+### IList<string> OnRejoiningGroups(IRequest request, IList<string> groups, string connectionId)
+Called when a connection is restored.
 
 * **request** - The request associated with this connection.
 * **groups** - The groups the connection are a part of.
@@ -80,7 +80,7 @@ public class MyEndPoint : PersistentConnection
 ```csharp
 public class MyEndPoint : PersistentConnection 
 {
-    protected override IEnumerable<string> OnRejoiningGroups(IRequest request, IEnumerable<string> groups, string connectionId)
+    protected override IList<string> OnRejoiningGroups(IRequest request, IList<string> groups, string connectionId)
     {
         return groups;
     }
