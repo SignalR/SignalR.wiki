@@ -68,8 +68,8 @@ public class MyEndPoint : PersistentConnection
 ```
 
 
-### IEnumerable<string> OnRejoiningGroups(IRequest request, IEnumerable<string> groups, string connectionId)
-Called when a connection is restored.
+### ```IList<string> OnRejoiningGroups(IRequest request, IList<string> groups, string connectionId)
+```Called when a connection is restored.
 
 * **request** - The request associated with this connection.
 * **groups** - The groups the connection are a part of.
