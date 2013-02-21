@@ -80,7 +80,7 @@ namespace SampleWebApplication
 ### Setup for .NET Application
 Go to NuGet and install the Microsoft.AspNet.SignalR.Client package into a **ConsoleApplication**:
 
-    Install-Package -pre Microsoft.AspNet.SignalR.Client
+    Install-Package Microsoft.AspNet.SignalR.Client
 
 
 ```csharp
