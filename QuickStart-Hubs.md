@@ -4,7 +4,7 @@ This quickstart was designed to get you up and running quickly with a working Si
 ## Setup for WebApplication
 Go to NuGet and install the SignalR package into a **WebApplication**:
 
-    Install-Package Microsoft.AspNet.SignalR -pre 
+    Install-Package Microsoft.AspNet.SignalR
 
 ## Server
 Create a class that derives from Hub:
