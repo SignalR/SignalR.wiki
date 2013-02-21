@@ -174,7 +174,7 @@ public class MyConnection : PersistentConnection
         return Groups.Remove(connectionId, "foo");
     }
 
-    protected override IEnumerable<string> OnRejoiningGroups(IRequest request, IEnumerable<string> groups, string connectionId)
+    protected override IList<string> OnRejoiningGroups(IRequest request, IList<string> groups, string connectionId)
     {
         return groups;
     }
