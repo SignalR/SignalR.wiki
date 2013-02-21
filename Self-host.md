@@ -7,7 +7,7 @@ To get started, Install the following packages:
 ```
 Install-Package Microsoft.Owin.Hosting -pre
 Install-Package Microsoft.Owin.Host.HttpListener -pre
-Install-Package Microsoft.AspNet.SignalR.Owin -pre
+Install-Package Microsoft.AspNet.SignalR.Owin
 ```
 
 ```csharp
