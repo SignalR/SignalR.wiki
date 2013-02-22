@@ -1,5 +1,7 @@
 This wiki article will walk your through on how you can run your SignalR application in multiple machines with Redis as your backplane using Windows Azure Virtual Machines for scale out scenarios.
 
+# NOTE: Scaleout is still in preview and is NOT recommended for production use
+
 #Creating the Windows Azure Virtual Machines
 First of all, we will spin up our virtual machines. What we want here is to have two **Windows Server 2008 R2** virtual machines for our SignalR application and we will name them as **Web1-08R2** and **Web2-08R2**. We will have the IIS installed on both of these servers and at the end, we will load balance the request on port 80.
 
