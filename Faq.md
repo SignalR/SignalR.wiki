@@ -71,6 +71,10 @@ If this isn't the problem, there was probably an error during negotiation. To ge
 
 If you are doing development with full IIS on Windows 7, there's a built in limitation of 10 concurrent connections. You need to use IIS Express or Windows Server.
 
+### Server side methods can be called, but client side methods cannot
+
+http://stackoverflow.com/questions/15071826/signalr-doesnt-call-client-side-functions/15074002
+
 ### Why don't I see disconnect notifications?
 
 If you're running the built in visual studio development server, disconnect will never fire (there's a bug in the server implementation that prevents it from working). Use IIS Express or full IIS.
