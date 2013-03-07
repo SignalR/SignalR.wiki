@@ -45,7 +45,7 @@ namespace SampleWebApplication
   <script src="Scripts/jquery.signalR-1.0.0.min.js" type="text/javascript"></script>
   <!--  If this is an MVC project then use the following -->
   <!--  <script src="~/signalr/hubs" type="text/javascript"></script> -->
-  <script src="/signalr/hubs" type="text/javascript"></script>
+  <script src="signalr/hubs" type="text/javascript"></script>
   <script type="text/javascript">
       $(function () {
           // Proxy created on the fly          
