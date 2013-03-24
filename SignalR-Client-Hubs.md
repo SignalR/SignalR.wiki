@@ -14,14 +14,6 @@ To connect to a hub using SignalR, create a HubConnection with the appropriate u
 var connection = new HubConnection("http://mysite/");
 ```
 
-**IF** you've changed the default hub url on the server (to something other than /signalr), you can connection to that by doing:
-
-```csharp
-var connection = new HubConnection("http://mysite/myhubs", useDefaultUrl: false);
-```
-
-Set the appendDefaultUrl to false to stop the default logic from appending /signalr to the url.
-
 ### IHubProxy CreateHubProxy(string hubName)
 Creates a client side proxy to the hub on the server side.  `hubname` is the short name of the type of the hub class or the name declared using a `HubName` attribute on the hub class.
 
