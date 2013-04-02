@@ -67,3 +67,19 @@ On your web application, edit web.config
   </system.diagnostics>
 
 ```
+
+On IIS Manager
+- select "Default Web Site"
+- select "Failed Requests Tracing Rules"
+- select "Add..."
+- select "All content (*)", and click "Next"
+- select "Status Codes", type "100-999", and select "Next"
+- select "Finish"
+- restart IIS and you should get logs under the following directories
+
+```
+
+C:\inetpub\logs\LogFiles\W3SVC1
+C:\inetpub\logs\FailedReqLogFiles\W3SVC1
+
+```
