@@ -1,7 +1,27 @@
 On a JavaScript client, enable tracing
 
 
-On a .NET client, enable tracing by adding this section on your App.config file
+### .NET client
+First, add a class to do application-level tracing anywhere from your project
+
+```csharp
+    public class AppLogging
+    {
+        static TraceSource traceSource = new TraceSource("Application");
+
+        internal static void WriteVerbose(string format, params object[] args)
+        {
+            traceSource.TraceEvent(TraceEventType.Verbose, 0, format, args);
+        }
+
+        internal static void WriteInformation(string format, params object[] args)
+        {
+            traceSource.TraceEvent(TraceEventType.Information, 0, format, args);
+        }
+    }
+```
+
+Second, enable tracing by adding this section on your App.config file
 
 ```xml
 
