@@ -28,6 +28,7 @@
 * [[Configuring SignalR]]
 * SignalR and Webfarms
     * [[Azure Service Bus]]
+    * [[Sql Server]]
     * [[Redis]]
     * [[SignalR with Redis Running on a Windows Azure Virtual Machine]]
 * [[Performance Tuning SignalR|Performance]]
