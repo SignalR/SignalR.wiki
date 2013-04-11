@@ -2,7 +2,7 @@ This wiki article will walk your through on how you can run your SignalR applica
 
 # NOTE: Scaleout is still in preview and is NOT recommended for production use
 
-#Creating the Windows Azure Virtual Machines
+## Creating the Windows Azure Virtual Machines
 First of all, we will spin up our virtual machines. What we want here is to have two **Windows Server 2008 R2** virtual machines for our SignalR application and we will name them as **Web1-08R2** and **Web2-08R2**. We will have the IIS installed on both of these servers and at the end, we will load balance the request on port 80.
 
 Our third virtual machine will be another Windows Server 2008 R2 only for our Redis server. We will call this server **Redis-08R2**.
@@ -19,7 +19,7 @@ The second VM we will be creating has a slightly different approach than the fir
 
 As the last step, we now need to create our redis VM which will be named Redis-08R2. We will follow the same steps as we did when we were creating our second web VM (Web2-08R2).
 
-# Setting Up Redis as a Windows Service
+## Setting Up Redis as a Windows Service
 To use Redis on a Windows machine, we went to [Redis on Windows prototype](https://github.com/MSOpenTech/redis "https://github.com/MSOpenTech/redis") GitHub page and cloned the repository and followed the steps explained under [How to build Redis using Visual Studio](https://github.com/MSOpenTech/redis#how-to-build-redis-using-visual-studio "https://github.com/MSOpenTech/redis#how-to-build-redis-using-visual-studio") section.
 
 After you build the project, you will have all the files you need under *msvs\bin\release* path as zip files. **redisbin.zip** file will contain the redis server, redis command line interface and some other stuff. **rediswatcherbin.zip** file will contain the msi file to install redis as a windows service. You can just copy those zip files to your Redis VM and extract redisbin.zip under *c:\redis\bin*. Then follow the steps:
@@ -73,7 +73,7 @@ Now, we are nearly set. As a last step in our redis server, we need to open up T
 
 ![image](http://tugberk.blob.core.windows.net/tugberkugurlu-blog/SingalR-with-Redis-Running-on-a-Windows-Azure-Virtual-Machine_14.PNG)
 
-# Communicating Through Internal Endpoints Between Windows Azure Virtual Machines Under Same Cloud Service
+## Communicating Through Internal Endpoints Between Windows Azure Virtual Machines Under Same Cloud Service
 
 When you are inside one of your web VMs, you can simply look up the redis VM by hostname.
 
@@ -83,27 +83,30 @@ The hostname will resolve to DIP (Dynamic IP Address) which Windows Azure will u
 
 So, we can easily connect to our redis server from any other connected VM by hostname.
 
-# The SignalR Application with Redis
+## The SignalR Application with Redis
 Our SignalR application will not be that much different from a normal SignalR application thanks to [SignalR.Redis](https://github.com/SignalR/SignalR.Redis "https://github.com/SignalR/SignalR.Redis") project. All you need to do is to add the [SignalR.Redis](http://nuget.com/packages/SignalR.Redis "http://nuget.com/packages/SignalR.Redis") nuget package into your application and configure SignalR to use Redis as the message bus inside the `Application_Start` method in *Global.asax.cs* file:
 
-    protected void Application_Start(object sender, EventArgs e)
-    {
-        // Hook up redis
-        string server = ConfigurationManager.AppSettings["redis.server"];
-        string port = ConfigurationManager.AppSettings["redis.port"];
-        string password = ConfigurationManager.AppSettings["redis.password"];
+```csharp
+protected void Application_Start(object sender, EventArgs e)
+{
+    // Hook up redis
+    string server = ConfigurationManager.AppSettings["redis.server"];
+    string port = ConfigurationManager.AppSettings["redis.port"];
+    string password = ConfigurationManager.AppSettings["redis.password"];
 
-        GlobalHost.DependencyResolver.UseRedis(server, Int32.Parse(port), password, "SignalR.Redis.Sample");
-    }
+    GlobalHost.DependencyResolver.UseRedis(server, Int32.Parse(port), password, "SignalR.Redis.Sample");
+}
+```
 
 For our demo, the AppSettings should look like as below:
 
-	<appSettings>
-	    <add key="redis.server" value="Redis-08R2" />
-	    <add key="redis.port" value="6379" />
-	    <add key="redis.password" value="1234567" />
-	</appSettings>
-
+```xml
+<appSettings>
+    <add key="redis.server" value="Redis-08R2" />
+    <add key="redis.port" value="6379" />
+    <add key="redis.password" value="1234567" />
+</appSettings>
+```
 I put the application under IIS on our both web servers (Web1-08R2 and Web2-08R2) and configured them to run under .NET Framework 4.0 integrated application pool.
 
 > For this demo, I am using the [Redis.Sample](https://github.com/SignalR/SignalR.Redis/tree/master/Redis.Sample "https://github.com/SignalR/SignalR.Redis/tree/master/Redis.Sample") chat application included inside the SignalR.Redis project.
@@ -158,8 +161,6 @@ As we configured our web applications without a host name and they are exposed t
 No matter which server it goes, the message will be broadcasted to every client because we will be using Redis as a message bus.
 
 # References
-
-* [SignalR.Redis on Github](https://github.com/SignalR/SignalR.Redis "https://github.com/SignalR/SignalR.Redis")
 * [Redis on Windows prototype](https://github.com/MSOpenTech/redis "https://github.com/MSOpenTech/redis")
 * [How to Create a Custom Virtual Machine](https://www.windowsazure.com/en-us/manage/windows/how-to-guides/custom-create-a-vm/ "https://www.windowsazure.com/en-us/manage/windows/how-to-guides/custom-create-a-vm/")
 * [How to Set Up Communication with a Virtual Machine](https://www.windowsazure.com/en-us/manage/windows/how-to-guides/setup-endpoints/ "https://www.windowsazure.com/en-us/manage/windows/how-to-guides/setup-endpoints/")
