@@ -4,7 +4,9 @@ This article explains how to use the Windows Azure Service Bus backplane for Sig
 
 ### Service Bus Setup
 
-You'll need to create a Service Bus using the Windows Azure management portal. 
+You'll need to create a service Bus namespace using the Windows Azure management portal:
+
+http://msdn.microsoft.com/en-us/library/windowsazure/hh690931.aspx
 
 ### Setting up NuGet References
 
