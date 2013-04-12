@@ -1,6 +1,6 @@
 This article explains how to use the Windows Azure Service Bus backplane for SignalR.
 
-# Scaleout is in beta and is NOT recommended for production use
+### Scaleout is in beta and is NOT recommended for production use
 
 ### Service Bus Setup
 
