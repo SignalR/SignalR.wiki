@@ -35,6 +35,7 @@ The code below demonstrates how to wire up SQL Server from within a C# Global.as
 
 ```csharp
 using System;
+using System.Web.Routing;
 using Microsoft.AspNet.SignalR;
 
 namespace SqlServerBackedSignalR
