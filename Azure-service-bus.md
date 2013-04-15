@@ -37,6 +37,8 @@ namespace WindowsAzureServiceBusBackedSignalR
             string connectionString = "";
              
             GlobalHost.DependencyResolver.UseServiceBus(connectionString, "MyApplicationName");  
+
+            RouteTable.Routes.MapHubs();
         }
    }
 }
