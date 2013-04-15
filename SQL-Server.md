@@ -46,6 +46,7 @@ namespace SqlServerBackedSignalR
             string connectionString = System.Configuration.ConfigurationManager.ConnectionStrings["YourConnectionStringName"].ConnectionString;
              
             GlobalHost.DependencyResolver.UseSqlServer(connectionString);
+            RouteTable.Routes.MapHaps();
         }
    }
 }
