@@ -12,11 +12,11 @@ http://msdn.microsoft.com/en-us/library/windowsazure/hh690931.aspx
 
 Install the SignalR libraries using NuGet:
 
-`Install-Package -pre Microsoft.AspNet.SignalR`
+`Install-Package Microsoft.AspNet.SignalR -pre`
 
 Install the Microsoft.AspNet.SignalR.ServiceBus package using NuGet:
 
-`Install-Package -pre Microsoft.AspNet.SignalR.ServiceBus`
+`Install-Package Microsoft.AspNet.SignalR.ServiceBus -pre`
 
 ## Wiring Up the Windows Azure Service Bus Provider
 To wire up the service bus implementation, you'll need to add a little code to your App_Start or Global.asax.cs file. The use of a single extension method allows for the wire-up process, the signature of which is displayed below. 
