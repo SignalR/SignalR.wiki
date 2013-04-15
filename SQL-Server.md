@@ -21,11 +21,11 @@ SignalR supports SQL Server 2005 and above in all desktop and server editions.
 
 Install the SignalR libraries using NuGet:
 
-`Install-Package -pre Microsoft.AspNet.SignalR`
+`Install-Package Microsoft.AspNet.SignalR -pre`
 
 Install the Microsoft.AspNet.SignalR.SqlServer package using NuGet:
 
-`Install-Package -pre Microsoft.AspNet.SignalR.SqlServer`
+`Install-Package Microsoft.AspNet.SignalR.SqlServer -pre`
 
 ## Wiring Up the SQL Server Provider
 To wire up the SQL Server implementation, you'll need to add a little code to your App_Start or Global.asax.cs file. The use of a single extension method allows for the wire-up process, the signature of which is displayed below. 
