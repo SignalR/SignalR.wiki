@@ -27,7 +27,7 @@
 * [[Extensibility|Extensibility]]
 * [[Configuring SignalR]]
 * SignalR and Webfarms
-    * [[Azure Service Bus]]
+    * [[Windows Azure Service Bus]]
     * [[Sql Server]]
     * [[Redis]]
     * [[SignalR with Redis Running on a Windows Azure Virtual Machine]]
