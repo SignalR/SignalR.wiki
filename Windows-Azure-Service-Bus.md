@@ -8,6 +8,8 @@ You'll need to create a service Bus namespace using the Windows Azure management
 
 http://msdn.microsoft.com/en-us/library/windowsazure/hh690931.aspx
 
+SignalR sends messages between web server nodes using Service Bus Topics. Pricing details for Topics can be found at http://www.windowsazure.com/en-us/pricing/details/service-bus/
+
 ### Setting up NuGet References
 
 Install the SignalR libraries using NuGet:
