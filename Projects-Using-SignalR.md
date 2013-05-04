@@ -1,3 +1,7 @@
+# SignalR Clients
+1. [SignalR-ObjC](http://dyknow.github.com/SignalR-ObjC/) - An iOS/Mac SignalR Client
+2. [SignalR-QT](https://github.com/p3root/signalr-qt) - Qt based C++ client
+
 # Projects Using SignalR
 
 1. [JabbR](http://jabbr.net) - Real time chat application
@@ -21,6 +25,3 @@
 19. [InspectB.in](http://inspectb.in/) - Test remote http clients and webhooks. Point to your InspectBin url and start inspecting.
 20. [SRChat](https://github.com/upadhyayadhaval/SRChat) - A chat application using SignalR
 21. [Hatchvid](http://hatchvid.com/) -  A video pre-production and creative collaboration application
-## SignalR Clients
-1. [SignalR-ObjC](http://dyknow.github.com/SignalR-ObjC/) - An iOS/Mac SignalR Client
-2. [SignalR-QT](https://github.com/p3root/signalr-qt) - Qt based C++ client
