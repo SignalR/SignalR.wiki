@@ -1,8 +1,10 @@
-# SignalR Clients
+# Projects Using SignalR
+
+## Clients
 1. [SignalR-ObjC](http://dyknow.github.com/SignalR-ObjC/) - An iOS/Mac SignalR Client
 2. [SignalR-QT](https://github.com/p3root/signalr-qt) - Qt based C++ client
 
-# Projects Using SignalR
+## Projects
 
 1. [JabbR](http://jabbr.net) - Real time chat application
 2. [SignalR + PNotify = Real Time Push Notifications] POC ([Link](http://www.msguy.com/2011/11/real-time-push-notifications-with.html))
