@@ -1,7 +1,5 @@
 This article explains how to use the SQL Server backplane for SignalR.
 
-### Scaleout is in beta and is NOT recommended for production use
-
 ### SQL Server Setup
 
 You'll need to create a database if you don't already have one. SignalR will auto-create the required tables but not the database itself.
@@ -21,11 +19,11 @@ SignalR supports SQL Server 2005 and above in all desktop and server editions.
 
 Install the SignalR libraries using NuGet:
 
-`Install-Package Microsoft.AspNet.SignalR -pre`
+`Install-Package Microsoft.AspNet.SignalR`
 
 Install the Microsoft.AspNet.SignalR.SqlServer package using NuGet:
 
-`Install-Package Microsoft.AspNet.SignalR.SqlServer -pre`
+`Install-Package Microsoft.AspNet.SignalR.SqlServer`
 
 ## Wiring Up the SQL Server Provider
 To wire up the SQL Server implementation, you'll need to add a little code to your App_Start or Global.asax.cs file. The use of a single extension method allows for the wire-up process, the signature of which is displayed below. 
