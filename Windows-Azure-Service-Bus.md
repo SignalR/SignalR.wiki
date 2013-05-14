@@ -1,7 +1,5 @@
 This article explains how to use the Windows Azure Service Bus backplane for SignalR.
 
-### Scaleout is in beta and is NOT recommended for production use
-
 ### Service Bus Setup
 
 You'll need to create a service Bus namespace using the Windows Azure management portal:
@@ -14,11 +12,11 @@ SignalR sends messages between web server nodes using Service Bus Topics. Pricin
 
 Install the SignalR libraries using NuGet:
 
-`Install-Package Microsoft.AspNet.SignalR -pre`
+`Install-Package Microsoft.AspNet.SignalR`
 
 Install the Microsoft.AspNet.SignalR.ServiceBus package using NuGet:
 
-`Install-Package Microsoft.AspNet.SignalR.ServiceBus -pre`
+`Install-Package Microsoft.AspNet.SignalR.ServiceBus`
 
 ## Wiring Up the Windows Azure Service Bus Provider
 To wire up the service bus implementation, you'll need to add a little code to your App_Start or Global.asax.cs file. The use of a single extension method allows for the wire-up process, the signature of which is displayed below. 
