@@ -1,0 +1,1 @@
+http://www.asp.net/signalr/overview/performance-and-scaling/scaleout-with-redis
