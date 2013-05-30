@@ -50,7 +50,7 @@ If you are setting up other routes, the SignalR mapping needs to be done before 
 
 ```html
     <script src="http://code.jquery.com/jquery-1.7.min.js" type="text/javascript"></script>
-    <script src="Scripts/jquery.signalR-1.0.1.min.js" type="text/javascript"></script>
+    <script src="Scripts/jquery.signalR-1.1.1.min.js" type="text/javascript"></script>
     <script type="text/javascript">
     $(function () {
         var connection = $.connection('/echo');
