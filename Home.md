@@ -19,6 +19,8 @@
     * [[Persistent Connections|SignalR JS Client]]
     * [[Hubs|SignalR JS Client Hubs]]
     * [[Hubs (No Proxy) / Windows 8 JS |Signalr js client hubs (No Proxy)]]
+* **Client - Xamarin for iOS and Android**
+    * [[Building the Xaramin clients from source|Building-Mono.Mobile.sln]]
 
 ### Contributing
 * https://github.com/SignalR/SignalR/blob/master/CONTRIBUTING.md
