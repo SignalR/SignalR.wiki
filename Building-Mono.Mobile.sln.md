@@ -1,9 +1,10 @@
-You need to follow these steps in an Apple computer in order to build iOS projects.
+Follow these steps on a Mac in order to build the Xamarin iOS and Android client projects:
 
-* Download Xamarin from http://xamarin.com/
-* On Apple Store, find and install "Xcode"
+* Download Xamarin for iOS (MonoTouch) development from http://xamarin.com/download/
+* On the Apple Store, find and install "Xcode"
 * Download and install "Android NDK" from http://developer.android.com/
 * Open Xamarin Studio
 * On Menu, select "Xamarin Studio", select "Check for Updates", select Beta on "Update channel"
-* Open Microsoft.AspNet.SignalR.Mono.Mobile.sln
+* Open Microsoft.AspNet.SignalR.Mono.Mobile.sln from the ["dev" branch](https://github.com/SignalR/SignalR/tree/dev)
 * Rebuild the solution
+* The assemblies will be located in the \bin folder of the Microsoft.AspNet.SignalR.Client.iOS and Microsoft.AspNet.SignalR.Client.Android projects
