@@ -23,7 +23,8 @@ namespace SignalR.Hosting.Self.Samples
         static void Main(string[] args)
         {
             // This will *ONLY* bind to localhost, if you want to bind to all addresses
-            // use http://*:8080 to bind to all addresses. See http://msdn.microsoft.com/en-us/library/system.net.httplistener.aspx for more info
+            // use http://*:8080 to bind to all addresses. 
+            // See http://msdn.microsoft.com/en-us/library/system.net.httplistener.aspx for more info
             string url = "http://localhost:8080";
 
             using (WebApplication.Start<Startup>(url))
