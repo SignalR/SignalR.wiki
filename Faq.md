@@ -100,8 +100,11 @@ WebSockets is the only true full-duplex connection transport. All other transpor
 
 ### SignalR SelfHost upgrade from 1.1.x to 2.0.0
 Your project fails to build with this error:
-The call is ambiguous between the following methods or properties: 'Owin.OwinExtensions.MapConnection<T>(Owin.IAppBuilder, string, Microsoft.AspNet.SignalR.ConnectionConfiguration)' and 'Owin.OwinExtensions.MapConnection<T>(Owin.IAppBuilder, string, Microsoft.AspNet.SignalR.ConnectionConfiguration)'
+```
+The call is ambiguous between the following methods or properties:
+'Owin.OwinExtensions.MapConnection<T>(Owin.IAppBuilder, string, Microsoft.AspNet.SignalR.ConnectionConfiguration)' and 
+'Owin.OwinExtensions.MapConnection<T>(Owin.IAppBuilder, string, Microsoft.AspNet.SignalR.ConnectionConfiguration)'
+```
 
-Solution
-"Microsoft.AspNet.SignalR.Owin" has been deprecated. Uninstall the NuGet Package from your project.
+The reason is "Microsoft.AspNet.SignalR.Owin" has been deprecated. You must uninstall the NuGet Package from your project.
 
