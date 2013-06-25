@@ -97,3 +97,11 @@ SignalR uses a fallback mechanism to connect the browser to the server. After an
 4. Ajax long polling
 
 WebSockets is the only true full-duplex connection transport. All other transports listed here use the technique/technology named for the incoming data from the server, and standard Ajax POSTs for sends from the client to the server.
+
+### SignalR SelfHost upgrade from 1.1.x to 2.0.0
+Your project fails to build with this error:
+The call is ambiguous between the following methods or properties: 'Owin.OwinExtensions.MapConnection<T>(Owin.IAppBuilder, string, Microsoft.AspNet.SignalR.ConnectionConfiguration)' and 'Owin.OwinExtensions.MapConnection<T>(Owin.IAppBuilder, string, Microsoft.AspNet.SignalR.ConnectionConfiguration)'
+
+Solution
+"Microsoft.AspNet.SignalR.Owin" has been deprecated. Uninstall the NuGet Package from your project.
+
