@@ -3,7 +3,7 @@ The default SelfHost implementation is built on HttpListener and can be hosted i
 
 ## Getting Started
 
-## SignalR 2.x
+### SignalR 2.x
 
 To get started, Install the following packages:
 
@@ -59,7 +59,7 @@ namespace SignalR.Hosting.Self.Samples
 ```
 
 
-## SignalR 1.1.x
+### SignalR 1.1.x
 
 To get started, Install the following packages:
 
