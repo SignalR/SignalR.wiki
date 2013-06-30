@@ -1,6 +1,7 @@
 mono .nuget/nuget.exe install src/Microsoft.AspNet.SignalR.Client.Portable/packages.config -OutputDirectory packages
 
 xbuild src/Microsoft.AspNet.SignalR.Client.Portable/Microsoft.AspNet.SignalR.Client.Portable.csproj 
+```
 XBuild Engine Version 3.0.12.0
 Mono, Version 3.0.12.0
 Copyright (C) Marek Sieradzki 2005-2008, Novell 2008-2011.
@@ -36,3 +37,4 @@ Project "/Users/signalr/dev/src/Microsoft.AspNet.SignalR.Client.Portable/Microso
 		Considered '/Users/signalr/dev/src/Microsoft.AspNet.SignalR.Client.Portable/bin/Debug/mscorlib' as a file, but the file does not exist
 		Considered '/Users/signalr/dev/src/Microsoft.AspNet.SignalR.Client.Portable/bin/Debug/mscorlib.exe' as a file, but the file does not exist
 		Considered '/Users/signalr/dev/src/Microsoft.AspNet.SignalR.Client.Portable/bin/Debug/mscorlib.dll' as a file, but the file does not exist
+```
