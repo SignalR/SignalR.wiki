@@ -1,4 +1,4 @@
-# Using SignalR Selfhost (deprecated)
+# Using SignalR Selfhost
 The default SelfHost implementation is built on HttpListener and can be hosted in any kind of application (Console, Windows Service etc). 
 
 ## Getting Started
