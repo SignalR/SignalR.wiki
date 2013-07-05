@@ -86,7 +86,7 @@ namespace SignalR.Hosting.Self.Samples
             // See http://msdn.microsoft.com/en-us/library/system.net.httplistener.aspx for more info
             string url = "http://localhost:8080";
 
-            using (WebApplication.Start<Startup>(url))
+            using (WebApp.Start<Startup>(url))
             {
                 Console.WriteLine("Server running on {0}", url);
                 Console.ReadLine();
