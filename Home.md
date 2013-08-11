@@ -1,4 +1,7 @@
 # Documentation
+
+## Documentation is moving to http://www.asp.net/signalr
+
 ### Introduction
 * [[Package Overview]]
 * **Quickstart (Samples)**
