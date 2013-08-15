@@ -39,5 +39,5 @@
 * [[Performance Tuning SignalR|Performance]]
 * [[Benchmarks|Benchmarks]]
 * [[Projects Using SignalR]]
-* [Release Notes](https://github.com/SignalR/SignalR/blob/master/ReleaseNotes.md)
+* [Release Notes](https://github.com/SignalR/SignalR/releases)
 * [[Using Fiddler with SignalR]]
