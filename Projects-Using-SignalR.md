@@ -26,4 +26,4 @@
 19. [InspectB.in](http://inspectb.in/) - Test remote http clients and webhooks. Point to your InspectBin url and start inspecting.
 20. [SRChat](https://github.com/upadhyayadhaval/SRChat) - A chat application using SignalR
 21. [Hatchvid](http://hatchvid.com/) -  A video pre-production and creative collaboration application
-22. [magic-words.org](http://magic-words.org) - A social scrabble game
+22. [Magic Words](http://magic-words.org) - A multiplayer classic game Scrabble, which can be played by 2 to 4 players, and apply different kinds of magic.
