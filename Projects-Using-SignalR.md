@@ -1,5 +1,3 @@
-# Projects Using SignalR
-
 ## Clients
 1. [SignalR-ObjC](http://dyknow.github.com/SignalR-ObjC/) - An iOS/Mac SignalR Client
 2. [SignalR-QT](https://github.com/p3root/signalr-qt) - Qt based C++ client
