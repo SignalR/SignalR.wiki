@@ -74,7 +74,7 @@ connection.reconnected(function() {
     console.log('Reconnected');
 });
 ```
-### connection.sending( handler )
+### connection.starting( handler )
 * **handler** - A function to execute before the transport establishes a connection to the server.
 
 ### connection.start()
