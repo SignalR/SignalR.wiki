@@ -1,1 +1,1 @@
-http://www.asp.net/signalr/overview/hubs-api/hubs-api-guide-server
+http://www.asp.net/signalr/overview/guide-to-the-api
