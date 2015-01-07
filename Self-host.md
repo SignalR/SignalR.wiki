@@ -1,1 +1,1 @@
-http://www.asp.net/signalr/overview/getting-started/tutorial-signalr-self-host
+http://www.asp.net/signalr/overview/deployment/tutorial-signalr-self-host
