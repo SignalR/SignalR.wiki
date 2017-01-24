@@ -37,7 +37,5 @@
     * [[Redis]]
     * [[SignalR with Redis Running on a Windows Azure Virtual Machine]]
 * [[Performance Tuning SignalR|Performance]]
-* [[Benchmarks|Benchmarks]]
-* [[Projects Using SignalR]]
 * [Release Notes](https://github.com/SignalR/SignalR/releases)
 * [[Using Fiddler with SignalR]]
