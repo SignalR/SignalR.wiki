@@ -1,1 +1,1 @@
-http://www.asp.net/signalr/overview/performance-and-scaling/scaleout-with-sql-server
+https://docs.microsoft.com/en-us/aspnet/signalr/overview/performance/scaleout-with-sql-server
