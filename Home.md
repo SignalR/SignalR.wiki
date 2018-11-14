@@ -2,6 +2,10 @@
 
 ## Documentation is moving to http://www.asp.net/signalr
 
+## Release Process information (for maintainers)
+
+See https://github.com/aspnet/AspNetCore-Internal/wiki/ASP.NET-SignalR-Build-and-Release
+
 ### Introduction
 * [[Package Overview]]
 * **Quickstart (Samples)**
