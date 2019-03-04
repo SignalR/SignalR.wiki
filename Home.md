@@ -1,6 +1,7 @@
 # Documentation
 
-## Documentation is for ASP.NET Core is moving to http://aka.ms/signalr/docs. ASP.NET SignalR (non-Core) is moving to https://docs.microsoft.com/en-us/aspnet/signalr/
+## Documentation is for ASP.NET Core is moving to http://aka.ms/signalr/docs. 
+## ASP.NET SignalR (non-Core) is moving to https://docs.microsoft.com/en-us/aspnet/signalr/
 
 ## Release Process information (for maintainers)
 
