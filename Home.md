@@ -1,6 +1,6 @@
 # Documentation
 
-## Documentation is moving to http://www.asp.net/signalr
+## Documentation is moving to http://aka.ms/signalr/docs
 
 ## Release Process information (for maintainers)
 
